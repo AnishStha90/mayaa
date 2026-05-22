@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>My Account | Mayaa Beauty</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@300;400;700&family=Manrope:wght@300;400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#70585b",
+            "tertiary": "#76546a",
+            "primary-container": "#fadadd",
+            "surface-dim": "#dbdad8",
+            "secondary-container": "#feaab6",
+            "surface-container-low": "#f5f3f1",
+            "outline": "#807475",
+            "outline-variant": "#d2c3c4",
+            "surface": "#fbf9f7",
+            "on-secondary-container": "#7a3c46",
+            "tertiary-container": "#ffd6ed",
+            "secondary": "#8c4b55",
+            "surface-container": "#efedec",
+            "on-background": "#1b1c1b",
+            "surface-container-highest": "#e4e2e0",
+            "surface-container-lowest": "#ffffff"
+          },
+          fontFamily: {
+            "body-md": ["manrope"],
+            "label-caps": ["manrope"],
+            "body-lg": ["manrope"],
+            "h3": ["Noto Serif"],
+            "h1": ["Noto Serif"],
+            "h2": ["Noto Serif"],
+            "button": ["manrope"]
+          },
+          fontSize: {
+            "body-md": ["1rem", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "label-caps": ["0.75rem", { "lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "600" }],
+            "body-lg": ["1.125rem", { "lineHeight": "1.6", "fontWeight": "400" }],
+            "h3": ["1.75rem", { "lineHeight": "1.3", "fontWeight": "400" }],
+            "h1": ["3.5rem", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+            "h2": ["2.5rem", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "button": ["0.875rem", { "lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    .glass-panel {
+      background: rgba(255,255,255,0.4);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 0.5px solid rgba(255,255,255,0.5);
+    }
+    .rose-gold-gradient { background: linear-gradient(135deg, #e5bad4 0%, #feaab6 100%); }
+    #mobile-menu { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, opacity 0.3s ease; opacity: 0; }
+    #mobile-menu.open { max-height: 400px; opacity: 1; }
+    .ham-bar { display: block; width: 22px; height: 1.5px; background: #1c1917; transition: all 0.3s ease; transform-origin: center; }
+    #hamburger.is-open .bar1 { transform: translateY(6px) rotate(45deg); }
+    #hamburger.is-open .bar2 { opacity: 0; transform: scaleX(0); }
+    #hamburger.is-open .bar3 { transform: translateY(-6px) rotate(-45deg); }
+
+    /* Tabs */
+    .tab-btn { border-bottom: 2px solid transparent; transition: all 0.2s ease; }
+    .tab-btn.active { border-bottom-color: #8c4b55; color: #8c4b55; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tab-panel.active { animation: fadeUp 0.3s ease; }
+
+    /* Avatar ring */
+    .avatar-ring {
+      background: linear-gradient(135deg, #e5bad4 0%, #feaab6 100%);
+      padding: 3px;
+      border-radius: 9999px;
+    }
+    .avatar-inner {
+      background: #fbf9f7;
+      border-radius: 9999px;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Points bar */
+    @keyframes pointsFill {
+      from { width: 0%; }
+      to { width: 68%; }
+    }
+    .points-progress { animation: pointsFill 1.2s ease 0.3s both; }
+
+    /* Order status badge */
+    .status-delivered { background: #dcfce7; color: #166534; }
+    .status-processing { background: #fef3c7; color: #92400e; }
+    .status-shipped { background: #dbeafe; color: #1e40af; }
+
+    /* Sidebar nav on desktop */
+    .sidebar-nav-link { transition: all 0.2s ease; }
+    .sidebar-nav-link.active { background: #fadadd; color: #70585b; }
+    .sidebar-nav-link:hover:not(.active) { background: #f5f3f1; }
+
+    /* Wishlist hover */
+    .wishlist-item:hover { box-shadow: 0 10px 25px -5px rgba(0,0,0,0.08); }
+  </style>
+</head>
+<body class="bg-surface text-on-background font-body-md">
+
+   <!-- ── Top App Bar ── -->
+  <header class="fixed top-0 w-full z-50 glass-panel border-b border-stone-200/50 shadow-sm shadow-stone-200/20">
+    <nav class="w-full max-w-[1280px] mx-auto px-4 sm:px-6 xl:px-8">
+      <div class="flex justify-between items-center py-3.5 lg:py-4">
+
+        <!-- Desktop Layout (hidden on mobile) -->
+        <!-- Left Side: Shop & Explore -->
+        <div
+          class="hidden lg:flex items-center space-x-6 xl:space-x-8 font-label-caps uppercase tracking-widest text-[11px] xl:text-[12px]">
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="shop.html">Shop</a>
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="services.html">Service</a>
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="guide.html">Guide</a>
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="explore.html">Explore</a>
+    
+        </div>
+
+        <!-- Centered Logo (Desktop only) -->
+        <div class="hidden lg:block absolute left-1/2 transform -translate-x-1/2">
+          <a href="../index.html">
+            <img src="../image/logo-removebg-preview.png" alt="Mayaa Beauty Logo" class="h-24 w-auto object-contain">
+          </a>
+        </div>
+
+        <!-- Right Side: Desktop Menu -->
+        <div
+          class="hidden lg:flex items-center space-x-6 xl:space-x-8 font-label-caps uppercase tracking-widest text-[11px] xl:text-[12px]">
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="about.html">About</a>
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="account.html">Account</a>
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="cart.html">Cart</a>
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="contact.html">Contact</a>
+        </div>
+
+        <!-- Mobile Layout (visible only on mobile/tablet) -->
+        <div class="flex items-center justify-between w-full lg:hidden">
+          <!-- Logo on left -->
+          <a href="../index.html">
+            <img src="../image/logo-removebg-preview.png" alt="Mayaa Beauty Logo" class="h-20 w-auto object-contain">
+          </a>
+
+          <!-- Icons + Hamburger on right -->
+          <div class="flex items-center gap-2 sm:gap-3 text-stone-900">
+            <a href="cart.html" class="w-8 h-8 flex items-center justify-center text-bark/70">
+            <span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+          </a>
+            <!-- Hamburger -->
+            <button id="hamburger"
+              class="flex flex-col justify-center items-center gap-[5px] w-8 h-8 ml-1 focus:outline-none"
+              aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
+              <span class="ham-bar bar1"></span>
+              <span class="ham-bar bar2"></span>
+              <span class="ham-bar bar3"></span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Mobile + Tablet Dropdown Menu (hidden on lg+) -->
+      <div id="mobile-menu" role="navigation" aria-label="Mobile navigation" class="lg:hidden">
+        <ul class="flex flex-col pb-4 pt-1 space-y-0.5 font-label-caps text-[12px] uppercase tracking-widest border-t border-stone-200/60">
+
+           <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+             href="about.html">About</a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="account.html">Account</a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="cart.html">Cart</a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="contact.html">Contact</a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="explore.html">Explore</a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="guide.html">Guide</a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="services.html">Services</a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="shop.html">Shop</a>
+          </li>
+
+        </ul>
+      </div>
+  </header>
+
+  <main class="pt-[68px] lg:pt-[72px]">
+
+    <!-- ── Profile Hero Banner ── -->
+    <div class="relative bg-gradient-to-r from-primary-container/40 via-secondary-container/20 to-tertiary-container/30 border-b border-stone-200/60 overflow-hidden">
+      <div class="absolute inset-0 opacity-5" style="background-image: radial-gradient(circle at 20% 80%, #e5bad4 0%, transparent 50%), radial-gradient(circle at 80% 20%, #feaab6 0%, transparent 50%);"></div>
+      <div class="max-w-[1280px] mx-auto px-5 sm:px-8 py-10 sm:py-14 relative z-10">
+        <nav class="flex items-center gap-2 font-label-caps text-[11px] uppercase tracking-widest text-stone-400 mb-6">
+          <a href="../index.html" class="hover:text-secondary transition-colors">Home</a>
+          <span class="material-symbols-outlined" style="font-size:14px;">chevron_right</span>
+          <span class="text-stone-700">Account</span>
+        </nav>
+        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-8">
+          <!-- Avatar -->
+          <div class="avatar-ring w-20 h-20 sm:w-24 sm:h-24 flex-shrink-0">
+            <div class="avatar-inner w-full h-full">
+              <span class="font-h2 text-2xl sm:text-3xl text-secondary">A</span>
+            </div>
+          </div>
+          <!-- Info -->
+          <div class="flex-1">
+            <span class="font-label-caps text-xs uppercase tracking-widest text-secondary mb-1 block">Welcome back</span>
+            <h1 class="font-h1 text-2xl sm:text-3xl text-stone-900 mb-1">Anjali Sharma</h1>
+            <p class="text-stone-500 text-sm">anjali.sharma@email.com · Member since Jan 2024</p>
+          </div>
+          <!-- Points Card -->
+          <div class="bg-white/70 backdrop-blur rounded-2xl px-5 py-4 border border-white/60 shadow-sm w-full sm:w-auto">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="material-symbols-outlined text-secondary" style="font-size:18px;">stars</span>
+              <span class="font-label-caps text-xs uppercase tracking-widest text-stone-600">Mayaa Points</span>
+            </div>
+            <p class="font-h3 text-2xl text-stone-900 mb-1">1,240 pts</p>
+            <div class="h-1.5 bg-stone-200 rounded-full overflow-hidden mb-1">
+              <div class="points-progress h-full rose-gold-gradient rounded-full" style="width:68%"></div>
+            </div>
+            <p class="text-stone-400 text-[10px]">260 pts to Gold tier</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Account Body ── -->
+    <section class="max-w-[1280px] mx-auto px-5 sm:px-8 py-10 sm:py-14">
+      <div class="lg:grid lg:grid-cols-[220px_1fr] xl:grid-cols-[260px_1fr] gap-10">
+
+        <!-- Sidebar (desktop) -->
+        <aside class="hidden lg:block">
+          <nav class="sticky top-28 space-y-1">
+            <button class="sidebar-nav-link active w-full text-left flex items-center gap-3 px-4 py-3 rounded-xl font-label-caps text-xs uppercase tracking-widest" onclick="switchTab('orders', this)">
+              <span class="material-symbols-outlined" style="font-size:18px;">receipt_long</span>
+              My Orders
+            </button>
+            <button class="sidebar-nav-link w-full text-left flex items-center gap-3 px-4 py-3 rounded-xl font-label-caps text-xs uppercase tracking-widest text-stone-500" onclick="switchTab('wishlist', this)">
+              <span class="material-symbols-outlined" style="font-size:18px;">favorite_border</span>
+              Wishlist
+            </button>
+            <button class="sidebar-nav-link w-full text-left flex items-center gap-3 px-4 py-3 rounded-xl font-label-caps text-xs uppercase tracking-widest text-stone-500" onclick="switchTab('profile', this)">
+              <span class="material-symbols-outlined" style="font-size:18px;">manage_accounts</span>
+              Profile
+            </button>
+            <button class="sidebar-nav-link w-full text-left flex items-center gap-3 px-4 py-3 rounded-xl font-label-caps text-xs uppercase tracking-widest text-stone-500" onclick="switchTab('addresses', this)">
+              <span class="material-symbols-outlined" style="font-size:18px;">location_on</span>
+              Addresses
+            </button>
+            <button class="sidebar-nav-link w-full text-left flex items-center gap-3 px-4 py-3 rounded-xl font-label-caps text-xs uppercase tracking-widest text-stone-500" onclick="switchTab('rewards', this)">
+              <span class="material-symbols-outlined" style="font-size:18px;">stars</span>
+              Rewards
+            </button>
+            <div class="border-t border-stone-100 my-2"></div>
+            <button class="sidebar-nav-link w-full text-left flex items-center gap-3 px-4 py-3 rounded-xl font-label-caps text-xs uppercase tracking-widest text-stone-400 hover:text-red-400">
+              <span class="material-symbols-outlined" style="font-size:18px;">logout</span>
+              Sign Out
+            </button>
+          </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <div>
+
+          <!-- Mobile Tab Buttons -->
+          <div class="flex overflow-x-auto gap-0 border-b border-stone-200 mb-8 lg:hidden scrollbar-none" style="scrollbar-width:none;">
+            <button class="tab-btn active px-4 py-3 font-label-caps text-xs uppercase tracking-widest text-stone-700 whitespace-nowrap" onclick="switchTab('orders', this)">Orders</button>
+            <button class="tab-btn px-4 py-3 font-label-caps text-xs uppercase tracking-widest text-stone-400 whitespace-nowrap" onclick="switchTab('wishlist', this)">Wishlist</button>
+            <button class="tab-btn px-4 py-3 font-label-caps text-xs uppercase tracking-widest text-stone-400 whitespace-nowrap" onclick="switchTab('profile', this)">Profile</button>
+            <button class="tab-btn px-4 py-3 font-label-caps text-xs uppercase tracking-widest text-stone-400 whitespace-nowrap" onclick="switchTab('addresses', this)">Addresses</button>
+            <button class="tab-btn px-4 py-3 font-label-caps text-xs uppercase tracking-widest text-stone-400 whitespace-nowrap" onclick="switchTab('rewards', this)">Rewards</button>
+          </div>
+
+          <!-- ── TAB: Orders ── -->
+          <div id="tab-orders" class="tab-panel active">
+            <h2 class="font-h2 text-2xl text-stone-900 mb-6">My Orders</h2>
+            <div class="space-y-4">
+
+              <!-- Order 1 -->
+              <div class="bg-white rounded-2xl border border-stone-100 shadow-sm p-5 sm:p-6 hover:shadow-md transition-shadow">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                  <div>
+                    <p class="font-label-caps text-xs uppercase tracking-widest text-stone-400 mb-1">Order #MB-2024-091</p>
+                    <p class="text-stone-500 text-sm">Placed on March 12, 2025</p>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <span class="status-delivered px-3 py-1 rounded-full font-label-caps text-[10px] uppercase tracking-wider">Delivered</span>
+                    <span class="font-bold text-stone-900">$205.00</span>
+                  </div>
+                </div>
+                <div class="flex gap-3 mb-4">
+                  <div class="w-14 h-14 rounded-lg overflow-hidden bg-stone-50 flex-shrink-0">
+                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvR5sKrh2HKjJYCrMbniVYpEoy8iKt_sK9oX2T9gDNzdr57hSB-LvAIgj3mHNzPqaO820koMjrTgh2KZfb4StHYm0cOo7-mucI50XQYDeUMHi5MKAQrG7LaTPngzy4CP_YaY_rq8amYDHuWTVdPi4Cd0FtQUEWXcvuFz6aHaYSONOgopo5bQx6PHloMLvF7YqrRXAJ5ONpWttMSuDImKGazWb6sv5Dw3p3yfdpwbp8Cbfo4I537pGswPseL1BUQgjGf2YvCFAUVg" alt="" class="w-full h-full object-cover" />
+                  </div>
+                  <div class="w-14 h-14 rounded-lg overflow-hidden bg-stone-50 flex-shrink-0">
+                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDown9ZfQRVOaYyMIMTLg1Z3GWVpV1kpK5Z3CbRFjGtDZBR3zLanpigp2ZGQCeS5O5I0offQ9JnjhQ8cbeGKREXh1agcCpIdFIXaUAsIrlUD7QOjwl_jIJkWFPLkm0ZQevWNQqzfVJu74noEol9T8RQcLlpxCwLpkFTbPaw13aqOraTQCcZU7OhenXGRD3foaZsCrEJggUJs5y1xsQX57x_9fV14m2kHRjQRbQ_IdcoJFw7E51YNhvgFNEBufflSrBSW5ANi4nWyA" alt="" class="w-full h-full object-cover" />
+                  </div>
+                </div>
+                <div class="flex gap-3">
+                  <button class="text-secondary font-label-caps text-xs uppercase tracking-widest border border-secondary/30 px-4 py-2 rounded-full hover:bg-primary-container/30 transition-colors">View Details</button>
+                  <button class="text-stone-500 font-label-caps text-xs uppercase tracking-widest border border-stone-200 px-4 py-2 rounded-full hover:bg-stone-50 transition-colors">Reorder</button>
+                </div>
+              </div>
+
+              <!-- Order 2 -->
+              <div class="bg-white rounded-2xl border border-stone-100 shadow-sm p-5 sm:p-6 hover:shadow-md transition-shadow">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                  <div>
+                    <p class="font-label-caps text-xs uppercase tracking-widest text-stone-400 mb-1">Order #MB-2024-087</p>
+                    <p class="text-stone-500 text-sm">Placed on April 28, 2025</p>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <span class="status-shipped px-3 py-1 rounded-full font-label-caps text-[10px] uppercase tracking-wider">Shipped</span>
+                    <span class="font-bold text-stone-900">$98.00</span>
+                  </div>
+                </div>
+                <div class="flex gap-3 mb-4">
+                  <div class="w-14 h-14 rounded-lg overflow-hidden bg-stone-50 flex-shrink-0">
+                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvR5sKrh2HKjJYCrMbniVYpEoy8iKt_sK9oX2T9gDNzdr57hSB-LvAIgj3mHNzPqaO820koMjrTgh2KZfb4StHYm0cOo7-mucI50XQYDeUMHi5MKAQrG7LaTPngzy4CP_YaY_rq8amYDHuWTVdPi4Cd0FtQUEWXcvuFz6aHaYSONOgopo5bQx6PHloMLvF7YqrRXAJ5ONpWttMSuDImKGazWb6sv5Dw3p3yfdpwbp8Cbfo4I537pGswPseL1BUQgjGf2YvCFAUVg" alt="" class="w-full h-full object-cover" />
+                  </div>
+                </div>
+                <!-- Tracking Progress -->
+                <div class="mb-4">
+                  <div class="flex items-center gap-0 mb-2">
+                    <div class="flex flex-col items-center">
+                      <div class="w-5 h-5 rose-gold-gradient rounded-full flex items-center justify-center"><span class="material-symbols-outlined text-white" style="font-size:12px;">check</span></div>
+                      <span class="font-label-caps text-[9px] text-secondary mt-1 uppercase">Placed</span>
+                    </div>
+                    <div class="flex-1 h-0.5 rose-gold-gradient mx-1"></div>
+                    <div class="flex flex-col items-center">
+                      <div class="w-5 h-5 rose-gold-gradient rounded-full flex items-center justify-center"><span class="material-symbols-outlined text-white" style="font-size:12px;">check</span></div>
+                      <span class="font-label-caps text-[9px] text-secondary mt-1 uppercase">Packed</span>
+                    </div>
+                    <div class="flex-1 h-0.5 rose-gold-gradient mx-1"></div>
+                    <div class="flex flex-col items-center">
+                      <div class="w-5 h-5 rose-gold-gradient rounded-full flex items-center justify-center"><span class="material-symbols-outlined text-white" style="font-size:12px;">check</span></div>
+                      <span class="font-label-caps text-[9px] text-secondary mt-1 uppercase">Shipped</span>
+                    </div>
+                    <div class="flex-1 h-0.5 bg-stone-200 mx-1"></div>
+                    <div class="flex flex-col items-center">
+                      <div class="w-5 h-5 bg-stone-200 rounded-full flex items-center justify-center"><span class="material-symbols-outlined text-stone-400" style="font-size:12px;">home</span></div>
+                      <span class="font-label-caps text-[9px] text-stone-400 mt-1 uppercase">Delivered</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex gap-3">
+                  <button class="text-secondary font-label-caps text-xs uppercase tracking-widest border border-secondary/30 px-4 py-2 rounded-full hover:bg-primary-container/30 transition-colors">Track Order</button>
+                </div>
+              </div>
+
+              <!-- Order 3 -->
+              <div class="bg-white rounded-2xl border border-stone-100 shadow-sm p-5 sm:p-6 hover:shadow-md transition-shadow">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                  <div>
+                    <p class="font-label-caps text-xs uppercase tracking-widest text-stone-400 mb-1">Order #MB-2024-065</p>
+                    <p class="text-stone-500 text-sm">Placed on May 15, 2025</p>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <span class="status-processing px-3 py-1 rounded-full font-label-caps text-[10px] uppercase tracking-wider">Processing</span>
+                    <span class="font-bold text-stone-900">$335.00</span>
+                  </div>
+                </div>
+                <div class="flex gap-3 mb-4">
+                  <div class="w-14 h-14 rounded-lg overflow-hidden bg-stone-50 flex-shrink-0">
+                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDown9ZfQRVOaYyMIMTLg1Z3GWVpV1kpK5Z3CbRFjGtDZBR3zLanpigp2ZGQCeS5O5I0offQ9JnjhQ8cbeGKREXh1agcCpIdFIXaUAsIrlUD7QOjwl_jIJkWFPLkm0ZQevWNQqzfVJu74noEol9T8RQcLlpxCwLpkFTbPaw13aqOraTQCcZU7OhenXGRD3foaZsCrEJggUJs5y1xsQX57x_9fV14m2kHRjQRbQ_IdcoJFw7E51YNhvgFNEBufflSrBSW5ANi4nWyA" alt="" class="w-full h-full object-cover" />
+                  </div>
+                  <div class="w-14 h-14 rounded-lg overflow-hidden bg-stone-50 flex-shrink-0">
+                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvR5sKrh2HKjJYCrMbniVYpEoy8iKt_sK9oX2T9gDNzdr57hSB-LvAIgj3mHNzPqaO820koMjrTgh2KZfb4StHYm0cOo7-mucI50XQYDeUMHi5MKAQrG7LaTPngzy4CP_YaY_rq8amYDHuWTVdPi4Cd0FtQUEWXcvuFz6aHaYSONOgopo5bQx6PHloMLvF7YqrRXAJ5ONpWttMSuDImKGazWb6sv5Dw3p3yfdpwbp8Cbfo4I537pGswPseL1BUQgjGf2YvCFAUVg" alt="" class="w-full h-full object-cover" />
+                  </div>
+                  <div class="w-14 h-14 rounded-lg overflow-hidden bg-stone-50 flex-shrink-0">
+                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvR5sKrh2HKjJYCrMbniVYpEoy8iKt_sK9oX2T9gDNzdr57hSB-LvAIgj3mHNzPqaO820koMjrTgh2KZfb4StHYm0cOo7-mucI50XQYDeUMHi5MKAQrG7LaTPngzy4CP_YaY_rq8amYDHuWTVdPi4Cd0FtQUEWXcvuFz6aHaYSONOgopo5bQx6PHloMLvF7YqrRXAJ5ONpWttMSuDImKGazWb6sv5Dw3p3yfdpwbp8Cbfo4I537pGswPseL1BUQgjGf2YvCFAUVg" alt="" class="w-full h-full object-cover" />
+                  </div>
+                </div>
+                <div class="flex gap-3">
+                  <button class="text-secondary font-label-caps text-xs uppercase tracking-widest border border-secondary/30 px-4 py-2 rounded-full hover:bg-primary-container/30 transition-colors">View Details</button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- ── TAB: Wishlist ── -->
+          <div id="tab-wishlist" class="tab-panel">
+            <h2 class="font-h2 text-2xl text-stone-900 mb-6">My Wishlist</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+              <div class="wishlist-item bg-white rounded-2xl border border-stone-100 shadow-sm overflow-hidden transition-all duration-300 cursor-pointer group">
+                <div class="aspect-square overflow-hidden bg-stone-50">
+                  <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvR5sKrh2HKjJYCrMbniVYpEoy8iKt_sK9oX2T9gDNzdr57hSB-LvAIgj3mHNzPqaO820koMjrTgh2KZfb4StHYm0cOo7-mucI50XQYDeUMHi5MKAQrG7LaTPngzy4CP_YaY_rq8amYDHuWTVdPi4Cd0FtQUEWXcvuFz6aHaYSONOgopo5bQx6PHloMLvF7YqrRXAJ5ONpWttMSuDImKGazWb6sv5Dw3p3yfdpwbp8Cbfo4I537pGswPseL1BUQgjGf2YvCFAUVg" alt="Glow Renewal Serum" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                </div>
+                <div class="p-4">
+                  <h3 class="font-h3 text-base text-stone-900 mb-0.5">Glow Renewal Serum</h3>
+                  <p class="text-stone-400 text-xs mb-3">Retinol & Peptide Complex</p>
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-stone-900">$98.00</span>
+                    <button class="rose-gold-gradient text-white font-label-caps text-[10px] uppercase tracking-widest px-3 py-1.5 rounded-full">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+              <div class="wishlist-item bg-white rounded-2xl border border-stone-100 shadow-sm overflow-hidden transition-all duration-300 cursor-pointer group">
+                <div class="aspect-square overflow-hidden bg-stone-50">
+                  <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDown9ZfQRVOaYyMIMTLg1Z3GWVpV1kpK5Z3CbRFjGtDZBR3zLanpigp2ZGQCeS5O5I0offQ9JnjhQ8cbeGKREXh1agcCpIdFIXaUAsIrlUD7QOjwl_jIJkWFPLkm0ZQevWNQqzfVJu74noEol9T8RQcLlpxCwLpkFTbPaw13aqOraTQCcZU7OhenXGRD3foaZsCrEJggUJs5y1xsQX57x_9fV14m2kHRjQRbQ_IdcoJFw7E51YNhvgFNEBufflSrBSW5ANi4nWyA" alt="Firming Eye Cream" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                </div>
+                <div class="p-4">
+                  <h3 class="font-h3 text-base text-stone-900 mb-0.5">Firming Eye Cream</h3>
+                  <p class="text-stone-400 text-xs mb-3">Caffeine & Peptides</p>
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-stone-900">$55.00</span>
+                    <button class="rose-gold-gradient text-white font-label-caps text-[10px] uppercase tracking-widest px-3 py-1.5 rounded-full">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── TAB: Profile ── -->
+          <div id="tab-profile" class="tab-panel">
+            <h2 class="font-h2 text-2xl text-stone-900 mb-6">Edit Profile</h2>
+            <div class="bg-white rounded-2xl border border-stone-100 shadow-sm p-6 sm:p-8 max-w-xl">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
+                <div>
+                  <label class="font-label-caps text-[11px] uppercase tracking-widest text-stone-500 mb-1.5 block">First Name</label>
+                  <input type="text" value="Anjali" class="w-full border border-stone-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-secondary transition-colors bg-stone-50" />
+                </div>
+                <div>
+                  <label class="font-label-caps text-[11px] uppercase tracking-widest text-stone-500 mb-1.5 block">Last Name</label>
+                  <input type="text" value="Sharma" class="w-full border border-stone-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-secondary transition-colors bg-stone-50" />
+                </div>
+              </div>
+              <div class="mb-5">
+                <label class="font-label-caps text-[11px] uppercase tracking-widest text-stone-500 mb-1.5 block">Email</label>
+                <input type="email" value="anjali.sharma@email.com" class="w-full border border-stone-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-secondary transition-colors bg-stone-50" />
+              </div>
+              <div class="mb-5">
+                <label class="font-label-caps text-[11px] uppercase tracking-widest text-stone-500 mb-1.5 block">Phone</label>
+                <input type="tel" value="+977 98XXXXXXXX" class="w-full border border-stone-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-secondary transition-colors bg-stone-50" />
+              </div>
+              <div class="mb-6">
+                <label class="font-label-caps text-[11px] uppercase tracking-widest text-stone-500 mb-1.5 block">Skin Type</label>
+                <select class="w-full border border-stone-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-secondary transition-colors bg-stone-50">
+                  <option>Combination</option>
+                  <option>Oily</option>
+                  <option>Dry</option>
+                  <option>Sensitive</option>
+                  <option>Normal</option>
+                </select>
+              </div>
+              <button class="rose-gold-gradient text-white font-button py-3 px-8 rounded-full shadow-sm hover:translate-y-[-2px] transition-all duration-300 text-sm">Save Changes</button>
+            </div>
+          </div>
+
+          <!-- ── TAB: Addresses ── -->
+          <div id="tab-addresses" class="tab-panel">
+            <div class="flex items-center justify-between mb-6">
+              <h2 class="font-h2 text-2xl text-stone-900">Saved Addresses</h2>
+              <button class="rose-gold-gradient text-white font-label-caps text-xs uppercase tracking-widest px-4 py-2 rounded-full">+ Add New</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div class="bg-white rounded-2xl border-2 border-secondary/30 shadow-sm p-5 relative">
+                <div class="absolute top-4 right-4">
+                  <span class="bg-primary-container text-primary px-2 py-0.5 rounded-full font-label-caps text-[9px] uppercase tracking-widest">Default</span>
+                </div>
+                <span class="material-symbols-outlined text-secondary mb-3 block" style="font-size:22px;">home</span>
+                <h4 class="font-h3 text-sm text-stone-900 mb-1">Home</h4>
+                <p class="text-stone-500 text-sm leading-relaxed">Anjali Sharma<br/>Lazimpat, Kathmandu<br/>Bagmati Province, Nepal 44600</p>
+                <div class="flex gap-3 mt-4">
+                  <button class="text-secondary font-label-caps text-[10px] uppercase tracking-widest hover:opacity-70 transition-opacity">Edit</button>
+                  <button class="text-stone-400 font-label-caps text-[10px] uppercase tracking-widest hover:text-red-400 transition-colors">Remove</button>
+                </div>
+              </div>
+              <div class="bg-white rounded-2xl border border-stone-100 shadow-sm p-5">
+                <span class="material-symbols-outlined text-stone-400 mb-3 block" style="font-size:22px;">work</span>
+                <h4 class="font-h3 text-sm text-stone-900 mb-1">Office</h4>
+                <p class="text-stone-500 text-sm leading-relaxed">Anjali Sharma<br/>Durbarmarg, Kathmandu<br/>Bagmati Province, Nepal 44600</p>
+                <div class="flex gap-3 mt-4">
+                  <button class="text-secondary font-label-caps text-[10px] uppercase tracking-widest hover:opacity-70 transition-opacity">Edit</button>
+                  <button class="text-stone-400 font-label-caps text-[10px] uppercase tracking-widest hover:text-red-400 transition-colors">Remove</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── TAB: Rewards ── -->
+          <div id="tab-rewards" class="tab-panel">
+            <h2 class="font-h2 text-2xl text-stone-900 mb-6">My Rewards</h2>
+            <!-- Points overview -->
+            <div class="bg-gradient-to-r from-primary-container/40 to-secondary-container/30 rounded-2xl p-6 mb-6 relative overflow-hidden">
+              <div class="absolute right-0 top-0 w-32 h-32 bg-white/10 rounded-full -translate-y-8 translate-x-8"></div>
+              <div class="absolute right-8 bottom-0 w-16 h-16 bg-white/10 rounded-full translate-y-6"></div>
+              <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <span class="font-label-caps text-xs uppercase tracking-widest text-secondary block mb-1">Current Balance</span>
+                  <p class="font-h1 text-4xl text-stone-900">1,240</p>
+                  <p class="font-label-caps text-xs text-stone-500 mt-1 uppercase tracking-widest">Mayaa Points</p>
+                </div>
+                <div class="text-right">
+                  <p class="font-label-caps text-xs text-stone-500 uppercase tracking-widest mb-1">Tier Status</p>
+                  <p class="font-h3 text-xl text-stone-800">Silver</p>
+                  <p class="text-stone-400 text-xs mt-1">260 pts to Gold</p>
+                </div>
+              </div>
+              <div class="mt-4">
+                <div class="flex justify-between font-label-caps text-[10px] text-stone-500 uppercase tracking-widest mb-1.5">
+                  <span>Silver · 1,000 pts</span>
+                  <span>Gold · 1,500 pts</span>
+                </div>
+                <div class="h-2 bg-white/40 rounded-full overflow-hidden">
+                  <div class="points-progress h-full rose-gold-gradient rounded-full" style="width:68%"></div>
+                </div>
+              </div>
+            </div>
+            <!-- History -->
+            <h3 class="font-h3 text-base text-stone-700 mb-4">Points History</h3>
+            <div class="space-y-3">
+              <div class="bg-white rounded-xl border border-stone-100 px-5 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 bg-green-50 rounded-full flex items-center justify-center"><span class="material-symbols-outlined text-green-600" style="font-size:16px;">add</span></div>
+                  <div><p class="text-sm text-stone-800 font-medium">Purchase · #MB-2024-091</p><p class="text-xs text-stone-400">March 12, 2025</p></div>
+                </div>
+                <span class="text-green-600 font-bold text-sm">+205 pts</span>
+              </div>
+              <div class="bg-white rounded-xl border border-stone-100 px-5 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 bg-secondary/10 rounded-full flex items-center justify-center"><span class="material-symbols-outlined text-secondary" style="font-size:16px;">redeem</span></div>
+                  <div><p class="text-sm text-stone-800 font-medium">Redeemed for discount</p><p class="text-xs text-stone-400">Feb 5, 2025</p></div>
+                </div>
+                <span class="text-secondary font-bold text-sm">−100 pts</span>
+              </div>
+              <div class="bg-white rounded-xl border border-stone-100 px-5 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 bg-green-50 rounded-full flex items-center justify-center"><span class="material-symbols-outlined text-green-600" style="font-size:16px;">add</span></div>
+                  <div><p class="text-sm text-stone-800 font-medium">Purchase · #MB-2024-065</p><p class="text-xs text-stone-400">Jan 20, 2025</p></div>
+                </div>
+                <span class="text-green-600 font-bold text-sm">+335 pts</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ── Footer ── -->
+  <footer class="bg-stone-50 border-t border-stone-200 mt-8">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 py-8 flex flex-col md:flex-row justify-between items-center gap-3 text-[10px] font-label-caps text-stone-400 uppercase tracking-widest">
+      <p>© <span id="current-year"></span> Mayaa Beauty. High-end Medical Grade Skincare.</p>
+      <div class="flex space-x-6"><span>Terms</span><span>Privacy</span><span>Returns</span></div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    hamburger.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      hamburger.classList.toggle('is-open', isOpen);
+      hamburger.setAttribute('aria-expanded', isOpen);
+    });
+    document.addEventListener('click', (e) => {
+      if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) {
+        mobileMenu.classList.remove('open');
+        hamburger.classList.remove('is-open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    function switchTab(tabId, clickedBtn) {
+      // Hide all panels
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      // Deactivate all buttons
+      document.querySelectorAll('.tab-btn, .sidebar-nav-link').forEach(b => {
+        b.classList.remove('active');
+        b.classList.add('text-stone-400');
+        b.classList.remove('text-stone-700', 'text-secondary');
+      });
+      // Activate panel
+      document.getElementById('tab-' + tabId).classList.add('active');
+      // Activate all buttons matching this tab
+      document.querySelectorAll(`[onclick="switchTab('${tabId}', this)"]`).forEach(b => {
+        b.classList.add('active');
+        b.classList.remove('text-stone-400');
+      });
+    }
+  </script>
+</body>
+</html>

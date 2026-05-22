@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Cart | Mayaa Beauty</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@300;400;700&family=Manrope:wght@300;400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "error": "#ba1a1a",
+            "primary": "#70585b",
+            "tertiary": "#76546a",
+            "primary-container": "#fadadd",
+            "surface-dim": "#dbdad8",
+            "secondary-container": "#feaab6",
+            "surface-container-low": "#f5f3f1",
+            "on-surface": "#1b1c1b",
+            "outline": "#807475",
+            "outline-variant": "#d2c3c4",
+            "surface": "#fbf9f7",
+            "on-secondary-container": "#7a3c46",
+            "secondary": "#8c4b55",
+            "surface-container": "#efedec",
+            "on-background": "#1b1c1b",
+            "surface-container-highest": "#e4e2e0",
+            "on-primary-container": "#765e61",
+            "surface-variant": "#e4e2e0",
+            "surface-container-lowest": "#ffffff"
+          },
+          fontFamily: {
+            "body-md": ["manrope"], "label-caps": ["manrope"], "body-lg": ["manrope"],
+            "h3": ["Noto Serif"], "h1": ["Noto Serif"], "h2": ["Noto Serif"], "button": ["manrope"]
+          },
+          fontSize: {
+            "body-md": ["1rem", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "label-caps": ["0.75rem", { "lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "600" }],
+            "body-lg": ["1.125rem", { "lineHeight": "1.6", "fontWeight": "400" }],
+            "h3": ["1.75rem", { "lineHeight": "1.3", "fontWeight": "400" }],
+            "h1": ["3.5rem", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+            "h2": ["2.5rem", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "button": ["0.875rem", { "lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+    .glass-panel { background: rgba(255,255,255,0.4); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 0.5px solid rgba(255,255,255,0.5); }
+    .rose-gold-gradient { background: linear-gradient(135deg, #e5bad4 0%, #feaab6 100%); }
+    #mobile-menu { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, opacity 0.3s ease; opacity: 0; }
+    #mobile-menu.open { max-height: 400px; opacity: 1; }
+    .ham-bar { display: block; width: 22px; height: 1.5px; background: #1c1917; transition: all 0.3s ease; transform-origin: center; }
+    #hamburger.is-open .bar1 { transform: translateY(6px) rotate(45deg); }
+    #hamburger.is-open .bar2 { opacity: 0; transform: scaleX(0); }
+    #hamburger.is-open .bar3 { transform: translateY(-6px) rotate(-45deg); }
+    .qty-btn:hover { background: #fadadd; color: #70585b; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .cart-item { animation: fadeUp 0.35s ease both; }
+
+    @media (min-width: 1024px) { .order-summary-sticky { position: sticky; top: 96px; } }
+  </style>
+</head>
+<body class="bg-surface text-on-background font-body-md">
+
+   <!-- ── Top App Bar ── -->
+  <header class="fixed top-0 w-full z-50 glass-panel border-b border-stone-200/50 shadow-sm shadow-stone-200/20">
+    <nav class="w-full max-w-[1280px] mx-auto px-4 sm:px-6 xl:px-8">
+      <div class="flex justify-between items-center py-3.5 lg:py-4">
+
+        <!-- Desktop Layout (hidden on mobile) -->
+        <!-- Left Side: Shop & Explore -->
+        <div
+          class="hidden lg:flex items-center space-x-6 xl:space-x-8 font-label-caps uppercase tracking-widest text-[11px] xl:text-[12px]">
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="shop.html">Shop</a>
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="services.html">Service</a>
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="guide.html">Guide</a>
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="explore.html">Explore</a>
+    
+        </div>
+
+        <!-- Centered Logo (Desktop only) -->
+        <div class="hidden lg:block absolute left-1/2 transform -translate-x-1/2">
+          <a href="../index.html">
+            <img src="../image/logo-removebg-preview.png" alt="Mayaa Beauty Logo" class="h-24 w-auto object-contain">
+          </a>
+        </div>
+
+        <!-- Right Side: Desktop Menu -->
+        <div
+          class="hidden lg:flex items-center space-x-6 xl:space-x-8 font-label-caps uppercase tracking-widest text-[11px] xl:text-[12px]">
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="about.html">About</a>
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="account.html">Account</a>
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="cart.html">Cart</a>
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="contact.html">Contact</a>
+        </div>
+
+        <!-- Mobile Layout (visible only on mobile/tablet) -->
+        <div class="flex items-center justify-between w-full lg:hidden">
+          <!-- Logo on left -->
+          <a href="../index.html">
+            <img src="../image/logo-removebg-preview.png" alt="Mayaa Beauty Logo" class="h-20 w-auto object-contain">
+          </a>
+
+          <!-- Icons + Hamburger on right -->
+          <div class="flex items-center gap-2 sm:gap-3 text-stone-900">
+            <a href="cart.html" class="w-8 h-8 flex items-center justify-center text-bark/70">
+            <span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+          </a>
+            <!-- Hamburger -->
+            <button id="hamburger"
+              class="flex flex-col justify-center items-center gap-[5px] w-8 h-8 ml-1 focus:outline-none"
+              aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
+              <span class="ham-bar bar1"></span>
+              <span class="ham-bar bar2"></span>
+              <span class="ham-bar bar3"></span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Mobile + Tablet Dropdown Menu (hidden on lg+) -->
+      <div id="mobile-menu" role="navigation" aria-label="Mobile navigation" class="lg:hidden">
+        <ul class="flex flex-col pb-4 pt-1 space-y-0.5 font-label-caps text-[12px] uppercase tracking-widest border-t border-stone-200/60">
+
+           <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+             href="about.html">About</a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="account.html">Account</a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="cart.html">Cart</a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="contact.html">Contact</a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="explore.html">Explore</a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="guide.html">Guide</a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="services.html">Services</a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="shop.html">Shop</a>
+          </li>
+
+        </ul>
+      </div>
+  </header>
+
+  <main class="pt-[68px] lg:pt-[72px]">
+
+    <!-- ── Page Header ── -->
+    <div class="bg-surface-container-low border-b border-stone-200/60">
+      <div class="max-w-[1280px] mx-auto px-5 sm:px-8 py-8 sm:py-12">
+        <nav class="flex items-center gap-2 font-label-caps text-[11px] uppercase tracking-widest text-stone-400 mb-4">
+          <a href="../index.html" class="hover:text-secondary transition-colors">Home</a>
+          <span class="material-symbols-outlined" style="font-size:14px;">chevron_right</span>
+          <span class="text-stone-700">Cart</span>
+        </nav>
+        <div class="flex items-end justify-between">
+          <h1 class="font-h1 text-3xl sm:text-4xl text-stone-900">Your Cart</h1>
+          <span id="cart-count-label" class="font-label-caps text-xs text-stone-400 uppercase tracking-widest"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Free Shipping Progress ── -->
+    <div class="bg-primary-container/20 border-b border-primary-container/40">
+      <div class="max-w-[1280px] mx-auto px-5 sm:px-8 py-3 flex items-center gap-4">
+        <span class="material-symbols-outlined text-secondary" style="font-size:18px;">local_shipping</span>
+        <div class="flex-1">
+          <p id="shipping-msg" class="font-label-caps text-[11px] uppercase tracking-widest text-stone-600 mb-1.5"></p>
+          <div class="h-1.5 bg-stone-200 rounded-full overflow-hidden">
+            <div id="shipping-bar" class="h-full rose-gold-gradient rounded-full transition-all duration-700" style="width:0%"></div>
+          </div>
+        </div>
+        <span class="font-label-caps text-[11px] text-stone-400 uppercase tracking-widest hidden sm:block">Free over $250</span>
+      </div>
+    </div>
+
+    <!-- ── Cart Body ── -->
+    <section class="max-w-[1280px] mx-auto px-5 sm:px-8 py-10 sm:py-14">
+      <div class="lg:grid lg:grid-cols-[1fr_380px] xl:grid-cols-[1fr_420px] gap-10 xl:gap-14">
+
+        <!-- Left: Cart Items -->
+        <div>
+          <div id="cart-items" class="space-y-4 sm:space-y-5 mb-8"></div>
+
+          <!-- Empty State -->
+          <div id="empty-state" class="hidden text-center py-20">
+            <span class="material-symbols-outlined text-stone-200 block mb-4" style="font-size:64px;">shopping_bag</span>
+            <h3 class="font-h3 text-xl text-stone-400 mb-2">Your cart is empty</h3>
+            <p class="text-stone-400 text-sm mb-6">Add some products to get started</p>
+            <a href="../pages/shop.html" class="inline-block rose-gold-gradient text-white font-button py-3 px-8 rounded-full text-sm">Shop Now</a>
+          </div>
+
+          <!-- Promo Code -->
+          <div id="promo-section" class="bg-white rounded-2xl border border-stone-100 p-4 sm:p-6 mb-4 hidden">
+            <h4 class="font-label-caps text-xs uppercase tracking-widest text-stone-700 mb-4">Promo Code</h4>
+            <div class="flex gap-3">
+              <input type="text" id="promo-input" placeholder="Enter code" class="flex-1 border border-stone-200 rounded-full px-4 py-2.5 text-sm focus:outline-none focus:border-secondary transition-colors bg-stone-50" />
+              <button onclick="applyPromo()" class="rose-gold-gradient text-white font-button text-xs px-5 py-2.5 rounded-full whitespace-nowrap">Apply</button>
+            </div>
+            <div id="promo-msg" class="mt-2 text-xs font-label-caps text-secondary hidden"></div>
+          </div>
+
+          <!-- Continue Shopping -->
+          <a href="../pages/shop.html" class="inline-flex items-center gap-2 text-stone-500 hover:text-secondary transition-colors font-label-caps text-xs uppercase tracking-widest">
+            <span class="material-symbols-outlined" style="font-size:16px;">arrow_back</span>
+            Continue Shopping
+          </a>
+        </div>
+
+        <!-- Right: Order Summary -->
+        <div class="mt-8 lg:mt-0" id="summary-panel">
+          <div class="order-summary-sticky bg-white rounded-2xl border border-stone-100 shadow-sm overflow-hidden">
+            <div class="bg-surface-container-low px-6 py-5 border-b border-stone-100">
+              <h2 class="font-h3 text-lg text-stone-900">Order Summary</h2>
+            </div>
+            <div class="px-6 py-5 space-y-4">
+              <!-- Dynamic line items -->
+              <div id="summary-lines" class="space-y-3"></div>
+
+              <div class="border-t border-stone-100 pt-4 space-y-3">
+                <div class="flex justify-between text-sm">
+                  <span class="text-stone-500">Subtotal</span>
+                  <span class="text-stone-800 font-medium" id="subtotal">$0.00</span>
+                </div>
+                <div class="flex justify-between text-sm">
+                  <span class="text-stone-500">Shipping</span>
+                  <span class="text-stone-500" id="shipping-cost">Calculated at checkout</span>
+                </div>
+                <div class="flex justify-between text-sm text-secondary hidden" id="discount-row">
+                  <span id="discount-label">Discount</span>
+                  <span id="discount-amount"></span>
+                </div>
+              </div>
+
+              <div class="border-t border-stone-100 pt-4">
+                <div class="flex justify-between">
+                  <span class="font-h3 text-base text-stone-900">Total</span>
+                  <span class="font-h3 text-lg text-stone-900" id="total">$0.00</span>
+                </div>
+                <p class="text-stone-400 text-xs mt-1">Taxes calculated at checkout</p>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 pt-2">
+                <div class="flex flex-col items-center gap-1 text-center p-2 rounded-xl bg-stone-50">
+                  <span class="material-symbols-outlined text-stone-400" style="font-size:18px;">verified_user</span>
+                  <span class="font-label-caps text-[9px] text-stone-400 uppercase tracking-wide leading-tight">Secure</span>
+                </div>
+                <div class="flex flex-col items-center gap-1 text-center p-2 rounded-xl bg-stone-50">
+                  <span class="material-symbols-outlined text-stone-400" style="font-size:18px;">autorenew</span>
+                  <span class="font-label-caps text-[9px] text-stone-400 uppercase tracking-wide leading-tight">Free Returns</span>
+                </div>
+                <div class="flex flex-col items-center gap-1 text-center p-2 rounded-xl bg-stone-50">
+                  <span class="material-symbols-outlined text-stone-400" style="font-size:18px;">eco</span>
+                  <span class="font-label-caps text-[9px] text-stone-400 uppercase tracking-wide leading-tight">Eco Pack</span>
+                </div>
+              </div>
+
+              <button class="w-full rose-gold-gradient text-white font-button py-4 rounded-full shadow-lg hover:translate-y-[-2px] transition-all duration-300 text-sm tracking-widest uppercase">
+                Proceed to Checkout
+              </button>
+
+              <div class="flex items-center justify-center gap-3 pt-1">
+                <span class="font-label-caps text-[10px] text-stone-300 uppercase tracking-widest">We accept</span>
+                <div class="flex gap-2">
+                  <div class="w-8 h-5 bg-stone-100 rounded text-[8px] flex items-center justify-center text-stone-400 font-bold">VISA</div>
+                  <div class="w-8 h-5 bg-stone-100 rounded text-[8px] flex items-center justify-center text-stone-400 font-bold">MC</div>
+                  <div class="w-8 h-5 bg-stone-100 rounded text-[8px] flex items-center justify-center text-stone-400 font-bold">UPI</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ── Footer ── -->
+  <footer class="bg-stone-50 border-t border-stone-200 mt-12">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 py-8 flex flex-col md:flex-row justify-between items-center gap-3 text-[10px] font-label-caps text-stone-400 uppercase tracking-widest">
+      <p>© <span id="current-year"></span> Mayaa Beauty. High-end Medical Grade Skincare.</p>
+      <div class="flex space-x-6"><span>Terms</span><span>Privacy</span><span>Returns</span></div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // ─── CART HELPERS ─────────────────────────────────────────────────
+    const FREE_SHIPPING_THRESHOLD = 250;
+    let promoDiscount = 0; // percentage e.g. 15 = 15%
+    let promoCode = '';
+
+    function getCart() {
+      try { return JSON.parse(localStorage.getItem('mayaa_cart') || '[]'); }
+      catch { return []; }
+    }
+    function saveCart(cart) {
+      localStorage.setItem('mayaa_cart', JSON.stringify(cart));
+    }
+
+    // ─── RENDER CART ──────────────────────────────────────────────────
+    function renderCart() {
+      const cart = getCart();
+      const container = document.getElementById('cart-items');
+      const emptyState = document.getElementById('empty-state');
+      const promoSection = document.getElementById('promo-section');
+      const summaryPanel = document.getElementById('summary-panel');
+      container.innerHTML = '';
+
+      if (cart.length === 0) {
+        emptyState.classList.remove('hidden');
+        promoSection.classList.add('hidden');
+        summaryPanel.classList.add('hidden');
+        document.getElementById('cart-count-label').textContent = '0 Items';
+        updateShippingBar(0);
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      promoSection.classList.remove('hidden');
+      summaryPanel.classList.remove('hidden');
+
+      const totalItems = cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById('cart-count-label').textContent = totalItems + (totalItems === 1 ? ' Item' : ' Items');
+
+      cart.forEach((item, idx) => {
+        const lineTotal = (item.priceNum * item.qty).toFixed(2);
+        const el = document.createElement('div');
+        el.className = 'cart-item bg-white rounded-2xl border border-stone-100 shadow-sm p-4 sm:p-6 flex gap-4 sm:gap-6 hover:shadow-md transition-shadow';
+        el.style.animationDelay = (idx * 0.07) + 's';
+        el.dataset.key = item.key;
+        el.innerHTML = `
+          <div class="w-24 h-24 sm:w-28 sm:h-28 flex-shrink-0 rounded-xl overflow-hidden bg-stone-50">
+            <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover" />
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-start justify-between gap-2 mb-1">
+              <span class="bg-primary-container text-primary px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-tighter">${item.badge}</span>
+              <button class="text-stone-300 hover:text-red-400 transition-colors flex-shrink-0" onclick="removeItem('${item.key}')" aria-label="Remove item">
+                <span class="material-symbols-outlined" style="font-size:18px;">close</span>
+              </button>
+            </div>
+            <h3 class="font-h3 text-base sm:text-lg text-stone-900 mt-1">${item.name}</h3>
+            <p class="text-stone-400 text-xs mb-3">${item.subtitle} · ${item.size}</p>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-1 border border-stone-200 rounded-full overflow-hidden">
+                <button class="qty-btn w-8 h-8 flex items-center justify-center text-stone-500 transition-colors" onclick="changeQty('${item.key}', -1)">
+                  <span class="material-symbols-outlined" style="font-size:16px;">remove</span>
+                </button>
+                <span class="qty-value w-6 text-center text-sm font-semibold text-stone-800">${item.qty}</span>
+                <button class="qty-btn w-8 h-8 flex items-center justify-center text-stone-500 transition-colors" onclick="changeQty('${item.key}', 1)">
+                  <span class="material-symbols-outlined" style="font-size:16px;">add</span>
+                </button>
+              </div>
+              <span class="font-body-md font-bold text-stone-900">$${lineTotal}</span>
+            </div>
+          </div>
+        `;
+        container.appendChild(el);
+      });
+
+      updateSummary();
+    }
+
+    function updateSummary() {
+      const cart = getCart();
+      const subtotal = cart.reduce((s, i) => s + i.priceNum * i.qty, 0);
+
+      // Summary line items
+      const linesEl = document.getElementById('summary-lines');
+      linesEl.innerHTML = cart.map(item => `
+        <div class="flex justify-between text-sm">
+          <span class="text-stone-500 truncate pr-2">${item.name} × ${item.qty}</span>
+          <span class="text-stone-800 font-medium flex-shrink-0">$${(item.priceNum * item.qty).toFixed(2)}</span>
+        </div>
+      `).join('');
+
+      let discountAmt = 0;
+      if (promoDiscount > 0) {
+        discountAmt = subtotal * promoDiscount / 100;
+        document.getElementById('discount-row').classList.remove('hidden');
+        document.getElementById('discount-label').textContent = 'Discount (' + promoCode + ')';
+        document.getElementById('discount-amount').textContent = '−$' + discountAmt.toFixed(2);
+      } else {
+        document.getElementById('discount-row').classList.add('hidden');
+      }
+
+      const total = subtotal - discountAmt;
+      document.getElementById('subtotal').textContent = '$' + subtotal.toFixed(2);
+      document.getElementById('total').textContent = '$' + total.toFixed(2);
+      updateShippingBar(subtotal);
+    }
+
+    function updateShippingBar(subtotal) {
+      const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
+      const pct = Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100);
+      document.getElementById('shipping-bar').style.width = pct + '%';
+      const msg = document.getElementById('shipping-msg');
+      if (remaining <= 0) {
+        msg.innerHTML = '🎉 You qualify for <span class="text-secondary font-bold">free shipping!</span>';
+        document.getElementById('shipping-cost').textContent = 'Free';
+      } else {
+        msg.innerHTML = `You're <span class="text-secondary font-bold">$${remaining.toFixed(2)}</span> away from free shipping`;
+        document.getElementById('shipping-cost').textContent = 'Calculated at checkout';
+      }
+    }
+
+    // ─── ACTIONS ──────────────────────────────────────────────────────
+    function changeQty(key, delta) {
+      const cart = getCart();
+      const item = cart.find(c => c.key === key);
+      if (!item) return;
+      item.qty = Math.max(1, item.qty + delta);
+      saveCart(cart);
+
+      // Update qty display & line price in DOM without full re-render
+      const el = document.querySelector(`[data-key="${key}"]`);
+      if (el) {
+        el.querySelector('.qty-value').textContent = item.qty;
+        el.querySelector('.font-body-md').textContent = '$' + (item.priceNum * item.qty).toFixed(2);
+      }
+      updateSummary();
+    }
+
+    function removeItem(key) {
+      const el = document.querySelector(`[data-key="${key}"]`);
+      if (el) {
+        el.style.transition = 'all 0.3s ease';
+        el.style.opacity = '0';
+        el.style.transform = 'translateX(20px)';
+        setTimeout(() => {
+          let cart = getCart().filter(c => c.key !== key);
+          saveCart(cart);
+          renderCart();
+        }, 300);
+      }
+    }
+
+    function applyPromo() {
+      const code = document.getElementById('promo-input').value.trim().toUpperCase();
+      const msg = document.getElementById('promo-msg');
+      msg.classList.remove('hidden');
+      msg.style.color = '';
+
+      const promoCodes = { 'GLOW15': 15, 'MAYA10': 10, 'BEAUTY20': 20 };
+      if (promoCodes[code]) {
+        promoDiscount = promoCodes[code];
+        promoCode = code;
+        msg.textContent = '✓ Code ' + code + ' applied — ' + promoDiscount + '% off!';
+        updateSummary();
+      } else {
+        msg.textContent = '✗ Invalid code. Try GLOW15';
+        msg.style.color = '#ba1a1a';
+      }
+    }
+
+    // ─── HAMBURGER ────────────────────────────────────────────────────
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    hamburger.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      hamburger.classList.toggle('is-open', isOpen);
+      hamburger.setAttribute('aria-expanded', isOpen);
+    });
+    document.addEventListener('click', (e) => {
+      if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) {
+        mobileMenu.classList.remove('open');
+        hamburger.classList.remove('is-open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // ─── INIT ─────────────────────────────────────────────────────────
+    renderCart();
+  </script>
+</body>
+</html>

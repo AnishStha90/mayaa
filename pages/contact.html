@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&amp;family=Noto+Serif:ital,wght@0,400;1,400&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-low": "#f5f3f1",
+            "surface-container-highest": "#e4e2e0",
+            "on-primary": "#ffffff",
+            "on-background": "#1b1c1b",
+            "tertiary-container": "#ffd6ed",
+            "background": "#fbf9f7",
+            "secondary-fixed": "#ffd9dd",
+            "on-tertiary-fixed": "#2d1225",
+            "inverse-primary": "#debfc2",
+            "on-primary-container": "#765e61",
+            "on-error": "#ffffff",
+            "surface-container": "#efedec",
+            "on-primary-fixed-variant": "#574144",
+            "tertiary-fixed-dim": "#e5bad4",
+            "surface-container-lowest": "#ffffff",
+            "error": "#ba1a1a",
+            "primary-fixed": "#fbdbde",
+            "secondary": "#8c4b55",
+            "error-container": "#ffdad6",
+            "outline-variant": "#d2c3c4",
+            "inverse-on-surface": "#f2f0ee",
+            "surface-variant": "#e4e2e0",
+            "primary-fixed-dim": "#debfc2",
+            "surface-container-high": "#e9e8e6",
+            "on-surface": "#1b1c1b",
+            "on-tertiary-fixed-variant": "#5d3d52",
+            "tertiary": "#76546a",
+            "surface-bright": "#fbf9f7",
+            "on-secondary-fixed-variant": "#70343e",
+            "on-error-container": "#93000a",
+            "tertiary-fixed": "#ffd8ee",
+            "on-secondary-container": "#7a3c46",
+            "inverse-surface": "#30302f",
+            "surface-tint": "#70585b",
+            "secondary-fixed-dim": "#ffb2bc",
+            "on-tertiary": "#ffffff",
+            "surface-dim": "#dbdad8",
+            "primary": "#70585b",
+            "on-primary-fixed": "#281719",
+            "surface": "#fbf9f7",
+            "on-tertiary-container": "#7c596f",
+            "secondary-container": "#feaab6",
+            "on-surface-variant": "#4f4445",
+            "on-secondary": "#ffffff",
+            "primary-container": "#fadadd",
+            "outline": "#807475",
+            "on-secondary-fixed": "#3a0915"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "lg": "4rem",
+            "gutter": "24px",
+            "base": "8px",
+            "xs": "0.5rem",
+            "xl": "8rem",
+            "container-max": "1280px",
+            "sm": "1rem",
+            "md": "2rem"
+          },
+          "fontFamily": {
+            "label-caps": ["manrope"],
+            "body-md": ["manrope"],
+            "h3": ["Noto Serif"],
+            "button": ["manrope"],
+            "h1": ["Noto Serif"],
+            "h2": ["Noto Serif"],
+            "body-lg": ["manrope"]
+          },
+          "fontSize": {
+            "label-caps": ["0.75rem", { "lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "600" }],
+            "body-md": ["1rem", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "h3": ["1.75rem", { "lineHeight": "1.3", "fontWeight": "400" }],
+            "button": ["0.875rem", { "lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "600" }],
+            "h1": ["3.5rem", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+            "h2": ["2.5rem", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "body-lg": ["1.125rem", { "lineHeight": "1.6", "fontWeight": "400" }]
+          }
+        },
+      },
+    }
+  </script>
+  <style>
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 0.5px solid rgba(222, 191, 194, 0.5);
+    }
+
+    .rose-gold-gradient {
+      background: linear-gradient(135deg, #fadadd 0%, #debfc2 100%);
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+
+    /* Mobile menu */
+    #mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, opacity 0.3s ease;
+      opacity: 0;
+    }
+
+    #mobile-menu.open {
+      max-height: 400px;
+      opacity: 1;
+    }
+
+    /* Hamburger icon animation */
+    .ham-bar {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: #1c1917;
+      transition: all 0.3s ease;
+      transform-origin: center;
+    }
+
+    #hamburger.is-open .bar1 {
+      transform: translateY(6px) rotate(45deg);
+    }
+
+    #hamburger.is-open .bar2 {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+
+    #hamburger.is-open .bar3 {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+
+    /* Horizontal filter scroll on mobile */
+    @media (max-width: 767px) {
+      .filter-sidebar {
+        display: flex;
+        flex-direction: row;
+        overflow-x: auto;
+        gap: 1.5rem;
+        padding-bottom: 0.75rem;
+        scrollbar-width: none;
+      }
+
+      .filter-sidebar::-webkit-scrollbar {
+        display: none;
+      }
+
+      .filter-sidebar>div {
+        min-width: 180px;
+      }
+
+      .filter-sidebar .border-t {
+        border-top: none;
+        padding-top: 0;
+        border-left: 1px solid #d2c3c4;
+        padding-left: 1.5rem;
+      }
+    }
+
+    /* ===== FOOTER TEXT COLOR FIXES — ALL TEXT TO WHITE ===== */
+    footer,
+    footer *,
+    footer .text-cream,
+    footer .text-cream\/40,
+    footer .text-cream\/45,
+    footer .text-cream\/25,
+    footer .text-cream\/80,
+    footer .text-cream\/30 {
+      color: #FFFFFF !important;
+    }
+
+    /* Keep hover effects with rose tint */
+    footer a:hover,
+    footer .hover\:text-rose:hover,
+    footer .hover\:text-rose\/60:hover {
+      color: #e8a598 !important;
+    }
+
+    /* Border colors to subtle white */
+    footer .border-cream\/15,
+    footer .border-cream\/8,
+    footer .border-cream\/40,
+    footer .border-rose\/30,
+    footer .border-rose\/40 {
+      border-color: rgba(255, 255, 255, 0.25) !important;
+    }
+
+    /* Icons */
+    footer .material-symbols-outlined {
+      color: #FFFFFF !important;
+    }
+
+    /* Icon circle borders */
+    footer .w-8.h-8.rounded-full {
+      border-color: rgba(255, 255, 255, 0.25) !important;
+    }
+
+    footer .w-8.h-8.rounded-full:hover {
+      border-color: #e8a598 !important;
+    }
+
+    footer .w-8.h-8.rounded-full:hover .material-symbols-outlined {
+      color: #e8a598 !important;
+    }
+
+    /* Button primary (Book Consultation) */
+    footer .btn-primary {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #FFFFFF !important;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s;
+    }
+
+    footer .btn-primary:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: #e8a598;
+      color: #e8a598 !important;
+    }
+
+    /* Footer bottom border */
+    footer .border-t {
+      border-top-color: rgba(255, 255, 255, 0.12) !important;
+    }
+
+    /* Logo image — make it visible on dark bg */
+    footer img {
+      filter: brightness(0) invert(1);
+      opacity: 0.9;
+    }
+  </style>
+</head>
+
+<body class="bg-background text-on-background font-body-md">
+   <!-- ── Top App Bar ── -->
+  <header class="fixed top-0 w-full z-50 glass-panel border-b border-stone-200/50 shadow-sm shadow-stone-200/20">
+    <nav class="w-full max-w-[1280px] mx-auto px-4 sm:px-6 xl:px-8">
+      <div class="flex justify-between items-center py-3.5 lg:py-4">
+
+        <!-- Desktop Layout (hidden on mobile) -->
+        <!-- Left Side: Shop & Explore -->
+        <div
+          class="hidden lg:flex items-center space-x-6 xl:space-x-8 font-label-caps uppercase tracking-widest text-[11px] xl:text-[12px]">
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="shop.html">Shop</a>
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="services.html">Service</a>
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="guide.html">Guide</a>
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="explore.html">Explore</a>
+    
+        </div>
+
+        <!-- Centered Logo (Desktop only) -->
+        <div class="hidden lg:block absolute left-1/2 transform -translate-x-1/2">
+          <a href="../index.html">
+            <img src="../image/logo-removebg-preview.png" alt="Mayaa Beauty Logo" class="h-24 w-auto object-contain">
+          </a>
+        </div>
+
+        <!-- Right Side: Desktop Menu -->
+        <div
+          class="hidden lg:flex items-center space-x-6 xl:space-x-8 font-label-caps uppercase tracking-widest text-[11px] xl:text-[12px]">
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="about.html">About</a>
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="account.html">Account</a>
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="cart.html">Cart</a>
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="contact.html">Contact</a>
+        </div>
+
+        <!-- Mobile Layout (visible only on mobile/tablet) -->
+        <div class="flex items-center justify-between w-full lg:hidden">
+          <!-- Logo on left -->
+          <a href="../index.html">
+            <img src="../image/logo-removebg-preview.png" alt="Mayaa Beauty Logo" class="h-20 w-auto object-contain">
+          </a>
+
+          <!-- Icons + Hamburger on right -->
+          <div class="flex items-center gap-2 sm:gap-3 text-stone-900">
+            <a href="cart.html" class="w-8 h-8 flex items-center justify-center text-bark/70">
+            <span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+          </a>
+            <!-- Hamburger -->
+            <button id="hamburger"
+              class="flex flex-col justify-center items-center gap-[5px] w-8 h-8 ml-1 focus:outline-none"
+              aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
+              <span class="ham-bar bar1"></span>
+              <span class="ham-bar bar2"></span>
+              <span class="ham-bar bar3"></span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Mobile + Tablet Dropdown Menu (hidden on lg+) -->
+      <div id="mobile-menu" role="navigation" aria-label="Mobile navigation" class="lg:hidden">
+        <ul class="flex flex-col pb-4 pt-1 space-y-0.5 font-label-caps text-[12px] uppercase tracking-widest border-t border-stone-200/60">
+
+           <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+             href="about.html">About</a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="account.html">Account</a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="cart.html">Cart</a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="contact.html">Contact</a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="explore.html">Explore</a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="guide.html">Guide</a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="services.html">Services</a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="shop.html">Shop</a>
+          </li>
+
+        </ul>
+      </div>
+  </header>
+  <!-- Hero Section -->
+  <section class="relative h-[614px] flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img class="w-full h-full object-cover scale-105"
+        data-alt="A serene spa environment with soft, diffused sunlight filtering through linen curtains. In the background, a minimalist stone bowl holds fresh water and pink rose petals. The lighting is ethereal and high-key, creating a warm, ivory and rose-toned aesthetic that evokes a sense of medical-grade luxury and calm. The atmosphere is quiet, indulgent, and professional."
+        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAv4DuzAb0A0ErZUG_6DBNYJqcXhx2r4VVYmFjwjD8u-3vySZ-Nz_vKI3BocltgsDFxqXM7h4hqA630rYXnH5ALnifFWCxn655WibB0o3Wc_Ag9QHwCUyxUrUF3S9sZyL2NAkSrfucOPkMyKk0eqEGIZgbGvSqBs0BIWC1TTzkOez9TRT5SDm1UrWANxqsgNsCxQ7s1KZXRSXJpga6GwPusyv2fNwZfSGPjqUqLLJ9gjErs7iHgGgvCFRLwyS5qi1pVcW5sbrC_EQ" />
+      <div class="absolute inset-0 bg-white/20 backdrop-blur-[2px]"></div>
+    </div>
+    <div class="relative z-10 text-center px-6">
+      <h1 class="font-h1 text-h1 text-on-background mb-4">Get in Touch</h1>
+      <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto italic">
+        Whether you have a question about our medical-grade formulas or wish to book a bespoke sanctuary experience, our
+        specialists are here to guide your journey.
+      </p>
+    </div>
+  </section>
+  <!-- Contact & Support Grid -->
+  <section class="max-w-7xl mx-auto px-8 -mt-24 relative z-20 pb-xl">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+      <!-- Contact Form -->
+      <div class="lg:col-span-7">
+        <div class="glass-panel p-md md:p-lg rounded-xl shadow-sm">
+          <h2 class="font-h2 text-h2 mb-8">Send an Inquiry</h2>
+          <form class="space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="space-y-2">
+                <label class="font-label-caps text-label-caps text-on-surface-variant uppercase">Full Name</label>
+                <input
+                  class="w-full bg-surface-container-lowest border border-outline-variant focus:border-secondary-container focus:ring-1 focus:ring-secondary-container rounded-lg py-3 px-4 outline-none transition-all font-body-md"
+                  placeholder="Evelyn Rose" type="text" />
+              </div>
+              <div class="space-y-2">
+                <label class="font-label-caps text-label-caps text-on-surface-variant uppercase">Email Address</label>
+                <input
+                  class="w-full bg-surface-container-lowest border border-outline-variant focus:border-secondary-container focus:ring-1 focus:ring-secondary-container rounded-lg py-3 px-4 outline-none transition-all font-body-md"
+                  placeholder="evelyn@example.com" type="email" />
+              </div>
+            </div>
+            <div class="space-y-2">
+              <label class="font-label-caps text-label-caps text-on-surface-variant uppercase">Subject</label>
+              <input
+                class="w-full bg-surface-container-lowest border border-outline-variant focus:border-secondary-container focus:ring-1 focus:ring-secondary-container rounded-lg py-3 px-4 outline-none transition-all font-body-md"
+                placeholder="Appointment Inquiry" type="text" />
+            </div>
+            <div class="space-y-2">
+              <label class="font-label-caps text-label-caps text-on-surface-variant uppercase">Your Message</label>
+              <textarea
+                class="w-full bg-surface-container-lowest border border-outline-variant focus:border-secondary-container focus:ring-1 focus:ring-secondary-container rounded-lg py-3 px-4 outline-none transition-all font-body-md resize-none"
+                placeholder="How can we assist you today?" rows="5"></textarea>
+            </div>
+            <button
+              class="rose-gold-gradient w-full md:w-auto px-12 py-4 rounded-full font-button text-button text-on-primary-fixed shadow-md hover:shadow-lg transition-all active:scale-[0.98]"
+              type="submit">
+              SEND MESSAGE
+            </button>
+          </form>
+        </div>
+      </div>
+      <!-- Support & FAQs Side -->
+      <div class="lg:col-span-5 flex flex-col gap-gutter">
+        <div class="bg-surface-container-low p-md rounded-xl border border-white/50">
+          <h3 class="font-h3 text-h3 mb-6">Support &amp; FAQs</h3>
+          <div class="space-y-4">
+            <a class="flex items-center justify-between group p-4 bg-white/40 rounded-lg hover:bg-white/80 transition-all border border-transparent hover:border-rose-100"
+              href="#">
+              <span class="font-body-md text-on-surface">Shipping &amp; Global Delivery</span>
+              <span
+                class="material-symbols-outlined text-rose-300 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            </a>
+            <a class="flex items-center justify-between group p-4 bg-white/40 rounded-lg hover:bg-white/80 transition-all border border-transparent hover:border-rose-100"
+              href="#">
+              <span class="font-body-md text-on-surface">Returns &amp; Exchanges</span>
+              <span
+                class="material-symbols-outlined text-rose-300 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            </a>
+            <a class="flex items-center justify-between group p-4 bg-white/40 rounded-lg hover:bg-white/80 transition-all border border-transparent hover:border-rose-100"
+              href="#">
+              <span class="font-body-md text-on-surface">Managing Appointments</span>
+              <span
+                class="material-symbols-outlined text-rose-300 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+        <div class="bg-tertiary-container/30 p-md rounded-xl border border-tertiary-container/50">
+          <h3 class="font-h3 text-h3 mb-4">Connect with Us</h3>
+          <p class="font-body-md text-on-surface-variant mb-6 italic">Join our community for daily rituals and skin
+            health insights.</p>
+          <div class="flex items-center space-x-4">
+            <a class="w-12 h-12 flex items-center justify-center rounded-full bg-white text-secondary hover:bg-secondary-container transition-colors"
+              href="#">
+              <span class="material-symbols-outlined" data-icon="photo_camera">photo_camera</span>
+            </a>
+            <a class="w-12 h-12 flex items-center justify-center rounded-full bg-white text-secondary hover:bg-secondary-container transition-colors"
+              href="#">
+              <span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+            </a>
+            <a class="w-12 h-12 flex items-center justify-center rounded-full bg-white text-secondary hover:bg-secondary-container transition-colors"
+              href="#">
+              <span class="material-symbols-outlined" data-icon="work">work</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Visit Our Sanctuary -->
+  <section class="bg-surface-container-lowest py-xl border-y border-rose-100/30">
+    <div class="max-w-7xl mx-auto px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <div class="order-2 md:order-1">
+          <div class="aspect-video w-full rounded-xl overflow-hidden shadow-sm border border-outline-variant/30">
+            <img class="w-full h-full object-cover"
+              data-alt="A clean, minimalist map illustration of a luxury district in Paris, France. The map features an ivory and warm beige palette with elegant rose gold accents for the main sanctuary location. The surrounding buildings are rendered in simple geometric shapes, emphasizing an upscale, calm urban environment. Soft diffused lighting gives the map a premium, high-end design feel."
+              data-location="Paris, France"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1oJNP5FNMwptjDkB3of4aN0EjW4wot7BHvltEe_dMJJEmXVxj6WJzHLtA8JNFsIrWmT-06jEupcFV8THdeGnFrfBQxwbM16P8wDdIIBBhu5h52R_oVgjDQV2DVtGxUciGaChpdpH3bKWOn1FFVjIwK0b7p8Ur4lT6Yr0779Q-HVBaUZfbvf3yzb-az-Q8Xy7UCtw3Kl5eDdcWlwBosNHULtF7Cd9K8AWSozQckyCcVG24R0dN9IvtywqB-b05202rwAXLsGXjPA" />
+          </div>
+        </div>
+        <div class="order-1 md:order-2 space-y-8">
+          <div>
+            <h2 class="font-h2 text-h2 mb-2">Visit Our Sanctuary</h2>
+            <p class="font-body-md text-on-surface-variant italic">A space for consultation and clinical rejuvenation.
+            </p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+            <div class="space-y-3">
+              <h4 class="font-label-caps text-label-caps text-primary uppercase">Location</h4>
+              <p class="font-body-md text-on-surface leading-relaxed">
+                New Road<br />
+                Kathmandu, Nepal
+              </p>
+            </div>
+            <div class="space-y-3">
+              <h4 class="font-label-caps text-label-caps text-primary uppercase">Hours</h4>
+              <p class="font-body-md text-on-surface leading-relaxed">
+                Mon — Fri: 9am - 7pm<br />
+                Saturday: 10am - 5pm
+              </p>
+            </div>
+          </div>
+          <div class="pt-4">
+            <a class="inline-flex items-center space-x-3 text-secondary hover:text-rose-400 transition-colors"
+              href="tel:+33123456789">
+              <span class="material-symbols-outlined">call</span>
+              <span class="font-button text-button">+977 9823456789</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  </main>
+   <!-- ════════════════════════════════════════
+         NEWSLETTER
+    ════════════════════════════════════════ -->
+    <section class="py-20 bg-bark fade-up">
+      <div class="max-w-[700px] mx-auto px-6 text-center">
+        <div class="flex items-center justify-center gap-3 mb-5">
+          <div class="w-8 h-px bg-rose/50"></div>
+          <span class="text-[9px] tracking-[0.28em] uppercase text-rose font-medium">Join Our World</span>
+          <div class="w-8 h-px bg-rose/50"></div>
+        </div>
+        <h2 class="font-serif text-4xl sm:text-5xl font-light text-cream mb-4">Exclusive Access &<br /><em class="italic text-rose">Clinical Insights</em></h2>
+        <p class="text-cream/40 text-sm leading-relaxed mb-10 max-w-sm mx-auto">Subscribe for early access to new collections, dermatologist tips, and member-only benefits.</p>
+        <div class="flex gap-0 max-w-sm mx-auto">
+          <input type="email" placeholder="Your email address" class="email-input flex-1 border-b border-rose/30 py-3 px-0 text-cream bg-transparent placeholder-cream/30 focus:border-rose outline-none text-sm tracking-wide" style="color:#faf7f2;" />
+          <button class="ml-4 text-[10px] tracking-[0.2em] uppercase font-medium text-rose border-b border-rose/40 pb-1 whitespace-nowrap hover:border-rose transition-colors flex-shrink-0">Subscribe</button>
+        </div>
+      </div>
+    </section>
+
+  <!-- ════════════════════════════════════════
+       FOOTER — ALL TEXT CHANGED TO WHITE
+  ════════════════════════════════════════ -->
+  <footer class="bg-[#332220] text-cream/60">
+    <div class="max-w-[1340px] mx-auto px-6 xl:px-10 py-16 grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-8 lg:gap-12">
+
+      <!-- Brand: centered on mobile, left-aligned on md+ -->
+      <div class="flex flex-col items-center text-center md:items-start md:text-left">
+        <a href="../index.html">
+          <img src="../image/logo-removebg-preview.png" alt="Mayaa Beauty" class="h-16 w-auto object-contain mb-5 brightness-200 opacity-90" />
+        </a>
+        <p class="text-sm leading-relaxed text-cream/45 max-w-xs mb-6">Elevating daily rituals through medical-grade formulations and the wisdom of nature.</p>
+        <div class="flex gap-3 justify-center md:justify-start">
+          <a href="#" class="w-8 h-8 rounded-full border border-cream/15 flex items-center justify-center hover:border-rose hover:text-rose transition-colors text-cream/40">
+            <span class="material-symbols-outlined text-[15px]">photo_camera</span>
+          </a>
+          <a href="#" class="w-8 h-8 rounded-full border border-cream/15 flex items-center justify-center hover:border-rose hover:text-rose transition-colors text-cream/40">
+            <span class="material-symbols-outlined text-[15px]">share</span>
+          </a>
+          <a href="#" class="w-8 h-8 rounded-full border border-cream/15 flex items-center justify-center hover:border-rose hover:text-rose transition-colors text-cream/40">
+            <span class="material-symbols-outlined text-[15px]">play_circle</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Explore: centered on mobile, left-aligned on md+ -->
+      <div class="flex flex-col items-center text-center md:items-start md:text-left">
+        <h4 class="text-[10px] tracking-[0.22em] uppercase font-medium text-cream/80 mb-5">Explore</h4>
+        <ul class="space-y-3 text-sm">
+          <li><a href="shop.html" class="hover:text-rose transition-colors">Shop All</a></li>
+          <li><a href="about.html#our-story" class="hover:text-rose transition-colors">Our Story</a></li>
+          <li><a href="#" class="hover:text-rose transition-colors">Clinics</a></li>
+          <li><a href="account.html#tab-rewards" class="hover:text-rose transition-colors">Rewards</a></li>
+          <li><a href="guide.html" class="hover:text-rose transition-colors">Beauty Guide</a></li>
+        </ul>
+      </div>
+
+      <!-- Support: centered on mobile, left-aligned on md+ -->
+      <div class="flex flex-col items-center text-center md:items-start md:text-left">
+        <h4 class="text-[10px] tracking-[0.22em] uppercase font-medium text-cream/80 mb-5">Support</h4>
+        <ul class="space-y-3 text-sm">
+          <li><a href="#" class="hover:text-rose transition-colors">Shipping Info</a></li>
+          <li><a href="#" class="hover:text-rose transition-colors">Returns</a></li>
+          <li><a href="#" class="hover:text-rose transition-colors">FAQ</a></li>
+          <li><a href="#" class="hover:text-rose transition-colors">Privacy Policy</a></li>
+          <li><a href="contact.html" class="hover:text-rose transition-colors">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact: centered on mobile, left-aligned on md+ -->
+      <div class="flex flex-col items-center text-center md:items-start md:text-left">
+        <h4 class="text-[10px] tracking-[0.22em] uppercase font-medium text-cream/80 mb-5">Get In Touch</h4>
+        <div class="space-y-3 text-sm">
+          <div class="flex items-start gap-2 justify-center md:justify-start">
+            <span class="material-symbols-outlined text-rose text-[15px] mt-0.5">location_on</span>
+            <span>Mayaa Beauty Studio<br />Kathmandu, Nepal</span>
+          </div>
+          <div class="flex items-center gap-2 justify-center md:justify-start">
+            <span class="material-symbols-outlined text-rose text-[15px]">mail</span>
+            <a href="mailto:hello@mayaabeauty.com" class="hover:text-rose transition-colors">hello@mayaabeauty.com</a>
+          </div>
+        </div>
+        <div class="mt-8">
+          <a href="contact.html" class="btn-primary text-[10px] py-3 px-6">
+            Book Consultation
+            <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer bottom -->
+    <div class="border-t border-cream/8 max-w-[1340px] mx-auto px-6 xl:px-10 py-6 flex flex-col items-center gap-3 md:flex-row md:justify-between text-[10px] tracking-[0.15em] uppercase text-cream/25 text-center md:text-left">
+      <p>© <span id="year"></span> Mayaa Beauty. High-end Medical Grade Skincare.</p>
+      <div class="flex gap-5">
+        <a href="#" class="hover:text-rose/60 transition-colors">Terms</a>
+        <a href="#" class="hover:text-rose/60 transition-colors">Privacy</a>
+        <a href="#" class="hover:text-rose/60 transition-colors">Returns</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+      // ✅ Hamburger menu toggle functionality (fixed)
+      (function () {
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (hamburger && mobileMenu) {
+          // Toggle function
+          const toggleMenu = function (event) {
+            if (event) event.stopPropagation();
+            const isOpen = hamburger.classList.contains('is-open');
+            if (!isOpen) {
+              hamburger.classList.add('is-open');
+              mobileMenu.classList.add('open');
+              hamburger.setAttribute('aria-expanded', 'true');
+            } else {
+              hamburger.classList.remove('is-open');
+              mobileMenu.classList.remove('open');
+              hamburger.setAttribute('aria-expanded', 'false');
+            }
+          };
+
+          // Click handler
+          hamburger.addEventListener('click', toggleMenu);
+
+          // Optional: Close menu when a link is clicked (better UX)
+          const menuLinks = mobileMenu.querySelectorAll('a');
+          menuLinks.forEach(link => {
+            link.addEventListener('click', function () {
+              hamburger.classList.remove('is-open');
+              mobileMenu.classList.remove('open');
+              hamburger.setAttribute('aria-expanded', 'false');
+            });
+          });
+        }
+      })();
+  </script>
+</body>
+
+</html>

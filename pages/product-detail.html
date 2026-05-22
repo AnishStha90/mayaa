@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Product | Mayaa Beauty</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@300;400;700&family=Manrope:wght@300;400;600&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#70585b",
+                        "tertiary": "#76546a",
+                        "primary-container": "#fadadd",
+                        "surface-container-low": "#f5f3f1",
+                        "on-surface": "#1b1c1b",
+                        "outline-variant": "#d2c3c4",
+                        "on-tertiary": "#ffffff",
+                        "surface": "#fbf9f7",
+                        "on-secondary": "#ffffff",
+                        "on-surface-variant": "#4f4445",
+                        "surface-container-high": "#e9e8e6",
+                        "on-secondary-container": "#7a3c46",
+                        "on-background": "#1b1c1b",
+                        "secondary": "#8c4b55",
+                        "surface-container": "#efedec",
+                        "on-primary": "#ffffff",
+                        "surface-container-lowest": "#ffffff"
+                    },
+                    fontFamily: {
+                        "body-md": ["manrope"],
+                        "label-caps": ["manrope"],
+                        "body-lg": ["manrope"],
+                        "h3": ["Noto Serif"],
+                        "h1": ["Noto Serif"],
+                        "h2": ["Noto Serif"],
+                        "button": ["manrope"]
+                    },
+                    fontSize: {
+                        "body-md": ["1rem", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "label-caps": ["0.75rem", { "lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "body-lg": ["1.125rem", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "h3": ["1.75rem", { "lineHeight": "1.3", "fontWeight": "400" }],
+                        "h1": ["3.5rem", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+                        "h2": ["2.5rem", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+                        "button": ["0.875rem", { "lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 0.5px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .rose-gold-gradient {
+            background: linear-gradient(135deg, #e5bad4 0%, #feaab6 100%);
+        }
+
+        .thumb-btn.active {
+            border-color: #8c4b55;
+        }
+
+        .qty-btn {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #d6d3d1;
+            background: white;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .qty-btn:hover {
+            background: #f5f3f1;
+        }
+
+        .accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease;
+        }
+
+        .accordion-body.open {
+            max-height: 400px;
+        }
+
+        .accordion-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-item.open .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        #not-found {
+            display: none;
+        }
+
+        #mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, opacity 0.3s ease;
+            opacity: 0;
+        }
+
+        #mobile-menu.open {
+            max-height: 400px;
+            opacity: 1;
+        }
+
+        .ham-bar {
+            display: block;
+            width: 22px;
+            height: 1.5px;
+            background: #1c1917;
+            transition: all 0.3s ease;
+            transform-origin: center;
+        }
+
+        #hamburger.is-open .bar1 {
+            transform: translateY(6px) rotate(45deg);
+        }
+
+        #hamburger.is-open .bar2 {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+
+        #hamburger.is-open .bar3 {
+            transform: translateY(-6px) rotate(-45deg);
+        }
+
+        /* Cart toast */
+        #cart-toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 100;
+            background: white;
+            border: 1px solid #f0ebe4;
+            border-radius: 1rem;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            padding: 1rem 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transform: translateY(120%);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            min-width: 260px;
+            max-width: 320px;
+        }
+
+        #cart-toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body class="bg-surface text-on-background font-body-md">
+
+    <!-- ── Top App Bar ── -->
+  <header class="fixed top-0 w-full z-50 glass-panel border-b border-stone-200/50 shadow-sm shadow-stone-200/20">
+    <nav class="w-full max-w-[1280px] mx-auto px-4 sm:px-6 xl:px-8">
+      <div class="flex justify-between items-center py-3.5 lg:py-4">
+
+        <!-- Desktop Layout (hidden on mobile) -->
+        <!-- Left Side: Shop & Explore -->
+        <div
+          class="hidden lg:flex items-center space-x-6 xl:space-x-8 font-label-caps uppercase tracking-widest text-[11px] xl:text-[12px]">
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="shop.html">Shop</a>
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="services.html">Service</a>
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="guide.html">Guide</a>
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="explore.html">Explore</a>
+    
+        </div>
+
+        <!-- Centered Logo (Desktop only) -->
+        <div class="hidden lg:block absolute left-1/2 transform -translate-x-1/2">
+          <a href="../index.html">
+            <img src="../image/logo-removebg-preview.png" alt="Mayaa Beauty Logo" class="h-24 w-auto object-contain">
+          </a>
+        </div>
+
+        <!-- Right Side: Desktop Menu -->
+        <div
+          class="hidden lg:flex items-center space-x-6 xl:space-x-8 font-label-caps uppercase tracking-widest text-[11px] xl:text-[12px]">
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="about.html">About</a>
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="account.html">Account</a>
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="cart.html">Cart</a>
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="contact.html">Contact</a>
+        </div>
+
+        <!-- Mobile Layout (visible only on mobile/tablet) -->
+        <div class="flex items-center justify-between w-full lg:hidden">
+          <!-- Logo on left -->
+          <a href="../index.html">
+            <img src="../image/logo-removebg-preview.png" alt="Mayaa Beauty Logo" class="h-20 w-auto object-contain">
+          </a>
+
+          <!-- Icons + Hamburger on right -->
+          <div class="flex items-center gap-2 sm:gap-3 text-stone-900">
+            <a href="cart.html" class="w-8 h-8 flex items-center justify-center text-bark/70">
+            <span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+          </a>
+            <!-- Hamburger -->
+            <button id="hamburger"
+              class="flex flex-col justify-center items-center gap-[5px] w-8 h-8 ml-1 focus:outline-none"
+              aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
+              <span class="ham-bar bar1"></span>
+              <span class="ham-bar bar2"></span>
+              <span class="ham-bar bar3"></span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Mobile + Tablet Dropdown Menu (hidden on lg+) -->
+      <div id="mobile-menu" role="navigation" aria-label="Mobile navigation" class="lg:hidden">
+        <ul class="flex flex-col pb-4 pt-1 space-y-0.5 font-label-caps text-[12px] uppercase tracking-widest border-t border-stone-200/60">
+
+           <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+             href="about.html">About</a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="account.html">Account</a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="cart.html">Cart</a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="contact.html">Contact</a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="explore.html">Explore</a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="guide.html">Guide</a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="services.html">Services</a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="shop.html">Shop</a>
+          </li>
+
+        </ul>
+      </div>
+  </header>
+
+    <main class="pt-[68px] lg:pt-[72px]">
+
+        <!-- ── 404 Not Found ── -->
+        <div id="not-found" class="min-h-[60vh] flex flex-col items-center justify-center text-center px-5">
+            <span class="material-symbols-outlined text-stone-300 mb-4"
+                style="font-size:4rem;">sentiment_dissatisfied</span>
+            <h2 class="font-h2 text-2xl text-stone-800 mb-2">Product not found</h2>
+            <p class="text-stone-500 text-sm mb-6">The product you're looking for doesn't exist or has been removed.</p>
+            <a href="../../index.html"
+                class="rose-gold-gradient text-white font-button py-3 px-8 rounded-full text-sm">Back to Home</a>
+        </div>
+
+        <!-- ── Product Detail ── -->
+        <div id="product-page" class="opacity-0 transition-opacity duration-300">
+
+            <!-- Breadcrumb -->
+            <div class="max-w-[1280px] mx-auto px-5 sm:px-8 pt-8 pb-4">
+                <nav class="flex items-center gap-2 text-xs font-label-caps text-stone-400 uppercase tracking-widest">
+                    <a href="../../index.html" class="hover:text-secondary transition-colors">Home</a>
+                    <span class="material-symbols-outlined" style="font-size:14px;">chevron_right</span>
+                    <a href="../../pages/shop.html" class="hover:text-secondary transition-colors">Shop</a>
+                    <span class="material-symbols-outlined" style="font-size:14px;">chevron_right</span>
+                    <span id="breadcrumb-name" class="text-stone-600"></span>
+                </nav>
+            </div>
+
+            <!-- Main product layout -->
+            <section class="max-w-[1280px] mx-auto px-5 sm:px-8 py-6 sm:py-10">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 xl:gap-16 items-start">
+
+                    <!-- Left: Image gallery -->
+                    <div class="flex flex-col-reverse sm:flex-row gap-4">
+                        <div class="flex sm:flex-col gap-3 overflow-x-auto sm:overflow-visible">
+                            <button
+                                class="thumb-btn active flex-shrink-0 w-16 h-16 sm:w-20 sm:h-20 rounded-lg overflow-hidden border-2 border-stone-200 transition-colors"
+                                data-index="0">
+                                <img id="thumb-0" class="w-full h-full object-cover" src="" alt="" />
+                            </button>
+                            <button
+                                class="thumb-btn flex-shrink-0 w-16 h-16 sm:w-20 sm:h-20 rounded-lg overflow-hidden border-2 border-stone-200 transition-colors"
+                                data-index="1">
+                                <img id="thumb-1" class="w-full h-full object-cover" src="" alt="" />
+                            </button>
+                            <button
+                                class="thumb-btn flex-shrink-0 w-16 h-16 sm:w-20 sm:h-20 rounded-lg overflow-hidden border-2 border-stone-200 transition-colors"
+                                data-index="2">
+                                <img id="thumb-2" class="w-full h-full object-cover" src="" alt="" />
+                            </button>
+                        </div>
+                        <div class="flex-1 rounded-2xl overflow-hidden bg-surface-container-low aspect-square">
+                            <img id="main-image" class="w-full h-full object-cover transition-opacity duration-300"
+                                src="" alt="" />
+                        </div>
+                    </div>
+
+                    <!-- Right: Product info -->
+                    <div class="flex flex-col gap-6">
+
+                        <div>
+                            <span id="product-badge"
+                                class="inline-block bg-primary-container text-primary px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-tighter mb-3"></span>
+                            <h1 id="product-name" class="font-h1 text-3xl sm:text-4xl text-stone-900 mb-1"></h1>
+                            <p id="product-subtitle"
+                                class="text-stone-400 font-label-caps text-xs uppercase tracking-widest mt-2"></p>
+                        </div>
+
+                        <div class="flex items-center gap-5">
+                            <span id="product-price" class="font-h2 text-2xl text-stone-900"></span>
+                            <div class="flex items-center gap-1">
+                                <span class="material-symbols-outlined text-amber-400"
+                                    style="font-size:18px; font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">star</span>
+                                <span class="material-symbols-outlined text-amber-400"
+                                    style="font-size:18px; font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">star</span>
+                                <span class="material-symbols-outlined text-amber-400"
+                                    style="font-size:18px; font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">star</span>
+                                <span class="material-symbols-outlined text-amber-400"
+                                    style="font-size:18px; font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">star</span>
+                                <span class="material-symbols-outlined text-amber-300"
+                                    style="font-size:18px; font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;">star_half</span>
+                                <span class="text-stone-400 text-xs ml-1">(128 reviews)</span>
+                            </div>
+                        </div>
+
+                        <p id="product-description" class="text-stone-600 text-sm sm:text-base leading-relaxed"></p>
+
+                        <!-- Size selector -->
+                        <div>
+                            <p class="font-label-caps text-xs text-stone-700 uppercase tracking-widest mb-3">Size</p>
+                            <div id="size-options" class="flex gap-3 flex-wrap"></div>
+                        </div>
+
+                        <!-- Quantity + Add to Cart -->
+                        <div class="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
+                            <div class="flex items-center border border-stone-200 rounded-lg overflow-hidden">
+                                <button class="qty-btn rounded-l-lg" id="qty-minus" aria-label="Decrease quantity">
+                                    <span class="material-symbols-outlined" style="font-size:18px;">remove</span>
+                                </button>
+                                <span id="qty-value" class="w-10 text-center text-sm font-medium select-none">1</span>
+                                <button class="qty-btn rounded-r-lg" id="qty-plus" aria-label="Increase quantity">
+                                    <span class="material-symbols-outlined" style="font-size:18px;">add</span>
+                                </button>
+                            </div>
+                            <button id="add-to-cart-btn"
+                                class="rose-gold-gradient text-white font-button py-3.5 px-8 rounded-full shadow-sm hover:translate-y-[-2px] transition-all duration-300 text-sm flex-1 sm:flex-none flex items-center justify-center gap-2">
+                                <span class="material-symbols-outlined" style="font-size:18px;">shopping_bag</span>
+                                Add to Cart
+                            </button>
+                            <button
+                                class="w-12 h-12 rounded-full border border-stone-200 flex items-center justify-center hover:bg-stone-50 transition-colors"
+                                aria-label="Add to wishlist">
+                                <span class="material-symbols-outlined text-stone-400"
+                                    style="font-size:20px;">favorite_border</span>
+                            </button>
+                        </div>
+
+                        <!-- Trust badges -->
+                        <div class="flex flex-wrap gap-4 pt-2 border-t border-stone-100">
+                            <div class="flex items-center gap-2 text-xs text-stone-500">
+                                <span class="material-symbols-outlined text-secondary"
+                                    style="font-size:16px;">verified</span>
+                                Medical Grade
+                            </div>
+                            <div class="flex items-center gap-2 text-xs text-stone-500">
+                                <span class="material-symbols-outlined text-secondary"
+                                    style="font-size:16px;">eco</span>
+                                Vegan &amp; Cruelty Free
+                            </div>
+                            <div class="flex items-center gap-2 text-xs text-stone-500">
+                                <span class="material-symbols-outlined text-secondary"
+                                    style="font-size:16px;">local_shipping</span>
+                                Free shipping over $75
+                            </div>
+                        </div>
+
+                        <!-- Accordion -->
+                        <div class="border-t border-stone-100 pt-4 flex flex-col gap-0 divide-y divide-stone-100">
+                            <div class="accordion-item py-4">
+                                <button class="accordion-trigger w-full flex justify-between items-center text-left"
+                                    aria-expanded="false">
+                                    <span class="font-label-caps text-xs uppercase tracking-widest text-stone-800">Key
+                                        Ingredients</span>
+                                    <span class="material-symbols-outlined accordion-icon text-stone-400"
+                                        style="font-size:20px;">expand_more</span>
+                                </button>
+                                <div class="accordion-body">
+                                    <p id="acc-ingredients" class="text-stone-500 text-sm leading-relaxed pt-3"></p>
+                                </div>
+                            </div>
+                            <div class="accordion-item py-4">
+                                <button class="accordion-trigger w-full flex justify-between items-center text-left"
+                                    aria-expanded="false">
+                                    <span class="font-label-caps text-xs uppercase tracking-widest text-stone-800">How
+                                        to Use</span>
+                                    <span class="material-symbols-outlined accordion-icon text-stone-400"
+                                        style="font-size:20px;">expand_more</span>
+                                </button>
+                                <div class="accordion-body">
+                                    <p id="acc-howto" class="text-stone-500 text-sm leading-relaxed pt-3"></p>
+                                </div>
+                            </div>
+                            <div class="accordion-item py-4">
+                                <button class="accordion-trigger w-full flex justify-between items-center text-left"
+                                    aria-expanded="false">
+                                    <span class="font-label-caps text-xs uppercase tracking-widest text-stone-800">Full
+                                        Ingredients</span>
+                                    <span class="material-symbols-outlined accordion-icon text-stone-400"
+                                        style="font-size:20px;">expand_more</span>
+                                </button>
+                                <div class="accordion-body">
+                                    <p id="acc-full" class="text-stone-500 text-sm leading-relaxed pt-3"></p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- ── Cart Toast ── -->
+    <div id="cart-toast">
+        <div class="w-10 h-10 rounded-xl overflow-hidden flex-shrink-0 bg-stone-100">
+            <img id="toast-img" class="w-full h-full object-cover" src="" alt="" />
+        </div>
+        <div class="flex-1 min-w-0">
+            <p class="font-label-caps text-[10px] uppercase tracking-widest text-secondary mb-0.5">Added to Cart</p>
+            <p id="toast-name" class="text-stone-800 text-sm font-semibold truncate"></p>
+            <p id="toast-detail" class="text-stone-400 text-xs"></p>
+        </div>
+        <a href="../../pages/cart.html"
+            class="flex-shrink-0 rose-gold-gradient text-white font-label-caps text-[10px] uppercase tracking-widest px-3 py-2 rounded-full whitespace-nowrap">
+            View Cart
+        </a>
+    </div>
+
+    <!-- ── Footer ── -->
+    <footer class="bg-stone-50 border-t border-stone-200 mt-16">
+        <div
+            class="max-w-[1280px] mx-auto px-5 sm:px-8 py-8 flex flex-col md:flex-row justify-between items-center gap-3 text-[10px] font-label-caps text-stone-400 uppercase tracking-widest">
+            <p>© <span id="current-year"></span> Mayaa Beauty. High-end Medical Grade Skincare.</p>
+            <div class="flex space-x-6"><span>Terms</span><span>Privacy</span><span>Returns</span></div>
+        </div>
+    </footer>
+
+    <script>
+        // ─── CART HELPERS ───────────────────────────────────────────────
+        function getCart() {
+            try { return JSON.parse(localStorage.getItem('mayaa_cart') || '[]'); }
+            catch { return []; }
+        }
+        function saveCart(cart) {
+            localStorage.setItem('mayaa_cart', JSON.stringify(cart));
+        }
+        function addToCart(item) {
+            // item: { id, name, subtitle, badge, size, priceNum, priceStr, image, qty }
+            const cart = getCart();
+            // Unique key = product id + size
+            const key = item.id + '|' + item.size;
+            const existing = cart.find(c => c.key === key);
+            if (existing) {
+                existing.qty += item.qty;
+            } else {
+                cart.push({ ...item, key });
+            }
+            saveCart(cart);
+            updateNavCount();
+        }
+        function getCartCount() {
+            return getCart().reduce((sum, i) => sum + i.qty, 0);
+        }
+        function updateNavCount() {
+            const count = getCartCount();
+            const badge = document.getElementById('nav-cart-count');
+            if (!badge) return;
+            if (count > 0) {
+                badge.textContent = count;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        // ─── PRODUCT DATABASE ───────────────────────────────────────────
+        const PRODUCTS = {
+            'radiance-elixir': {
+                name: 'Radiance Elixir',
+                subtitle: 'Vitamin C & Hyaluronic Acid Serum',
+                badge: 'Bestseller',
+                description: 'A brightening powerhouse serum that fuses stabilised 15% Vitamin C with triple-weight Hyaluronic Acid to visibly even skin tone, boost luminosity, and deeply hydrate — leaving skin radiant from the first use.',
+                sizes: [
+                    { label: '15ml', price: '$85.00' },
+                    { label: '30ml', price: '$110.00' },
+                    { label: '50ml', price: '$145.00' },
+                ],
+                images: [
+                    'https://lh3.googleusercontent.com/aida-public/AB6AXuCvR5sKrh2HKjJYCrMbniVYpEoy8iKt_sK9oX2T9gDNzdr57hSB-LvAIgj3mHNzPqaO820koMjrTgh2KZfb4StHYm0cOo7-mucI50XQYDeUMHi5MKAQrG7LaTPngzy4CP_YaY_rq8amYDHuWTVdPi4Cd0FtQUEWXcvuFz6aHaYSONOgopo5bQx6PHloMLvF7YqrRXAJ5ONpWttMSuDImKGazWb6sv5Dw3p3yfdpwbp8Cbfo4I537pGswPseL1BUQgjGf2YvCFAUVg',
+                    'https://lh3.googleusercontent.com/aida-public/AB6AXuDown9ZfQRVOaYyMIMTLg1Z3GWVpV1kpK5Z3CbRFjGtDZBR3zLanpigp2ZGQCeS5O5I0offQ9JnjhQ8cbeGKREXh1agcCpIdFIXaUAsIrlUD7QOjwl_jIJkWFPLkm0ZQevWNQqzfVJu74noEol9T8RQcLlpxCwLpkFTbPaw13aqOraTQCcZU7OhenXGRD3foaZsCrEJggUJs5y1xsQX57x_9fV14m2kHRjQRbQ_IdcoJFw7E51YNhvgFNEBufflSrBSW5ANi4nWyA',
+                    'https://lh3.googleusercontent.com/aida-public/AB6AXuCvR5sKrh2HKjJYCrMbniVYpEoy8iKt_sK9oX2T9gDNzdr57hSB-LvAIgj3mHNzPqaO820koMjrTgh2KZfb4StHYm0cOo7-mucI50XQYDeUMHi5MKAQrG7LaTPngzy4CP_YaY_rq8amYDHuWTVdPi4Cd0FtQUEWXcvuFz6aHaYSONOgopo5bQx6PHloMLvF7YqrRXAJ5ONpWttMSuDImKGazWb6sv5Dw3p3yfdpwbp8Cbfo4I537pGswPseL1BUQgjGf2YvCFAUVg'
+                ],
+                ingredients: 'Ascorbic Acid 15% (Vitamin C), Sodium Hyaluronate (3 molecular weights), Niacinamide, Ferulic Acid, Vitamin E (Tocopherol), Panthenol.',
+                howto: 'Apply 3–4 drops to clean, dry skin each morning. Follow with moisturiser and SPF. Avoid mixing directly with Retinol in the same routine.',
+                fullIngredients: 'Aqua, Ascorbic Acid, Propanediol, Sodium Hyaluronate, Niacinamide, Tocopherol, Ferulic Acid, Panthenol, Sodium PCA, Hydroxyethylcellulose, Citric Acid, Benzyl Alcohol, Dehydroacetic Acid.'
+            },
+            'velvet-cloud-cream': {
+                name: 'Velvet Cloud Cream',
+                subtitle: 'Ceramide & Shea Butter Rich Moisturiser',
+                badge: 'Clinical',
+                description: 'An intensely nourishing moisturiser fortified with a ceramide complex and cold-pressed Shea Butter. Clinically proven to restore the skin barrier, lock in moisture for 72 hours, and soften fine lines with regular use.',
+                sizes: [
+                    { label: '30ml', price: '$120.00' },
+                    { label: '50ml', price: '$185.00' }
+                ],
+                images: [
+                    'https://lh3.googleusercontent.com/aida-public/AB6AXuDown9ZfQRVOaYyMIMTLg1Z3GWVpV1kpK5Z3CbRFjGtDZBR3zLanpigp2ZGQCeS5O5I0offQ9JnjhQ8cbeGKREXh1agcCpIdFIXaUAsIrlUD7QOjwl_jIJkWFPLkm0ZQevWNQqzfVJu74noEol9T8RQcLlpxCwLpkFTbPaw13aqOraTQCcZU7OhenXGRD3foaZsCrEJggUJs5y1xsQX57x_9fV14m2kHRjQRbQ_IdcoJFw7E51YNhvgFNEBufflSrBSW5ANi4nWyA',
+                    'https://lh3.googleusercontent.com/aida-public/AB6AXuCvR5sKrh2HKjJYCrMbniVYpEoy8iKt_sK9oX2T9gDNzdr57hSB-LvAIgj3mHNzPqaO820koMjrTgh2KZfb4StHYm0cOo7-mucI50XQYDeUMHi5MKAQrG7LaTPngzy4CP_YaY_rq8amYDHuWTVdPi4Cd0FtQUEWXcvuFz6aHaYSONOgopo5bQx6PHloMLvF7YqrRXAJ5ONpWttMSuDImKGazWb6sv5Dw3p3yfdpwbp8Cbfo4I537pGswPseL1BUQgjGf2YvCFAUVg',
+                    'https://lh3.googleusercontent.com/aida-public/AB6AXuDown9ZfQRVOaYyMIMTLg1Z3GWVpV1kpK5Z3CbRFjGtDZBR3zLanpigp2ZGQCeS5O5I0offQ9JnjhQ8cbeGKREXh1agcCpIdFIXaUAsIrlUD7QOjwl_jIJkWFPLkm0ZQevWNQqzfVJu74noEol9T8RQcLlpxCwLpkFTbPaw13aqOraTQCcZU7OhenXGRD3foaZsCrEJggUJs5y1xsQX57x_9fV14m2kHRjQRbQ_IdcoJFw7E51YNhvgFNEBufflSrBSW5ANi4nWyA'
+                ],
+                ingredients: 'Ceramide NP, Ceramide AP, Ceramide EOP, Butyrospermum Parkii (Shea) Butter, Cholesterol, Fatty Acids, Phytosphingosine, Niacinamide.',
+                howto: 'Apply a generous amount to face and neck morning and evening after serums. Can be used as an overnight mask 2–3 times per week.',
+                fullIngredients: 'Aqua, Butyrospermum Parkii Butter, Glycerin, Ceramide NP, Ceramide AP, Ceramide EOP, Cholesterol, Niacinamide, Phytosphingosine, Xanthan Gum, Carbomer, Sodium Hydroxide, Phenoxyethanol, Ethylhexylglycerin.'
+            },
+            'glow-renewal-serum': {
+                name: 'Glow Renewal Serum',
+                subtitle: 'Retinol & Peptide Complex',
+                badge: 'New',
+                description: 'A next-generation resurfacing serum combining encapsulated 0.5% Retinol with a multi-peptide blend to accelerate cell turnover, smooth texture, and visibly reduce fine lines without irritation.',
+                sizes: [
+                    { label: '20ml', price: '$98.00' },
+                    { label: '30ml', price: '$125.00' }
+                ],
+                images: [
+                    'https://lh3.googleusercontent.com/aida-public/AB6AXuCvR5sKrh2HKjJYCrMbniVYpEoy8iKt_sK9oX2T9gDNzdr57hSB-LvAIgj3mHNzPqaO820koMjrTgh2KZfb4StHYm0cOo7-mucI50XQYDeUMHi5MKAQrG7LaTPngzy4CP_YaY_rq8amYDHuWTVdPi4Cd0FtQUEWXcvuFz6aHaYSONOgopo5bQx6PHloMLvF7YqrRXAJ5ONpWttMSuDImKGazWb6sv5Dw3p3yfdpwbp8Cbfo4I537pGswPseL1BUQgjGf2YvCFAUVg',
+                    'https://lh3.googleusercontent.com/aida-public/AB6AXuDown9ZfQRVOaYyMIMTLg1Z3GWVpV1kpK5Z3CbRFjGtDZBR3zLanpigp2ZGQCeS5O5I0offQ9JnjhQ8cbeGKREXh1agcCpIdFIXaUAsIrlUD7QOjwl_jIJkWFPLkm0ZQevWNQqzfVJu74noEol9T8RQcLlpxCwLpkFTbPaw13aqOraTQCcZU7OhenXGRD3foaZsCrEJggUJs5y1xsQX57x_9fV14m2kHRjQRbQ_IdcoJFw7E51YNhvgFNEBufflSrBSW5ANi4nWyA',
+                    'https://lh3.googleusercontent.com/aida-public/AB6AXuCvR5sKrh2HKjJYCrMbniVYpEoy8iKt_sK9oX2T9gDNzdr57hSB-LvAIgj3mHNzPqaO820koMjrTgh2KZfb4StHYm0cOo7-mucI50XQYDeUMHi5MKAQrG7LaTPngzy4CP_YaY_rq8amYDHuWTVdPi4Cd0FtQUEWXcvuFz6aHaYSONOgopo5bQx6PHloMLvF7YqrRXAJ5ONpWttMSuDImKGazWb6sv5Dw3p3yfdpwbp8Cbfo4I537pGswPseL1BUQgjGf2YvCFAUVg'
+                ],
+                ingredients: 'Encapsulated Retinol 0.5%, Palmitoyl Tripeptide-1, Palmitoyl Tetrapeptide-7, Bakuchiol, Squalane, Niacinamide.',
+                howto: 'Use 2–3 evenings per week on clean dry skin. Start once a week and build tolerance. Always follow with moisturiser. Wear SPF daily.',
+                fullIngredients: 'Aqua, Retinol (Encapsulated), Glycerin, Niacinamide, Squalane, Bakuchiol, Palmitoyl Tripeptide-1, Palmitoyl Tetrapeptide-7, Hydroxyethylcellulose, Phenoxyethanol.'
+            },
+            'midnight-recovery': {
+                name: 'Midnight Recovery',
+                subtitle: 'Squalane & Rosehip Overnight Oil',
+                badge: 'Limited',
+                description: 'A lightweight yet deeply nourishing overnight oil that harnesses the regenerative power of Rosehip and pure plant-derived Squalane. Wake up to visibly softer, plumper, and more radiant skin every morning.',
+                sizes: [
+                    { label: '30ml', price: '$75.00' },
+                    { label: '50ml', price: '$110.00' }
+                ],
+                images: [
+                    'https://lh3.googleusercontent.com/aida-public/AB6AXuDown9ZfQRVOaYyMIMTLg1Z3GWVpV1kpK5Z3CbRFjGtDZBR3zLanpigp2ZGQCeS5O5I0offQ9JnjhQ8cbeGKREXh1agcCpIdFIXaUAsIrlUD7QOjwl_jIJkWFPLkm0ZQevWNQqzfVJu74noEol9T8RQcLlpxCwLpkFTbPaw13aqOraTQCcZU7OhenXGRD3foaZsCrEJggUJs5y1xsQX57x_9fV14m2kHRjQRbQ_IdcoJFw7E51YNhvgFNEBufflSrBSW5ANi4nWyA',
+                    'https://lh3.googleusercontent.com/aida-public/AB6AXuCvR5sKrh2HKjJYCrMbniVYpEoy8iKt_sK9oX2T9gDNzdr57hSB-LvAIgj3mHNzPqaO820koMjrTgh2KZfb4StHYm0cOo7-mucI50XQYDeUMHi5MKAQrG7LaTPngzy4CP_YaY_rq8amYDHuWTVdPi4Cd0FtQUEWXcvuFz6aHaYSONOgopo5bQx6PHloMLvF7YqrRXAJ5ONpWttMSuDImKGazWb6sv5Dw3p3yfdpwbp8Cbfo4I537pGswPseL1BUQgjGf2YvCFAUVg',
+                    'https://lh3.googleusercontent.com/aida-public/AB6AXuDown9ZfQRVOaYyMIMTLg1Z3GWVpV1kpK5Z3CbRFjGtDZBR3zLanpigp2ZGQCeS5O5I0offQ9JnjhQ8cbeGKREXh1agcCpIdFIXaUAsIrlUD7QOjwl_jIJkWFPLkm0ZQevWNQqzfVJu74noEol9T8RQcLlpxCwLpkFTbPaw13aqOraTQCcZU7OhenXGRD3foaZsCrEJggUJs5y1xsQX57x_9fV14m2kHRjQRbQ_IdcoJFw7E51YNhvgFNEBufflSrBSW5ANi4nWyA'
+                ],
+                ingredients: 'Squalane (Plant-derived), Rosa Canina (Rosehip) Seed Oil, Bakuchiol, Sea Buckthorn Oil, Vitamin E.',
+                howto: 'Apply 4–5 drops to face and neck as the last step of your evening routine. Press gently into skin. Do not rinse.',
+                fullIngredients: 'Squalane, Rosa Canina Fruit Oil, Bakuchiol, Hippophae Rhamnoides Oil, Tocopherol, Bisabolol, Lavandula Angustifolia Oil.'
+            },
+            'purifying-clay-mask': {
+                name: 'Purifying Clay Mask',
+                subtitle: 'Kaolin & Green Tea Detox Mask',
+                badge: 'Bestseller',
+                description: 'A deep-cleansing clay mask that draws out impurities and excess sebum while antioxidant-rich Green Tea calms inflammation. Pores appear visibly tighter and skin feels refreshed after just one use.',
+                sizes: [
+                    { label: '50ml', price: '$65.00' },
+                    { label: '100ml', price: '$100.00' }
+                ],
+                images: [
+                    'https://lh3.googleusercontent.com/aida-public/AB6AXuCvR5sKrh2HKjJYCrMbniVYpEoy8iKt_sK9oX2T9gDNzdr57hSB-LvAIgj3mHNzPqaO820koMjrTgh2KZfb4StHYm0cOo7-mucI50XQYDeUMHi5MKAQrG7LaTPngzy4CP_YaY_rq8amYDHuWTVdPi4Cd0FtQUEWXcvuFz6aHaYSONOgopo5bQx6PHloMLvF7YqrRXAJ5ONpWttMSuDImKGazWb6sv5Dw3p3yfdpwbp8Cbfo4I537pGswPseL1BUQgjGf2YvCFAUVg',
+                    'https://lh3.googleusercontent.com/aida-public/AB6AXuDown9ZfQRVOaYyMIMTLg1Z3GWVpV1kpK5Z3CbRFjGtDZBR3zLanpigp2ZGQCeS5O5I0offQ9JnjhQ8cbeGKREXh1agcCpIdFIXaUAsIrlUD7QOjwl_jIJkWFPLkm0ZQevWNQqzfVJu74noEol9T8RQcLlpxCwLpkFTbPaw13aqOraTQCcZU7OhenXGRD3foaZsCrEJggUJs5y1xsQX57x_9fV14m2kHRjQRbQ_IdcoJFw7E51YNhvgFNEBufflSrBSW5ANi4nWyA',
+                    'https://lh3.googleusercontent.com/aida-public/AB6AXuCvR5sKrh2HKjJYCrMbniVYpEoy8iKt_sK9oX2T9gDNzdr57hSB-LvAIgj3mHNzPqaO820koMjrTgh2KZfb4StHYm0cOo7-mucI50XQYDeUMHi5MKAQrG7LaTPngzy4CP_YaY_rq8amYDHuWTVdPi4Cd0FtQUEWXcvuFz6aHaYSONOgopo5bQx6PHloMLvF7YqrRXAJ5ONpWttMSuDImKGazWb6sv5Dw3p3yfdpwbp8Cbfo4I537pGswPseL1BUQgjGf2YvCFAUVg'
+                ],
+                ingredients: 'Kaolin Clay, Bentonite Clay, Camellia Sinensis (Green Tea) Extract, Salicylic Acid 0.5%, Zinc PCA, Aloe Vera.',
+                howto: 'Apply an even layer to clean skin, avoiding the eye area. Leave for 10–15 minutes until dry. Rinse thoroughly with warm water. Use 1–2 times weekly.',
+                fullIngredients: 'Aqua, Kaolin, Bentonite, Glycerin, Camellia Sinensis Leaf Extract, Salicylic Acid, Zinc PCA, Aloe Barbadensis Leaf Juice, Allantoin, Phenoxyethanol.'
+            },
+            'hydrating-mist': {
+                name: 'Hydrating Mist',
+                subtitle: 'Rose Water & Glycerin Toning Mist',
+                badge: 'Eco',
+                description: 'A refreshing toning mist infused with pure Rose Water and Glycerin that preps skin to absorb serums better, sets makeup, and delivers an instant hydration boost throughout the day.',
+                sizes: [
+                    { label: '75ml', price: '$45.00' },
+                    { label: '150ml', price: '$75.00' }
+                ],
+                images: [
+                    'https://lh3.googleusercontent.com/aida-public/AB6AXuDown9ZfQRVOaYyMIMTLg1Z3GWVpV1kpK5Z3CbRFjGtDZBR3zLanpigp2ZGQCeS5O5I0offQ9JnjhQ8cbeGKREXh1agcCpIdFIXaUAsIrlUD7QOjwl_jIJkWFPLkm0ZQevWNQqzfVJu74noEol9T8RQcLlpxCwLpkFTbPaw13aqOraTQCcZU7OhenXGRD3foaZsCrEJggUJs5y1xsQX57x_9fV14m2kHRjQRbQ_IdcoJFw7E51YNhvgFNEBufflSrBSW5ANi4nWyA',
+                    'https://lh3.googleusercontent.com/aida-public/AB6AXuCvR5sKrh2HKjJYCrMbniVYpEoy8iKt_sK9oX2T9gDNzdr57hSB-LvAIgj3mHNzPqaO820koMjrTgh2KZfb4StHYm0cOo7-mucI50XQYDeUMHi5MKAQrG7LaTPngzy4CP_YaY_rq8amYDHuWTVdPi4Cd0FtQUEWXcvuFz6aHaYSONOgopo5bQx6PHloMLvF7YqrRXAJ5ONpWttMSuDImKGazWb6sv5Dw3p3yfdpwbp8Cbfo4I537pGswPseL1BUQgjGf2YvCFAUVg',
+                    'https://lh3.googleusercontent.com/aida-public/AB6AXuDown9ZfQRVOaYyMIMTLg1Z3GWVpV1kpK5Z3CbRFjGtDZBR3zLanpigp2ZGQCeS5O5I0offQ9JnjhQ8cbeGKREXh1agcCpIdFIXaUAsIrlUD7QOjwl_jIJkWFPLkm0ZQevWNQqzfVJu74noEol9T8RQcLlpxCwLpkFTbPaw13aqOraTQCcZU7OhenXGRD3foaZsCrEJggUJs5y1xsQX57x_9fV14m2kHRjQRbQ_IdcoJFw7E51YNhvgFNEBufflSrBSW5ANi4nWyA'
+                ],
+                ingredients: 'Rosa Damascena (Rose) Water, Glycerin, Sodium PCA, Aloe Vera, Allantoin, Panthenol.',
+                howto: 'Mist onto clean skin before serums and moisturiser, or throughout the day for a hydration refresh. Hold 20cm from face and mist evenly.',
+                fullIngredients: 'Rosa Damascena Flower Water, Aqua, Glycerin, Sodium PCA, Aloe Barbadensis Leaf Juice, Allantoin, Panthenol, Sodium Benzoate, Potassium Sorbate.'
+            },
+            'firming-eye-cream': {
+                name: 'Firming Eye Cream',
+                subtitle: 'Caffeine & Peptide Eye Treatment',
+                badge: 'Clinical',
+                description: 'A targeted eye treatment combining Caffeine to reduce puffiness with a cutting-edge peptide blend to firm and lift the delicate under-eye area. Dark circles visibly diminished in 4 weeks.',
+                sizes: [
+                    { label: '15ml', price: '$55.00' }
+                ],
+                images: [
+                    'https://lh3.googleusercontent.com/aida-public/AB6AXuCvR5sKrh2HKjJYCrMbniVYpEoy8iKt_sK9oX2T9gDNzdr57hSB-LvAIgj3mHNzPqaO820koMjrTgh2KZfb4StHYm0cOo7-mucI50XQYDeUMHi5MKAQrG7LaTPngzy4CP_YaY_rq8amYDHuWTVdPi4Cd0FtQUEWXcvuFz6aHaYSONOgopo5bQx6PHloMLvF7YqrRXAJ5ONpWttMSuDImKGazWb6sv5Dw3p3yfdpwbp8Cbfo4I537pGswPseL1BUQgjGf2YvCFAUVg',
+                    'https://lh3.googleusercontent.com/aida-public/AB6AXuDown9ZfQRVOaYyMIMTLg1Z3GWVpV1kpK5Z3CbRFjGtDZBR3zLanpigp2ZGQCeS5O5I0offQ9JnjhQ8cbeGKREXh1agcCpIdFIXaUAsIrlUD7QOjwl_jIJkWFPLkm0ZQevWNQqzfVJu74noEol9T8RQcLlpxCwLpkFTbPaw13aqOraTQCcZU7OhenXGRD3foaZsCrEJggUJs5y1xsQX57x_9fV14m2kHRjQRbQ_IdcoJFw7E51YNhvgFNEBufflSrBSW5ANi4nWyA',
+                    'https://lh3.googleusercontent.com/aida-public/AB6AXuCvR5sKrh2HKjJYCrMbniVYpEoy8iKt_sK9oX2T9gDNzdr57hSB-LvAIgj3mHNzPqaO820koMjrTgh2KZfb4StHYm0cOo7-mucI50XQYDeUMHi5MKAQrG7LaTPngzy4CP_YaY_rq8amYDHuWTVdPi4Cd0FtQUEWXcvuFz6aHaYSONOgopo5bQx6PHloMLvF7YqrRXAJ5ONpWttMSuDImKGazWb6sv5Dw3p3yfdpwbp8Cbfo4I537pGswPseL1BUQgjGf2YvCFAUVg'
+                ],
+                ingredients: 'Caffeine 2%, Palmitoyl Pentapeptide-4 (Matrixyl), Vitamin K, Hyaluronic Acid, Cucumber Extract.',
+                howto: 'Using your ring finger, gently pat a small amount around the orbital bone morning and evening. Do not pull or rub the skin.',
+                fullIngredients: 'Aqua, Caffeine, Glycerin, Sodium Hyaluronate, Palmitoyl Pentapeptide-4, Phytonadione, Cucumis Sativus Fruit Extract, Carbomer, Phenoxyethanol.'
+            },
+            'exfoliating-scrub': {
+                name: 'Exfoliating Scrub',
+                subtitle: 'Jojoba Beads & AHA Resurfacing Scrub',
+                badge: 'New',
+                description: 'A dual-action resurfacing scrub combining gentle Jojoba Beads for physical exfoliation with a 5% AHA blend for chemical exfoliation — removing dead skin cells and revealing a visibly smoother, more luminous complexion.',
+                sizes: [
+                    { label: '75ml', price: '$55.00' },
+                    { label: '100ml', price: '$75.00' }
+                ],
+                images: [
+                    'https://lh3.googleusercontent.com/aida-public/AB6AXuDown9ZfQRVOaYyMIMTLg1Z3GWVpV1kpK5Z3CbRFjGtDZBR3zLanpigp2ZGQCeS5O5I0offQ9JnjhQ8cbeGKREXh1agcCpIdFIXaUAsIrlUD7QOjwl_jIJkWFPLkm0ZQevWNQqzfVJu74noEol9T8RQcLlpxCwLpkFTbPaw13aqOraTQCcZU7OhenXGRD3foaZsCrEJggUJs5y1xsQX57x_9fV14m2kHRjQRbQ_IdcoJFw7E51YNhvgFNEBufflSrBSW5ANi4nWyA',
+                    'https://lh3.googleusercontent.com/aida-public/AB6AXuCvR5sKrh2HKjJYCrMbniVYpEoy8iKt_sK9oX2T9gDNzdr57hSB-LvAIgj3mHNzPqaO820koMjrTgh2KZfb4StHYm0cOo7-mucI50XQYDeUMHi5MKAQrG7LaTPngzy4CP_YaY_rq8amYDHuWTVdPi4Cd0FtQUEWXcvuFz6aHaYSONOgopo5bQx6PHloMLvF7YqrRXAJ5ONpWttMSuDImKGazWb6sv5Dw3p3yfdpwbp8Cbfo4I537pGswPseL1BUQgjGf2YvCFAUVg',
+                    'https://lh3.googleusercontent.com/aida-public/AB6AXuDown9ZfQRVOaYyMIMTLg1Z3GWVpV1kpK5Z3CbRFjGtDZBR3zLanpigp2ZGQCeS5O5I0offQ9JnjhQ8cbeGKREXh1agcCpIdFIXaUAsIrlUD7QOjwl_jIJkWFPLkm0ZQevWNQqzfVJu74noEol9T8RQcLlpxCwLpkFTbPaw13aqOraTQCcZU7OhenXGRD3foaZsCrEJggUJs5y1xsQX57x_9fV14m2kHRjQRbQ_IdcoJFw7E51YNhvgFNEBufflSrBSW5ANi4nWyA'
+                ],
+                ingredients: 'Jojoba Wax Beads, Lactic Acid, Glycolic Acid, Mandelic Acid, Aloe Vera, Allantoin.',
+                howto: 'Massage onto damp skin in circular motions for 30–60 seconds, focusing on dull or congested areas. Rinse thoroughly. Use 1–2 times per week. Avoid broken skin.',
+                fullIngredients: 'Aqua, Jojoba Esters, Glycerin, Lactic Acid, Glycolic Acid, Mandelic Acid, Aloe Barbadensis Leaf Juice, Allantoin, Cetearyl Alcohol, Phenoxyethanol, Sodium Hydroxide.'
+            },
+            'restorative-silk-cream': {
+                name: 'Restorative Silk Cream',
+                subtitle: 'Multi-Peptide Barrier Cream',
+                badge: 'New Arrival',
+                description: 'An ultra-nourishing peptide cream that repairs the skin barrier while smoothing fine lines. Infused with hyaluronic acid for deep, lasting hydration — skin feels plush, resilient, and visibly rejuvenated with every use.',
+                sizes: [
+                    { label: '15ml', price: '$38.00' },
+                    { label: '30ml', price: '$62.00' },
+                    { label: '50ml', price: '$98.00' },
+                ],
+                images: [
+                    'https://lh3.googleusercontent.com/aida-public/AB6AXuD6HIkmaeVf2gTkVUr1P36hiLtnlYKkjUaqfgowz92HcYLWRPV6QH9zYHkAY0QAdyz1jOl32qU7IdE4ZKGiUc6B0VwS2vt6go0XHAXe2CQ02zfOU6YU0r4s7_RaO_JJ8OmEd9LD09GWjHMKZ-v4WqsnVCcdvZF-wZqCO9ZpcMKhXtKm2Tgvi92_TKr972333WCxk4m_xxM4FB9mvPDpIbe57GELJkqr2dxh2gXwlJCyaF0qDKzJfXFXHpDHbuf3DAY_lSql2HFEjQ',
+                    'https://lh3.googleusercontent.com/aida-public/AB6AXuDown9ZfQRVOaYyMIMTLg1Z3GWVpV1kpK5Z3CbRFjGtDZBR3zLanpigp2ZGQCeS5O5I0offQ9JnjhQ8cbeGKREXh1agcCpIdFIXaUAsIrlUD7QOjwl_jIJkWFPLkm0ZQevWNQqzfVJu74noEol9T8RQcLlpxCwLpkFTbPaw13aqOraTQCcZU7OhenXGRD3foaZsCrEJggUJs5y1xsQX57x_9fV14m2kHRjQRbQ_IdcoJFw7E51YNhvgFNEBufflSrBSW5ANi4nWyA'
+                ],
+                ingredients: 'Acetyl Hexapeptide-8, Matrixyl 3000, Sodium Hyaluronate, Squalane, Shea Butter, Ceramide NP.',
+                howto: 'Apply morning and night to clean skin. Gently massage over face and neck after serums. Can be used alone or as a final moisturiser.',
+                fullIngredients: 'Aqua, Caprylic/Capric Triglyceride, Squalane, Glycerin, Butyrospermum Parkii Butter, Cetearyl Olivate, Sorbitan Olivate, Acetyl Hexapeptide-8, Palmitoyl Tripeptide-1, Palmitoyl Tetrapeptide-7, Sodium Hyaluronate, Ceramide NP, Tocopherol, Benzyl Alcohol, Salicylic Acid.'
+            },
+
+            'overnight-glow-mask': {
+                name: 'Overnight Glow Mask',
+                subtitle: 'Bakuchiol + Peptide Renewal Treatment',
+                badge: 'Medical Grade',
+                description: 'A transformative overnight mask that works while you sleep. Bakuchiol (a gentle retinol alternative) pairs with peptides to refine texture, boost radiance, and reduce signs of aging — wake up to smoother, brighter, younger-looking skin.',
+                sizes: [
+                    { label: '15ml', price: '$32.00' },
+                    { label: '30ml', price: '$52.00' },
+                    { label: '50ml', price: '$82.00' },
+                ],
+                images: [
+                    'https://lh3.googleusercontent.com/aida-public/AB6AXuBiCNyKffRL_Lapvca9IY1b7roKN0LWLGnYGeaaCqnxf5WvTIf872nTMxeK2jjmgrJcYtptsxOYdNqFp_AHI_mRHGcJygOMd_WaF_uBQP1t_4QWHzgUhQ5wi0bJ7-37Lk21dbLlCng8ZIfYrJIhj89bxiu_10eE_5U4VO8vjZzXskwHvPqxFiTcZ2CybS6U3xiIYCXn-HjD1Ge8LMHBeF63LVydPCXWDRn3Cv512mLER4omOnse620QXHP5IUX3U8po-qhJRV7yEA',
+                    'https://lh3.googleusercontent.com/aida-public/AB6AXuDown9ZfQRVOaYyMIMTLg1Z3GWVpV1kpK5Z3CbRFjGtDZBR3zLanpigp2ZGQCeS5O5I0offQ9JnjhQ8cbeGKREXh1agcCpIdFIXaUAsIrlUD7QOjwl_jIJkWFPLkm0ZQevWNQqzfVJu74noEol9T8RQcLlpxCwLpkFTbPaw13aqOraTQCcZU7OhenXGRD3foaZsCrEJggUJs5y1xsQX57x_9fV14m2kHRjQRbQ_IdcoJFw7E51YNhvgFNEBufflSrBSW5ANi4nWyA'
+                ],
+                ingredients: 'Bakuchiol 1%, Palmitoyl Tripeptide-38, Niacinamide, Aloe Barbadensis, Squalane, Allantoin.',
+                howto: 'Apply a generous layer to clean, dry skin 30 minutes before bed. Use 2–3 times per week. No need to rinse. Follow with SPF in the morning.',
+                fullIngredients: 'Aqua, Bakuchiol, Squalane, Propanediol, Niacinamide, Palmitoyl Tripeptide-38, Aloe Barbadensis Leaf Juice, Allantoin, Tocopheryl Acetate, Xanthan Gum, Caprylyl Glycol, Phenoxyethanol.'
+            },
+
+            'hydra-plump-essence': {
+                name: 'Hydra-Plump Essence',
+                subtitle: 'Triple-Hyaluronic + Vitamin C Hydration Essence',
+                badge: 'Clean',
+                description: 'A lightweight, fast-absorbing essence that delivers instant and long-term hydration. Three molecular weights of hyaluronic acid penetrate different layers of skin, while vitamin C brightens — creating a dewy, plumped, luminous finish.',
+                sizes: [
+                    { label: '30ml', price: '$45.00' },
+                    { label: '60ml', price: '$68.00' },
+                    { label: '120ml', price: '$95.00' },
+                ],
+                images: [
+                    'https://lh3.googleusercontent.com/aida-public/AB6AXuAoBd6RATgMReWY7NEZAY-VnPM83RSkOswzFvTidmTKfyBlahgrVWMg7s3cjGTWvqlBoH2HMn_oYNgFRNvXThifsNG7K5EfdhNgXobQBLNT7MU4__cKDpKWnN6mFFVrnlHm2_t4YB01leYZR7A7kaShkbuLB0GxFjRTJrkR_dVCMrORKItteBrY5yvPC1BYjC5bJ07jISvVOWQfg5s5KDFz8Zln_QHx-WRs4oBNLwgEe7lhTXc4LRUfcJig9ocqNjmFGMIMr1um3Q',
+                    'https://lh3.googleusercontent.com/aida-public/AB6AXuCvR5sKrh2HKjJYCrMbniVYpEoy8iKt_sK9oX2T9gDNzdr57hSB-LvAIgj3mHNzPqaO820koMjrTgh2KZfb4StHYm0cOo7-mucI50XQYDeUMHi5MKAQrG7LaTPngzy4CP_YaY_rq8amYDHuWTVdPi4Cd0FtQUEWXcvuFz6aHaYSONOgopo5bQx6PHloMLvF7YqrRXAJ5ONpWttMSuDImKGazWb6sv5Dw3p3yfdpwbp8Cbfo4I537pGswPseL1BUQgjGf2YvCFAUVg'
+                ],
+                ingredients: 'Sodium Hyaluronate (3 molecular weights: 50kDa, 500kDa, 1500kDa), 3-O-Ethyl Ascorbic Acid (Vitamin C), Tremella Fuciformis, Glycerin, Panthenol.',
+                howto: 'Pat onto skin after cleansing and toning, morning and night. Follow with moisturiser. Layer multiple drops for extra hydration.',
+                fullIngredients: 'Aqua, Glycerin, Sodium Hyaluronate (Low, Medium, High MW), 3-O-Ethyl Ascorbic Acid, Tremella Fuciformis Extract, Panthenol, Propanediol, Citric Acid, Sodium Benzoate, Potassium Sorbate.'
+            },
+
+            'botanical-eye-lift': {
+                name: 'Botanical Eye Lift',
+                subtitle: 'Peptide + Retinol Eye Contour Treatment',
+                badge: null,
+                description: 'A targeted eye cream that visibly lifts, firms, and brightens the delicate eye area. Peptides support collagen while encapsulated retinol smooths fine lines and crow\'s feet — caffeine and botanicals reduce puffiness and dark circles.',
+                sizes: [
+                    { label: '5ml', price: '$35.00' },
+                    { label: '10ml', price: '$58.00' },
+                    { label: '15ml', price: '$112.00' },
+                ],
+                images: [
+                    'https://lh3.googleusercontent.com/aida-public/AB6AXuCkBylkc7tPoFkkMn6pUuT9MLHzGWlrnUdGz7UfWYv_am5nnjPZE7OBoLjT6sJ46h1FbQChn3UaRatHmhJDRjkSy22Q7tMVcg7CKPc430yGbXtqIB4ty8Mkguf47F8c8bsLeV57x-HgBNasaF6eaOJv34Fw8ysHaj-eJKaIcYbaYoTdLDu35DaHNm_NKIlYxnV12TBs5rDvAbfWJwU7sQOGr-bts_T2nbtkr1vMEPQBjmBI0hgRLswdw9-16BoFe89XNIoepRoBxg',
+                    'https://lh3.googleusercontent.com/aida-public/AB6AXuDown9ZfQRVOaYyMIMTLg1Z3GWVpV1kpK5Z3CbRFjGtDZBR3zLanpigp2ZGQCeS5O5I0offQ9JnjhQ8cbeGKREXh1agcCpIdFIXaUAsIrlUD7QOjwl_jIJkWFPLkm0ZQevWNQqzfVJu74noEol9T8RQcLlpxCwLpkFTbPaw13aqOraTQCcZU7OhenXGRD3foaZsCrEJggUJs5y1xsQX57x_9fV14m2kHRjQRbQ_IdcoJFw7E51YNhvgFNEBufflSrBSW5ANi4nWyA'
+                ],
+                ingredients: 'Acetyl Tetrapeptide-5, Encapsulated Retinol, Caffeine, Green Tea Extract, Hyaluronic Acid, Centella Asiatica.',
+                howto: 'Gently dab a rice-sized amount under eyes and on brow bone using ring finger. Use once nightly. Avoid direct contact with eyes. If new to retinol, start with alternate nights.',
+                fullIngredients: 'Aqua, Caprylic/Capric Triglyceride, Glycerin, Acetyl Tetrapeptide-5, Retinol (Encapsulated), Caffeine, Camellia Sinensis Leaf Extract, Sodium Hyaluronate, Centella Asiatica Extract, Tocopherol, Xanthan Gum, Lecithin, Phenoxyethanol.'
+            },
+
+            'luminous-elixir-serum': {
+                name: 'Luminous Elixir Serum',
+                subtitle: '15% Vitamin C + Peptide Brightening Serum',
+                badge: 'Medical Grade',
+                description: 'Advanced radiance serum featuring a potent 15% Vitamin C complex stabilized with ferulic acid. Peptides amplify collagen support while hyaluronic acid cushions skin — delivers immediate luminosity and long-term anti-aging benefits.',
+                sizes: [
+                    { label: '10ml', price: '$48.00' },
+                    { label: '30ml', price: '$84.00' },
+                    { label: '50ml', price: '$124.00' },
+                ],
+                images: [
+                    'https://lh3.googleusercontent.com/aida-public/AB6AXuCNxdo4BrPgygRLW-rfGm--1ggavZvknC_kyV3koZ8vxxBd_AhmXUOTTVzxA2TlSIyhEfP7n_RpiwTg0rkeoepxFPWHcD7z6o7a1ZLONII7S4iZOCFnMz7Ax8xBWilho53UR9RKxmPAmr9qFTgZMo79Evi9bzJbpF-mkX5D9Pn_MMCwC5HXjVQJP7cr3RQvimb3hVGhSMhbdeTAlRkkBqO34YJi8EP_DSjDWxcf5Kwdkfy2kkOkcGbdbLRWRwHWSbfWRTGMvxL9JA',
+                    'https://lh3.googleusercontent.com/aida-public/AB6AXuDown9ZfQRVOaYyMIMTLg1Z3GWVpV1kpK5Z3CbRFjGtDZBR3zLanpigp2ZGQCeS5O5I0offQ9JnjhQ8cbeGKREXh1agcCpIdFIXaUAsIrlUD7QOjwl_jIJkWFPLkm0ZQevWNQqzfVJu74noEol9T8RQcLlpxCwLpkFTbPaw13aqOraTQCcZU7OhenXGRD3foaZsCrEJggUJs5y1xsQX57x_9fV14m2kHRjQRbQ_IdcoJFw7E51YNhvgFNEBufflSrBSW5ANi4nWyA'
+                ],
+                ingredients: 'L-Ascorbic Acid 15%, Ferulic Acid, Palmitoyl Tripeptide-38, Vitamin E (Tocopherol), Sodium Hyaluronate, Niacinamide.',
+                howto: 'Apply 3–5 drops to clean, dry skin each morning. Allow to absorb for 60 seconds before applying moisturizer. Always finish with SPF 30+ during the day.',
+                fullIngredients: 'Aqua, L-Ascorbic Acid, Ethoxydiglycol, Propylene Glycol, Ferulic Acid, Tocopherol, Palmitoyl Tripeptide-38, Sodium Hyaluronate, Niacinamide, Lecithin, Phenoxyethanol, Ethylhexylglycerin.'
+            }
+        };
+
+        // ─── ROUTING ─────────────────────────────────────────────────────
+        const params = new URLSearchParams(window.location.search);
+        const productId = params.get('id');
+        const product = PRODUCTS[productId];
+
+        // Track selected size & price
+        let selectedSize = null;
+        let selectedPrice = 0;
+
+        if (!product) {
+            document.getElementById('not-found').style.display = 'flex';
+        } else {
+            document.title = product.name + ' | Mayaa Beauty';
+            document.getElementById('breadcrumb-name').textContent = product.name;
+            document.getElementById('product-name').textContent = product.name;
+            document.getElementById('product-subtitle').textContent = product.subtitle;
+            document.getElementById('product-badge').textContent = product.badge;
+            document.getElementById('product-description').textContent = product.description;
+            document.getElementById('acc-ingredients').textContent = product.ingredients;
+            document.getElementById('acc-howto').textContent = product.howto;
+            document.getElementById('acc-full').textContent = product.fullIngredients;
+
+            // Images
+            const mainImg = document.getElementById('main-image');
+            mainImg.src = product.images[0];
+            mainImg.alt = product.name;
+            product.images.forEach((src, i) => {
+                const thumb = document.getElementById('thumb-' + i);
+                if (thumb) { thumb.src = src; thumb.alt = product.name + ' view ' + (i + 1); }
+            });
+
+            // Thumbnail click
+            document.querySelectorAll('.thumb-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const idx = parseInt(btn.dataset.index);
+                    mainImg.style.opacity = '0';
+                    setTimeout(() => {
+                        mainImg.src = product.images[idx] || product.images[0];
+                        mainImg.style.opacity = '1';
+                    }, 150);
+                    document.querySelectorAll('.thumb-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                });
+            });
+
+            // Size options
+            const sizeContainer = document.getElementById('size-options');
+            const priceEl = document.getElementById('product-price');
+
+            function selectSize(sizeObj, btn) {
+                selectedSize = sizeObj.label;
+                selectedPrice = parseFloat(sizeObj.price.replace('$', ''));
+                priceEl.textContent = sizeObj.price;
+                sizeContainer.querySelectorAll('button').forEach(b => {
+                    b.className = 'px-4 py-2 rounded-lg border text-sm font-medium transition-all border-stone-200 text-stone-700 hover:border-secondary';
+                });
+                btn.className = 'px-4 py-2 rounded-lg border text-sm font-medium transition-all border-secondary bg-primary-container text-secondary';
+            }
+
+            product.sizes.forEach((size, i) => {
+                const btn = document.createElement('button');
+                btn.textContent = size.label;
+                btn.className = 'px-4 py-2 rounded-lg border text-sm font-medium transition-all ' +
+                    (i === 0 ? 'border-secondary bg-primary-container text-secondary' : 'border-stone-200 text-stone-700 hover:border-secondary');
+                btn.addEventListener('click', () => selectSize(size, btn));
+                sizeContainer.appendChild(btn);
+            });
+
+            // Set defaults from first size
+            selectedSize = product.sizes[0].label;
+            selectedPrice = parseFloat(product.sizes[0].price.replace('$', ''));
+            priceEl.textContent = product.sizes[0].price;
+
+            // ─── ADD TO CART ─────────────────────────────────────────────
+            document.getElementById('add-to-cart-btn').addEventListener('click', () => {
+                const qty = parseInt(document.getElementById('qty-value').textContent);
+                addToCart({
+                    id: productId,
+                    name: product.name,
+                    subtitle: product.subtitle,
+                    badge: product.badge,
+                    size: selectedSize,
+                    priceNum: selectedPrice,
+                    priceStr: '$' + selectedPrice.toFixed(2),
+                    image: product.images[0],
+                    qty: qty
+                });
+                showToast(product.name, selectedSize, selectedPrice, product.images[0]);
+            });
+
+            // Show page
+            const page = document.getElementById('product-page');
+            page.style.display = 'block';
+            requestAnimationFrame(() => page.style.opacity = '1');
+        }
+
+        // ─── TOAST ───────────────────────────────────────────────────────
+        let toastTimer;
+        function showToast(name, size, price, img) {
+            const toast = document.getElementById('cart-toast');
+            document.getElementById('toast-img').src = img;
+            document.getElementById('toast-name').textContent = name;
+            document.getElementById('toast-detail').textContent = size + ' · $' + price.toFixed(2);
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove('show'), 3500);
+        }
+
+        // ─── QUANTITY STEPPER ─────────────────────────────────────────────
+        let qty = 1;
+        const qtyDisplay = document.getElementById('qty-value');
+        document.getElementById('qty-minus').addEventListener('click', () => {
+            if (qty > 1) { qty--; qtyDisplay.textContent = qty; }
+        });
+        document.getElementById('qty-plus').addEventListener('click', () => {
+            qty++;
+            qtyDisplay.textContent = qty;
+        });
+
+        // ─── ACCORDION ───────────────────────────────────────────────────
+        document.querySelectorAll('.accordion-trigger').forEach(trigger => {
+            trigger.addEventListener('click', () => {
+                const item = trigger.closest('.accordion-item');
+                const body = item.querySelector('.accordion-body');
+                const isOpen = item.classList.contains('open');
+                document.querySelectorAll('.accordion-item').forEach(i => {
+                    i.classList.remove('open');
+                    i.querySelector('.accordion-body').classList.remove('open');
+                    i.querySelector('.accordion-trigger').setAttribute('aria-expanded', 'false');
+                });
+                if (!isOpen) {
+                    item.classList.add('open');
+                    body.classList.add('open');
+                    trigger.setAttribute('aria-expanded', 'true');
+                }
+            });
+        });
+
+        // ─── HAMBURGER ───────────────────────────────────────────────────
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobile-menu');
+        hamburger.addEventListener('click', () => {
+            const isOpen = mobileMenu.classList.toggle('open');
+            hamburger.classList.toggle('is-open', isOpen);
+            hamburger.setAttribute('aria-expanded', isOpen);
+        });
+
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+        updateNavCount();
+    </script>
+
+</body>
+
+</html>

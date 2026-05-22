@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@300;400;700&amp;family=Manrope:wght@300;400;600&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "error": "#ba1a1a",
+            "on-error-container": "#93000a",
+            "primary": "#70585b",
+            "tertiary": "#76546a",
+            "primary-container": "#fadadd",
+            "surface-dim": "#dbdad8",
+            "secondary-container": "#feaab6",
+            "inverse-primary": "#debfc2",
+            "error-container": "#ffdad6",
+            "on-primary-fixed-variant": "#574144",
+            "secondary-fixed": "#ffd9dd",
+            "on-primary-fixed": "#281719",
+            "surface-container-low": "#f5f3f1",
+            "primary-fixed-dim": "#debfc2",
+            "on-error": "#ffffff",
+            "on-tertiary-fixed-variant": "#5d3d52",
+            "on-tertiary-fixed": "#2d1225",
+            "on-surface": "#1b1c1b",
+            "surface-tint": "#70585b",
+            "outline": "#807475",
+            "outline-variant": "#d2c3c4",
+            "on-tertiary": "#ffffff",
+            "surface": "#fbf9f7",
+            "on-secondary": "#ffffff",
+            "on-surface-variant": "#4f4445",
+            "surface-container-high": "#e9e8e6",
+            "inverse-surface": "#30302f",
+            "on-secondary-container": "#7a3c46",
+            "tertiary-container": "#ffd6ed",
+            "surface-bright": "#fbf9f7",
+            "tertiary-fixed-dim": "#e5bad4",
+            "on-secondary-fixed-variant": "#70343e",
+            "tertiary-fixed": "#ffd8ee",
+            "on-background": "#1b1c1b",
+            "secondary": "#8c4b55",
+            "surface-container": "#efedec",
+            "on-tertiary-container": "#7c596f",
+            "on-secondary-fixed": "#3a0915",
+            "primary-fixed": "#fbdbde",
+            "on-primary": "#ffffff",
+            "surface-container-highest": "#e4e2e0",
+            "secondary-fixed-dim": "#ffb2bc",
+            "on-primary-container": "#765e61",
+            "inverse-on-surface": "#f2f0ee",
+            "surface-variant": "#e4e2e0",
+            "surface-container-lowest": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "xl": "8rem",
+            "sm": "1rem",
+            "xs": "0.5rem",
+            "base": "8px",
+            "lg": "4rem",
+            "gutter": "24px",
+            "md": "2rem",
+            "container-max": "1280px"
+          },
+          "fontFamily": {
+            "body-md": ["Manrope"],
+            "label-caps": ["Manrope"],
+            "body-lg": ["Manrope"],
+            "h3": ["Noto Serif"],
+            "h1": ["Noto Serif"],
+            "h2": ["Noto Serif"],
+            "button": ["Manrope"]
+          },
+          "fontSize": {
+            "body-md": ["1rem", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "label-caps": ["0.75rem", { "lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "600" }],
+            "body-lg": ["1.125rem", { "lineHeight": "1.6", "fontWeight": "400" }],
+            "h3": ["1.75rem", { "lineHeight": "1.3", "fontWeight": "400" }],
+            "h1": ["3.5rem", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+            "h2": ["2.5rem", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "button": ["0.875rem", { "lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "600" }]
+          }
+        },
+      },
+    }
+  </script>
+  <style>
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(20px);
+      border: 0.5px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+
+    /* Mobile menu */
+    #mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, opacity 0.3s ease;
+      opacity: 0;
+    }
+
+    #mobile-menu.open {
+      max-height: 400px;
+      opacity: 1;
+    }
+
+    /* Hamburger icon animation */
+    .ham-bar {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: #1c1917;
+      transition: all 0.3s ease;
+      transform-origin: center;
+    }
+
+    #hamburger.is-open .bar1 {
+      transform: translateY(6px) rotate(45deg);
+    }
+
+    #hamburger.is-open .bar2 {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+
+    #hamburger.is-open .bar3 {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+
+    /* Horizontal filter scroll on mobile */
+    @media (max-width: 767px) {
+      .filter-sidebar {
+        display: flex;
+        flex-direction: row;
+        overflow-x: auto;
+        gap: 1.5rem;
+        padding-bottom: 0.75rem;
+        scrollbar-width: none;
+      }
+
+      .filter-sidebar::-webkit-scrollbar {
+        display: none;
+      }
+
+      .filter-sidebar>div {
+        min-width: 180px;
+      }
+
+      .filter-sidebar .border-t {
+        border-top: none;
+        padding-top: 0;
+        border-left: 1px solid #d2c3c4;
+        padding-left: 1.5rem;
+      }
+    }
+
+    /* ===== FOOTER TEXT COLOR FIXES — ALL TEXT TO WHITE ===== */
+    footer,
+    footer *,
+    footer .text-cream,
+    footer .text-cream\/40,
+    footer .text-cream\/45,
+    footer .text-cream\/25,
+    footer .text-cream\/80,
+    footer .text-cream\/30 {
+      color: #FFFFFF !important;
+    }
+
+    /* Keep hover effects with rose tint */
+    footer a:hover,
+    footer .hover\:text-rose:hover,
+    footer .hover\:text-rose\/60:hover {
+      color: #e8a598 !important;
+    }
+
+    /* Border colors to subtle white */
+    footer .border-cream\/15,
+    footer .border-cream\/8,
+    footer .border-cream\/40,
+    footer .border-rose\/30,
+    footer .border-rose\/40 {
+      border-color: rgba(255, 255, 255, 0.25) !important;
+    }
+
+    /* Icons */
+    footer .material-symbols-outlined {
+      color: #FFFFFF !important;
+    }
+
+    /* Icon circle borders */
+    footer .w-8.h-8.rounded-full {
+      border-color: rgba(255, 255, 255, 0.25) !important;
+    }
+
+    footer .w-8.h-8.rounded-full:hover {
+      border-color: #e8a598 !important;
+    }
+
+    footer .w-8.h-8.rounded-full:hover .material-symbols-outlined {
+      color: #e8a598 !important;
+    }
+
+    /* Button primary (Book Consultation) */
+    footer .btn-primary {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #FFFFFF !important;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s;
+    }
+
+    footer .btn-primary:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: #e8a598;
+      color: #e8a598 !important;
+    }
+
+    /* Footer bottom border */
+    footer .border-t {
+      border-top-color: rgba(255, 255, 255, 0.12) !important;
+    }
+
+    /* Logo image — make it visible on dark bg */
+    footer img {
+      filter: brightness(0) invert(1);
+      opacity: 0.9;
+    }
+  </style>
+</head>
+
+<body class="bg-surface text-on-surface font-body-md">
+  <!-- ── Top App Bar ── -->
+  <header class="fixed top-0 w-full z-50 glass-panel border-b border-stone-200/50 shadow-sm shadow-stone-200/20">
+    <nav class="w-full max-w-[1280px] mx-auto px-4 sm:px-6 xl:px-8">
+      <div class="flex justify-between items-center py-3.5 lg:py-4">
+
+        <!-- Desktop Layout (hidden on mobile) -->
+        <!-- Left Side: Shop & Explore -->
+        <div
+          class="hidden lg:flex items-center space-x-6 xl:space-x-8 font-label-caps uppercase tracking-widest text-[11px] xl:text-[12px]">
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="shop.html">Shop</a>
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="services.html">Service</a>
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="guide.html">Guide</a>
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="explore.html">Explore</a>
+    
+        </div>
+
+        <!-- Centered Logo (Desktop only) -->
+        <div class="hidden lg:block absolute left-1/2 transform -translate-x-1/2">
+          <a href="../index.html">
+            <img src="../image/logo-removebg-preview.png" alt="Mayaa Beauty Logo" class="h-24 w-auto object-contain">
+          </a>
+        </div>
+
+        <!-- Right Side: Desktop Menu -->
+        <div
+          class="hidden lg:flex items-center space-x-6 xl:space-x-8 font-label-caps uppercase tracking-widest text-[11px] xl:text-[12px]">
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="about.html">About</a>
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="account.html">Account</a>
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="cart.html">Cart</a>
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="contact.html">Contact</a>
+        </div>
+
+        <!-- Mobile Layout (visible only on mobile/tablet) -->
+        <div class="flex items-center justify-between w-full lg:hidden">
+          <!-- Logo on left -->
+          <a href="../index.html">
+            <img src="../image/logo-removebg-preview.png" alt="Mayaa Beauty Logo" class="h-20 w-auto object-contain">
+          </a>
+
+          <!-- Icons + Hamburger on right -->
+          <div class="flex items-center gap-2 sm:gap-3 text-stone-900">
+            <a href="cart.html" class="w-8 h-8 flex items-center justify-center text-bark/70">
+            <span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+          </a>
+            <!-- Hamburger -->
+            <button id="hamburger"
+              class="flex flex-col justify-center items-center gap-[5px] w-8 h-8 ml-1 focus:outline-none"
+              aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
+              <span class="ham-bar bar1"></span>
+              <span class="ham-bar bar2"></span>
+              <span class="ham-bar bar3"></span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Mobile + Tablet Dropdown Menu (hidden on lg+) -->
+      <div id="mobile-menu" role="navigation" aria-label="Mobile navigation" class="lg:hidden">
+        <ul class="flex flex-col pb-4 pt-1 space-y-0.5 font-label-caps text-[12px] uppercase tracking-widest border-t border-stone-200/60">
+
+           <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+             href="about.html">About</a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="account.html">Account</a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="cart.html">Cart</a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="contact.html">Contact</a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="explore.html">Explore</a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="guide.html">Guide</a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="services.html">Services</a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="shop.html">Shop</a>
+          </li>
+
+        </ul>
+      </div>
+  </header>
+  <main class="pt-20">
+    <!-- Hero Section -->
+    <section id="our-story" class="relative h-[819px] flex items-center justify-center overflow-hidden">
+      <div class="absolute inset-0 z-0">
+        <img alt="" class="w-full h-full object-cover opacity-80"
+          data-alt="A serene spa environment with soft, ethereal morning light streaming through sheer white curtains. The scene features minimalist stone surfaces and lush, vibrant green plants, creating a high-end medical-grade skincare clinic atmosphere. The color palette is dominated by ivory whites, warm beiges, and soft blush pinks, evoking a mood of professional luxury and clinical calm."
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuADohQjMByRgR2irHQ-IeFnx9nbDNHoGlVapFbSNhJIom3DddAZkJwSAIY3eDSQbvRLTbRztuQxP2OKwerCvhyKgfC90K1299HzX-2czIamEGcAbKLX4Tz7o3hBaGEAct38hoqUgsXCKiUHNVBA0i-eqShM8l4bqmd7H2jO8uSYRFa5gO8cv5EI7iXzKplmUVkrhFK_rRQBcPPdagEEtg8y2pQPS9vs7B9J9DxboO902dB0HjvBjyYW-lojhEMMvz76U50bh3CZpg" />
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-surface/80"></div>
+      </div>
+      <div class="relative z-10 text-center px-4 max-w-[1280px] mx-auto">
+        <h1 class="font-h1 text-h1 text-stone-900 mb-6 italic">Our Story</h1>
+        <p class="font-body-lg text-body-lg text-stone-600 max-w-2xl mx-auto">
+          Where clinical precision meets the indulgent spirit of holistic wellness.
+        </p>
+      </div>
+    </section>
+    <!-- Mission Section -->
+    <section class="py-xl px-8 max-w-[1280px] mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+        <div class="space-y-8">
+          <span class="font-label-caps text-label-caps text-secondary tracking-widest">THE MAYAA MISSION</span>
+          <h2 class="font-h2 text-h2 text-stone-900 leading-tight">Beyond the surface. Towards a lasting glow.</h2>
+          <div class="font-body-lg text-body-lg text-stone-600 space-y-6">
+            <p>
+              Founded at the intersection of professional dermatology and mindful self-care, Mayaa Beauty was born from
+              a desire to simplify clinical skincare without sacrificing the luxurious experience of a high-end spa.
+            </p>
+            <p>
+              Our mission is to provide medical-grade efficacy through transparent, high-potency formulations. We
+              believe that true beauty isn't just about results—it's about the feeling of confidence that comes from
+              knowing exactly what is nurturing your skin.
+            </p>
+          </div>
+        </div>
+        <div class="relative">
+          <div class="aspect-[4/5] rounded-xl overflow-hidden shadow-2xl shadow-stone-200/50">
+            <img alt="" class="w-full h-full object-cover"
+              data-alt="A macro close-up of a high-end clear glass serum bottle reflecting soft, warm studio lighting. The background is a minimalist composition of smooth, curved ceramic textures in ivory and warm beige. The overall aesthetic is clean, medical-grade, and indulgent, emphasizing the clarity and purity of the product within the serene environment."
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWfdbKBmInLGdc694BRGyEME0WL9XtxRClYTfqgu01TREgz6g5uNh4TGkZtw-chka4PBNjvHM6ncTqw2miJWRIj5eEoFpMGw4TZa4CyMcfTftHAexJKkYNHgkj0fivclPgWbNBu056elkPYfUyiCqMwO7zl4FB9oBRejSHHDoryDt4fiWiqwKmST-M0XqVfC7PkZQ3Q37NVU5wGoFVvIC7vOdLUGVUJREQBxiJaaLB2bQ5Mf6-j0ruevP11pECtjMJTkcpz5EiPA" />
+          </div>
+          <div class="absolute -bottom-8 -left-8 glass-panel p-8 rounded-xl max-w-xs">
+            <p class="font-h3 text-h3 text-stone-900 italic mb-2">"True skincare is an act of self-honor."</p>
+            <p class="font-label-caps text-stone-500">— DR. MAYA CHEN, FOUNDER</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Ingredient Transparency (Bento Grid) -->
+    <section class="py-xl bg-surface-container-low">
+      <div class="max-w-[1280px] mx-auto px-8">
+        <div class="text-center mb-16">
+          <span class="font-label-caps text-label-caps text-secondary tracking-widest">TRANSPARENCY</span>
+          <h2 class="font-h2 text-h2 text-stone-900 mt-4">Molecular Integrity</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+          <!-- Rosehip -->
+          <div
+            class="col-span-1 bg-white p-10 rounded-xl shadow-sm border border-stone-100 flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 bg-primary-container rounded-full flex items-center justify-center mb-6">
+                <span class="material-symbols-outlined text-secondary" data-icon="spa">spa</span>
+              </div>
+              <h3 class="font-h3 text-h3 text-stone-900 mb-4">Rosehip Oil</h3>
+              <p class="text-stone-600 font-body-md">Ethically sourced from the Andean mountains, our rosehip oil is
+                cold-pressed to retain its high concentration of Vitamin A and essential fatty acids for deep
+                regeneration.</p>
+            </div>
+            <div class="mt-8 pt-8 border-t border-stone-100">
+              <span class="font-label-caps text-secondary">REGENERATIVE</span>
+            </div>
+          </div>
+          <!-- Bakuchiol -->
+          <div class="col-span-1 md:col-span-2 relative h-full min-h-[400px] rounded-xl overflow-hidden group">
+            <img alt=""
+              class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              data-alt="A lush, close-up photograph of botanical leaves covered in crystalline morning dew. The lighting is soft and golden, highlighting the intricate textures of the plant life. The overall mood is fresh, organic, and premium, aligned with a high-end botanical skincare brand identity using soft greens and earthy beige tones."
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuDB-R3WLcLj66m8AHXetnHz5RHzqqRjsu_04Dzu-BlEUp5gkXy5xZXEovYWgBQ4Gioz2YXNptdur0H38s87a4AN70D_RLgCcPySEqZvAyRUXDsrwkX_XSGsWdthlov54rTBIEVzCdcWvU4wbBTnRF1nji9J03h0yrMk2rTDYHyOeG4Nbq59uuiK7j5lienSSdwtd17EXuTxX_AocZ5neK7JnJwpnTZeaHS_6wLM57dJPgwAkkNW3eSZgQiuw8d22pmz5bRn-90GrA" />
+            <div class="absolute inset-0 bg-stone-900/40 flex items-end p-10">
+              <div class="text-white">
+                <h3 class="font-h3 text-h3 mb-2">Phyto-Retinol (Bakuchiol)</h3>
+                <p class="font-body-md opacity-90 max-w-md">The plant-derived alternative to retinol that provides all
+                  the anti-aging benefits without the typical irritation of clinical synthetics.</p>
+              </div>
+            </div>
+          </div>
+          <!-- Vitamin C -->
+          <div
+            class="col-span-1 md:col-span-2 bg-secondary-container/10 p-10 rounded-xl border border-secondary-container/20 flex flex-col md:flex-row gap-12 items-center">
+            <div class="flex-1">
+              <h3 class="font-h3 text-h3 text-stone-900 mb-4">Vitamin C (THD Ascorbate)</h3>
+              <p class="text-stone-600 font-body-md">We use the most stable, oil-soluble form of Vitamin C. It
+                penetrates 50x more effectively than standard L-ascorbic acid, ensuring visible radiance and lipid
+                protection.</p>
+              <div class="flex gap-4 mt-6">
+                <span
+                  class="px-3 py-1 bg-white text-stone-600 text-xs rounded-full border border-stone-200">Non-Irritating</span>
+                <span class="px-3 py-1 bg-white text-stone-600 text-xs rounded-full border border-stone-200">High
+                  Stability</span>
+              </div>
+            </div>
+            <div class="w-full md:w-1/3 aspect-square rounded-full overflow-hidden border-8 border-white shadow-xl">
+              <img alt="" class="w-full h-full object-cover"
+                data-alt="An artistic flat-lay of fresh sliced citrus fruits submerged in clear water with rising bubbles. The lighting is high-key and bright, creating a refreshing and clinical visual for Vitamin C ingredients. The palette features vibrant oranges against a pristine white background, consistent with a high-end medical skincare aesthetic."
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaQMiL5n8w1Ja7IQcEDT53WrsKsc3rObijHxrSiQsmXatPbE58jdKZYM473SlZwvqE8RwCRlojh8Y3ABCqjGlmo3RLiUgBNYTcpPEJsQUo-ThxoGbLoXhX1l2kZJU9Rs-FvNuY1lhnuO5FHZ3sNijYFjlwCJNe2BibsX33ZEXLGdWN185cRYmeDgkT6Z5WeNri5D5Tncvv1Y9YebMavMH0Un1_JG0kd08fZPP9HTJUwOWEOzoDn5LQpu9i2TtUMWS5IhDsWEFVmw" />
+            </div>
+          </div>
+          <!-- Hyaluronic -->
+          <div class="col-span-1 glass-panel p-10 rounded-xl shadow-sm flex flex-col justify-between">
+            <div>
+              <span class="material-symbols-outlined text-secondary text-4xl mb-6" data-icon="opacity">opacity</span>
+              <h3 class="font-h3 text-h3 text-stone-900 mb-4">Multi-Weight Hyaluronic</h3>
+              <p class="text-stone-600 font-body-md">Four different molecular weights of HA to hydrate every layer of
+                the dermis, from the surface to the deep cellular level.</p>
+            </div>
+            <div class="mt-8 pt-8 border-t border-stone-200/50">
+              <span class="font-label-caps text-secondary">DEEP HYDRATION</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Meet the Experts -->
+    <section class="py-xl px-8 max-w-[1280px] mx-auto">
+      <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+        <div class="max-w-xl">
+          <span class="font-label-caps text-label-caps text-secondary tracking-widest">OUR EXPERTS</span>
+          <h2 class="font-h2 text-h2 text-stone-900 mt-4 leading-tight">Led by Medical Credibility</h2>
+        </div>
+        <p class="font-body-md text-stone-500 max-w-sm mb-2">Our team of board-certified dermatologists and chemists
+          ensure every drop is safe, effective, and ethically crafted.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+        <!-- Expert 1 -->
+        <div class="space-y-6">
+          <div class="aspect-[3/4] bg-stone-100 rounded-xl overflow-hidden relative group">
+            <img alt="" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              data-alt="A professional portrait of a female dermatologist in a minimalist, modern clinic. She is wearing a crisp white coat and has a warm, confident smile. The background is softly blurred, showing clean architectural lines and high-end aesthetic equipment in ivory and soft grey tones, emphasizing clinical authority and approachability."
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8o1kH5fBApPGAw-hc6unMUUGve_DzIVGyypU4hZVzmfyR6I2hMkNWJziam5WUkI9m-65FiQl0_suYxB824hmeomDML0echiyxagKl354A1LIPaE5FwfRoS4xQvOJCuiuYjPIl_JgmyJngZXiHMeAWSUXvPEzknCjwty7FIxh0p6jNLhKZwNd5pSw9pQnFdO5KOtBflFHq6-k_l_u0FuGOW2FlX5jKZlhb9FR4cTmmZI-VsfWawg2pUef52axobirJcamDoyARdA" />
+          </div>
+          <div>
+            <h4 class="font-h3 text-h3 text-stone-900">Dr. Maya Chen</h4>
+            <p class="text-secondary font-label-caps mb-4">FOUNDER &amp; CHIEF DERMATOLOGIST</p>
+            <p class="text-stone-600 font-body-md">Specializing in regenerative medicine and molecular biology, Dr. Chen
+              oversees all formulation development.</p>
+          </div>
+        </div>
+        <!-- Expert 2 -->
+        <div class="space-y-6">
+          <div class="aspect-[3/4] bg-stone-100 rounded-xl overflow-hidden relative group">
+            <img alt="" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              data-alt="A professional portrait of a male skincare chemist in a clean-room laboratory setting. He is focused and professional, surrounded by high-end glass labware and a minimalist clinical background. The color palette is dominated by sterile whites and professional cool blues, maintaining a sense of high-end clinical precision and expertise."
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtz8z5eJFofXRjUV9rwdI53JZColBrWdmlEMg8ieujT3dhxtvNqYdN05xZyhKGri_K7a260sh6zCky4CjyNDSS67ZAEyKn_L6kUw3DzjUAMC5hYxdC6X68GX13MLC8X-uSdOA00hdQWrE4to6srQu22uyAy1tzqKpafB_MdH7gx4p5xW_r617LH1c4DHvsb3mUakI0eklQcCvTMVRC66aLP8n_GmND6bkrS5gfZVSD0ENB4M9TgSlaXlN4TsKdKWK3A6_S_zB_3g" />
+          </div>
+          <div>
+            <h4 class="font-h3 text-h3 text-stone-900">Julian Voss, PhD</h4>
+            <p class="text-secondary font-label-caps mb-4">HEAD OF FORMULATION</p>
+            <p class="text-stone-600 font-body-md">A pioneer in green chemistry, Julian ensures our synthetic
+              ingredients are as sustainable as our natural ones.</p>
+          </div>
+        </div>
+        <!-- Expert 3 -->
+        <div class="space-y-6">
+          <div class="aspect-[3/4] bg-stone-100 rounded-xl overflow-hidden relative group">
+            <img alt="" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              data-alt="A professional portrait of a female medical aesthetician in a serene, high-end wellness center. She exudes a sense of calm and expertise, wearing a elegant, minimalist uniform in a soft neutral tone. The lighting is soft and indulgent, highlighting the clean, glass-like textures of the interior design behind her."
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZbNBG4Tb3IcLItlMrfiEQ76V7ZiEPebrGjWz9YAbCSD0cRS3mNL-n8CRrcB040RHBCbfRVwwIkl1ypY_Z1UJW3OqYMAed8ZFVFG3gb6JOwBwy43cvU-VGyJov6D_C0CpSAQNDLxyXLBsKBycJNd0A0YYz0RCTVPXYlXHvFhqyfRptuXsBnxXH_a7nBCMi7l4bPiz26QKREe6eJhaGSedt17BAi9W91dNX6qdW0TEI7AX-tRqyRA_m5aIMkJIzdEno7OUaj-1UAQ" />
+          </div>
+          <div>
+            <h4 class="font-h3 text-h3 text-stone-900">Sarah Montgomery</h4>
+            <p class="text-secondary font-label-caps mb-4">CLINICAL EDUCATOR</p>
+            <p class="text-stone-600 font-body-md">Sarah bridges the gap between our science and your daily routine,
+              specializing in personalized skin regimens.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- CTA Section -->
+    <section class="py-xl bg-primary-container/30">
+      <div class="max-w-[800px] mx-auto text-center px-8">
+        <h2 class="font-h2 text-h2 text-stone-900 mb-8 italic">Experience the Glow</h2>
+        <p class="font-body-lg text-body-lg text-stone-600 mb-10">Discover a skincare routine that honors both your
+          health and your desire for luxury.</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <button
+            class="bg-secondary text-white px-8 py-4 rounded-full font-button shadow-lg shadow-secondary/20 hover:scale-105 transition-transform">Explore
+            the Collection</button>
+          <button
+            class="border border-secondary text-secondary px-8 py-4 rounded-full font-button hover:bg-secondary/5 transition-colors">Book
+            a Consultation</button>
+        </div>
+      </div>
+    </section>
+  </main>
+   <!-- ════════════════════════════════════════
+         NEWSLETTER
+    ════════════════════════════════════════ -->
+    <section class="py-20 bg-bark fade-up">
+      <div class="max-w-[700px] mx-auto px-6 text-center">
+        <div class="flex items-center justify-center gap-3 mb-5">
+          <div class="w-8 h-px bg-rose/50"></div>
+          <span class="text-[9px] tracking-[0.28em] uppercase text-rose font-medium">Join Our World</span>
+          <div class="w-8 h-px bg-rose/50"></div>
+        </div>
+        <h2 class="font-serif text-4xl sm:text-5xl font-light text-cream mb-4">Exclusive Access &<br /><em class="italic text-rose">Clinical Insights</em></h2>
+        <p class="text-cream/40 text-sm leading-relaxed mb-10 max-w-sm mx-auto">Subscribe for early access to new collections, dermatologist tips, and member-only benefits.</p>
+        <div class="flex gap-0 max-w-sm mx-auto">
+          <input type="email" placeholder="Your email address" class="email-input flex-1 border-b border-rose/30 py-3 px-0 text-cream bg-transparent placeholder-cream/30 focus:border-rose outline-none text-sm tracking-wide" style="color:#faf7f2;" />
+          <button class="ml-4 text-[10px] tracking-[0.2em] uppercase font-medium text-rose border-b border-rose/40 pb-1 whitespace-nowrap hover:border-rose transition-colors flex-shrink-0">Subscribe</button>
+        </div>
+      </div>
+    </section>
+
+  <!-- ════════════════════════════════════════
+       FOOTER — ALL TEXT CHANGED TO WHITE
+  ════════════════════════════════════════ -->
+  <footer class="bg-[#332220] text-cream/60">
+    <div class="max-w-[1340px] mx-auto px-6 xl:px-10 py-16 grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-8 lg:gap-12">
+
+      <!-- Brand: centered on mobile, left-aligned on md+ -->
+      <div class="flex flex-col items-center text-center md:items-start md:text-left">
+        <a href="../index.html">
+          <img src="../image/logo-removebg-preview.png" alt="Mayaa Beauty" class="h-16 w-auto object-contain mb-5 brightness-200 opacity-90" />
+        </a>
+        <p class="text-sm leading-relaxed text-cream/45 max-w-xs mb-6">Elevating daily rituals through medical-grade formulations and the wisdom of nature.</p>
+        <div class="flex gap-3 justify-center md:justify-start">
+          <a href="#" class="w-8 h-8 rounded-full border border-cream/15 flex items-center justify-center hover:border-rose hover:text-rose transition-colors text-cream/40">
+            <span class="material-symbols-outlined text-[15px]">photo_camera</span>
+          </a>
+          <a href="#" class="w-8 h-8 rounded-full border border-cream/15 flex items-center justify-center hover:border-rose hover:text-rose transition-colors text-cream/40">
+            <span class="material-symbols-outlined text-[15px]">share</span>
+          </a>
+          <a href="#" class="w-8 h-8 rounded-full border border-cream/15 flex items-center justify-center hover:border-rose hover:text-rose transition-colors text-cream/40">
+            <span class="material-symbols-outlined text-[15px]">play_circle</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Explore: centered on mobile, left-aligned on md+ -->
+      <div class="flex flex-col items-center text-center md:items-start md:text-left">
+        <h4 class="text-[10px] tracking-[0.22em] uppercase font-medium text-cream/80 mb-5">Explore</h4>
+        <ul class="space-y-3 text-sm">
+          <li><a href="shop.html" class="hover:text-rose transition-colors">Shop All</a></li>
+          <li><a href="about.html#our-story" class="hover:text-rose transition-colors">Our Story</a></li>
+          <li><a href="#" class="hover:text-rose transition-colors">Clinics</a></li>
+          <li><a href="account.html#tab-rewards" class="hover:text-rose transition-colors">Rewards</a></li>
+          <li><a href="guide.html" class="hover:text-rose transition-colors">Beauty Guide</a></li>
+        </ul>
+      </div>
+
+      <!-- Support: centered on mobile, left-aligned on md+ -->
+      <div class="flex flex-col items-center text-center md:items-start md:text-left">
+        <h4 class="text-[10px] tracking-[0.22em] uppercase font-medium text-cream/80 mb-5">Support</h4>
+        <ul class="space-y-3 text-sm">
+          <li><a href="#" class="hover:text-rose transition-colors">Shipping Info</a></li>
+          <li><a href="#" class="hover:text-rose transition-colors">Returns</a></li>
+          <li><a href="#" class="hover:text-rose transition-colors">FAQ</a></li>
+          <li><a href="#" class="hover:text-rose transition-colors">Privacy Policy</a></li>
+          <li><a href="contact.html" class="hover:text-rose transition-colors">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact: centered on mobile, left-aligned on md+ -->
+      <div class="flex flex-col items-center text-center md:items-start md:text-left">
+        <h4 class="text-[10px] tracking-[0.22em] uppercase font-medium text-cream/80 mb-5">Get In Touch</h4>
+        <div class="space-y-3 text-sm">
+          <div class="flex items-start gap-2 justify-center md:justify-start">
+            <span class="material-symbols-outlined text-rose text-[15px] mt-0.5">location_on</span>
+            <span>Mayaa Beauty Studio<br />Kathmandu, Nepal</span>
+          </div>
+          <div class="flex items-center gap-2 justify-center md:justify-start">
+            <span class="material-symbols-outlined text-rose text-[15px]">mail</span>
+            <a href="mailto:hello@mayaabeauty.com" class="hover:text-rose transition-colors">hello@mayaabeauty.com</a>
+          </div>
+        </div>
+        <div class="mt-8">
+          <a href="contact.html" class="btn-primary text-[10px] py-3 px-6">
+            Book Consultation
+            <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer bottom -->
+    <div class="border-t border-cream/8 max-w-[1340px] mx-auto px-6 xl:px-10 py-6 flex flex-col items-center gap-3 md:flex-row md:justify-between text-[10px] tracking-[0.15em] uppercase text-cream/25 text-center md:text-left">
+      <p>© <span id="year"></span> Mayaa Beauty. High-end Medical Grade Skincare.</p>
+      <div class="flex gap-5">
+        <a href="#" class="hover:text-rose/60 transition-colors">Terms</a>
+        <a href="#" class="hover:text-rose/60 transition-colors">Privacy</a>
+        <a href="#" class="hover:text-rose/60 transition-colors">Returns</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+      // ✅ Hamburger menu toggle functionality (fixed)
+      (function () {
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (hamburger && mobileMenu) {
+          // Toggle function
+          const toggleMenu = function (event) {
+            if (event) event.stopPropagation();
+            const isOpen = hamburger.classList.contains('is-open');
+            if (!isOpen) {
+              hamburger.classList.add('is-open');
+              mobileMenu.classList.add('open');
+              hamburger.setAttribute('aria-expanded', 'true');
+            } else {
+              hamburger.classList.remove('is-open');
+              mobileMenu.classList.remove('open');
+              hamburger.setAttribute('aria-expanded', 'false');
+            }
+          };
+
+          // Click handler
+          hamburger.addEventListener('click', toggleMenu);
+
+          // Optional: Close menu when a link is clicked (better UX)
+          const menuLinks = mobileMenu.querySelectorAll('a');
+          menuLinks.forEach(link => {
+            link.addEventListener('click', function () {
+              hamburger.classList.remove('is-open');
+              mobileMenu.classList.remove('open');
+              hamburger.setAttribute('aria-expanded', 'false');
+            });
+          });
+        }
+      })();
+
+      // Auto-update copyright year
+      document.getElementById('year') && (document.getElementById('year').innerText = new Date().getFullYear());
+  </script>
+</body>
+
+</html>

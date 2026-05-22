@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=Manrope:wght@400;600;800&amp;display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#debfc2",
+                        "on-surface": "#1b1c1b",
+                        "on-secondary-fixed": "#3a0915",
+                        "inverse-primary": "#debfc2",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed-variant": "#70343e",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#e5bad4",
+                        "surface-container-low": "#f5f3f1",
+                        "on-error": "#ffffff",
+                        "on-background": "#1b1c1b",
+                        "inverse-surface": "#30302f",
+                        "on-primary-container": "#765e61",
+                        "inverse-on-surface": "#f2f0ee",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed-variant": "#574144",
+                        "surface": "#fbf9f7",
+                        "on-surface-variant": "#4f4445",
+                        "surface-container-highest": "#e4e2e0",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#ffd8ee",
+                        "tertiary-container": "#ffd6ed",
+                        "surface-container": "#efedec",
+                        "surface-container-high": "#e9e8e6",
+                        "background": "#fbf9f7",
+                        "primary-container": "#fadadd",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed-variant": "#5d3d52",
+                        "outline-variant": "#d2c3c4",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#ffd9dd",
+                        "on-tertiary-fixed": "#2d1225",
+                        "on-primary-fixed": "#281719",
+                        "outline": "#807475",
+                        "surface-tint": "#70585b",
+                        "on-secondary-container": "#7a3c46",
+                        "secondary": "#8c4b55",
+                        "on-error-container": "#93000a",
+                        "tertiary": "#76546a",
+                        "surface-bright": "#fbf9f7",
+                        "surface-dim": "#dbdad8",
+                        "surface-variant": "#e4e2e0",
+                        "secondary-container": "#feaab6",
+                        "primary": "#70585b",
+                        "secondary-fixed-dim": "#ffb2bc",
+                        "on-tertiary-container": "#7c596f",
+                        "primary-fixed": "#fbdbde"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "2rem",
+                        "lg": "4rem",
+                        "container-max": "1280px",
+                        "xs": "0.5rem",
+                        "xl": "8rem",
+                        "sm": "1rem",
+                        "gutter": "24px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "h3": ["Noto Serif"],
+                        "h2": ["Noto Serif"],
+                        "button": ["Manrope"],
+                        "label-caps": ["Manrope"],
+                        "h1": ["Noto Serif"],
+                        "body-md": ["Manrope"],
+                        "body-lg": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "h3": ["1.75rem", {"lineHeight": "1.3", "fontWeight": "400"}],
+                        "h2": ["2.5rem", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                        "button": ["0.875rem", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "label-caps": ["0.75rem", {"lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                        "h1": ["3.5rem", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+                        "body-md": ["1rem", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "body-lg": ["1.125rem", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .ritual-card:hover .card-blur {
+            opacity: 1;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .rose-gold-gradient {
+            background: linear-gradient(135deg, #fbdbde 0%, #debfc2 100%);
+        }
+        .step-line::after {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 40px;
+            bottom: -20px;
+            width: 1px;
+            background: #d2c3c4;
+        }
+        .step-line:last-child::after {
+            display: none;
+        }
+
+        /* Gyan Card Styles */
+        .gyan-card .aspect-ratio-wrapper {
+            aspect-ratio: 16/9;
+            overflow: hidden;
+            background-color: #faf7f2;
+        }
+        .gyan-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 30%;
+            transition: transform 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+        .gyan-card .content-wrapper {
+            padding: 1.5rem;
+        }
+        @media (min-width: 640px) {
+            .gyan-card .content-wrapper {
+                padding: 2rem;
+            }
+        }
+        .gyan-card .card-inner {
+            background: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+            border: 1px solid #f0ebe4;
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .gyan-card:hover .card-inner {
+            box-shadow: 0 20px 25px -12px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+        }
+
+        /* Mobile menu */
+        #mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, opacity 0.3s ease;
+            opacity: 0;
+        }
+        #mobile-menu.open {
+            max-height: 450px;
+            opacity: 1;
+        }
+        .ham-bar {
+            display: block;
+            width: 22px;
+            height: 1.5px;
+            background: #1c1917;
+            transition: all 0.3s ease;
+            transform-origin: center;
+        }
+        #hamburger.is-open .bar1 {
+            transform: translateY(6px) rotate(45deg);
+        }
+        #hamburger.is-open .bar2 {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+        #hamburger.is-open .bar3 {
+            transform: translateY(-6px) rotate(-45deg);
+        }
+
+        @media (max-width: 767px) {
+            .filter-sidebar { display: flex; flex-direction: row; overflow-x: auto; gap: 1.5rem; padding-bottom: 0.75rem; scrollbar-width: none; }
+            .filter-sidebar::-webkit-scrollbar { display: none; }
+            .filter-sidebar > div { min-width: 180px; }
+            .filter-sidebar .border-t { border-top: none; padding-top: 0; border-left: 1px solid #d2c3c4; padding-left: 1.5rem; }
+        }
+        
+        @media (max-width: 768px) {
+            .h-\[819px\] {
+                height: 60vh;
+                min-height: 520px;
+            }
+            .font-h1.text-h1 {
+                font-size: 2.5rem !important;
+            }
+            .font-h2.text-h2 {
+                font-size: 1.8rem !important;
+            }
+            .px-8 {
+                padding-left: 1.25rem;
+                padding-right: 1.25rem;
+            }
+            .gap-gutter {
+                gap: 1.25rem;
+            }
+        }
+        @media (max-width: 480px) {
+            .h-\[819px\] {
+                height: 70vh;
+                min-height: 480px;
+            }
+            .absolute.bottom-0.left-0.p-10 {
+                padding: 1.25rem;
+            }
+            .p-10 {
+                padding: 1.25rem;
+            }
+            .text-h3 {
+                font-size: 1.5rem !important;
+            }
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 0.5px solid rgba(255, 255, 255, 0.5);
+        }
+
+        @media (max-width: 1023px) {
+            .sticky {
+                position: relative;
+                top: 0;
+            }
+        }
+        @media (max-width: 768px) {
+            button, .group\/link {
+                min-height: 44px;
+            }
+            .gap-6 {
+                gap: 1rem;
+            }
+            .rounded-3xl.p-12 {
+                padding: 1.75rem;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* ===== FOOTER TEXT COLOR FIXES — ALL TEXT TO WHITE ===== */
+    footer,
+    footer *,
+    footer .text-cream,
+    footer .text-cream\/40,
+    footer .text-cream\/45,
+    footer .text-cream\/25,
+    footer .text-cream\/80,
+    footer .text-cream\/30 {
+      color: #FFFFFF !important;
+    }
+
+    /* Keep hover effects with rose tint */
+    footer a:hover,
+    footer .hover\:text-rose:hover,
+    footer .hover\:text-rose\/60:hover {
+      color: #e8a598 !important;
+    }
+
+    /* Border colors to subtle white */
+    footer .border-cream\/15,
+    footer .border-cream\/8,
+    footer .border-cream\/40,
+    footer .border-rose\/30,
+    footer .border-rose\/40 {
+      border-color: rgba(255, 255, 255, 0.25) !important;
+    }
+
+    /* Icons */
+    footer .material-symbols-outlined {
+      color: #FFFFFF !important;
+    }
+
+    /* Icon circle borders */
+    footer .w-8.h-8.rounded-full {
+      border-color: rgba(255, 255, 255, 0.25) !important;
+    }
+
+    footer .w-8.h-8.rounded-full:hover {
+      border-color: #e8a598 !important;
+    }
+
+    footer .w-8.h-8.rounded-full:hover .material-symbols-outlined {
+      color: #e8a598 !important;
+    }
+
+    /* Button primary (Book Consultation) */
+    footer .btn-primary {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #FFFFFF !important;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s;
+    }
+
+    footer .btn-primary:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: #e8a598;
+      color: #e8a598 !important;
+    }
+
+    /* Footer bottom border */
+    footer .border-t {
+      border-top-color: rgba(255, 255, 255, 0.12) !important;
+    }
+
+    /* Logo image — make it visible on dark bg */
+    footer img {
+      filter: brightness(0) invert(1);
+      opacity: 0.9;
+    }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md">
+
+ <!-- ── Top App Bar ── -->
+  <header class="fixed top-0 w-full z-50 glass-panel border-b border-stone-200/50 shadow-sm shadow-stone-200/20">
+    <nav class="w-full max-w-[1280px] mx-auto px-4 sm:px-6 xl:px-8">
+      <div class="flex justify-between items-center py-3.5 lg:py-4">
+
+        <!-- Desktop Layout (hidden on mobile) -->
+        <!-- Left Side: Shop & Explore -->
+        <div
+          class="hidden lg:flex items-center space-x-6 xl:space-x-8 font-label-caps uppercase tracking-widest text-[11px] xl:text-[12px]">
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="shop.html">Shop</a>
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="services.html">Service</a>
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="guide.html">Guide</a>
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="explore.html">Explore</a>
+    
+        </div>
+
+        <!-- Centered Logo (Desktop only) -->
+        <div class="hidden lg:block absolute left-1/2 transform -translate-x-1/2">
+          <a href="../index.html">
+            <img src="../image/logo-removebg-preview.png" alt="Mayaa Beauty Logo" class="h-24 w-auto object-contain">
+          </a>
+        </div>
+
+        <!-- Right Side: Desktop Menu -->
+        <div
+          class="hidden lg:flex items-center space-x-6 xl:space-x-8 font-label-caps uppercase tracking-widest text-[11px] xl:text-[12px]">
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="about.html">About</a>
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="account.html">Account</a>
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="cart.html">Cart</a>
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="contact.html">Contact</a>
+        </div>
+
+        <!-- Mobile Layout (visible only on mobile/tablet) -->
+        <div class="flex items-center justify-between w-full lg:hidden">
+          <!-- Logo on left -->
+          <a href="../index.html">
+            <img src="../image/logo-removebg-preview.png" alt="Mayaa Beauty Logo" class="h-20 w-auto object-contain">
+          </a>
+
+          <!-- Icons + Hamburger on right -->
+          <div class="flex items-center gap-2 sm:gap-3 text-stone-900">
+            <a href="cart.html" class="w-8 h-8 flex items-center justify-center text-bark/70">
+            <span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+          </a>
+            <!-- Hamburger -->
+            <button id="hamburger"
+              class="flex flex-col justify-center items-center gap-[5px] w-8 h-8 ml-1 focus:outline-none"
+              aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
+              <span class="ham-bar bar1"></span>
+              <span class="ham-bar bar2"></span>
+              <span class="ham-bar bar3"></span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Mobile + Tablet Dropdown Menu (hidden on lg+) -->
+      <div id="mobile-menu" role="navigation" aria-label="Mobile navigation" class="lg:hidden">
+        <ul class="flex flex-col pb-4 pt-1 space-y-0.5 font-label-caps text-[12px] uppercase tracking-widest border-t border-stone-200/60">
+
+           <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+             href="about.html">About</a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="account.html">Account</a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="cart.html">Cart</a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="contact.html">Contact</a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="explore.html">Explore</a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="guide.html">Guide</a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="services.html">Services</a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="shop.html">Shop</a>
+          </li>
+
+        </ul>
+      </div>
+  </header>
+
+<main class="pt-20 md:pt-24">
+    <!-- Hero Section -->
+    <section class="relative h-[60vh] min-h-[520px] md:h-[819px] flex items-center justify-center overflow-hidden bg-surface-container-low">
+        <div class="absolute inset-0 z-0">
+            <img class="w-full h-full object-cover opacity-40 mix-blend-multiply" alt="Serene skincare setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzIGtTsoV2dKPEjy91c50yzTZWP2rg7kHxK5hOAtIxKDAX5fhO7CoRq1-Vvs4-HUY4bqjmeSAFYRj7ZUsl667NEYh4nx8G0DZocksF2PbN5gV7CxdeSBiGdO3o7YaGay-thopVPtAeRpqaf9smIRfUIBEVgiH2eDY_U-wu9l6SjFPRo95JXMJnWkEQUIISKBaLgkEyl6wPjoLZYZF0VrFTkvDQnoYlMCxCUm_S3zviWQf4U47g6L2mvmyl2mqeivu8X2RBnU81rg"/>
+        </div>
+        <div class="relative z-10 max-w-4xl text-center px-5 sm:px-6">
+            <span class="font-label-caps text-secondary tracking-[0.3em] uppercase block mb-4 md:mb-6 text-xs md:text-sm">Intentional Skincare</span>
+            <h1 class="font-h1 text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-h1 text-primary mb-6 md:mb-8 leading-tight">The Art of the Ritual</h1>
+            <p class="font-body-lg text-base sm:text-lg md:text-xl text-on-surface-variant max-w-2xl mx-auto leading-relaxed px-2">
+                Beyond individual products lies the transformative power of the ritual. We bridge clinical dermatology with soulful practice to reveal your skin's innate luminosity.
+            </p>
+            <div class="mt-8 md:mt-12 flex flex-col sm:flex-row justify-center gap-4 sm:gap-6 px-4 sm:px-0">
+                <button class="rose-gold-gradient px-6 sm:px-8 md:px-10 py-3 md:py-4 font-button text-secondary rounded-full shadow-lg shadow-primary-container/20 hover:scale-105 transition-transform text-sm md:text-base" onclick="document.getElementById('rituals').scrollIntoView({behavior: 'smooth'})">Explore Rituals</button>
+                <button class="bg-white/80 backdrop-blur border border-outline-variant px-6 sm:px-8 md:px-10 py-3 md:py-4 font-button text-primary rounded-full hover:bg-surface transition-colors text-sm md:text-base" onclick="document.getElementById('philosophy').scrollIntoView({behavior: 'smooth'})">Our Philosophy</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ritual Categories Bento Grid - Compact & Properly Aligned -->
+    <section id="rituals" class="py-8 md:py-10 max-w-7xl mx-auto px-5 sm:px-6 md:px-8">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-6 md:mb-8 gap-3">
+            <div>
+                <h2 class="font-h2 text-2xl sm:text-3xl lg:text-3xl text-primary mb-2 md:mb-3">Curated Protocols</h2>
+                <p class="text-on-surface-variant max-w-md text-xs sm:text-sm">Select your skin's primary focus to discover a guided treatment journey tailored by our experts.</p>
+            </div>
+            <span class="font-label-caps text-outline border-b border-outline-variant pb-1 text-[10px]">4 Signature Journeys</span>
+        </div>
+
+        <!-- ROW 1: Morning Glow (wide left) + Evening Restore (small right) -->
+        <div class="flex flex-col md:flex-row gap-4 mb-4">
+            <!-- Morning Glow Card - Left Large -->
+            <div class="md:w-[66%] group relative overflow-hidden rounded-lg bg-white border border-outline-variant/30 transition-all hover:shadow-md hover:shadow-primary-container/10">
+                <div class="aspect-[16/9] relative">
+                    <img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Morning glow skincare routine" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlYreqapt2rgWE4rQUrFblQFUOCK3nEmQ8_94G3ud-g0ThxrVB5yNiIKXx7p8oqgqKHU4IDo-KvNqTcE6xxhsn0NntY9n4Isz2OXVE9vHLC3_5pOFAQZubKBKlIhkXNeeKkb4EY6h1ypxtfmhGTebVKpZjOt7Jwrd79wLgjvhp3lXnods4vhWwcHC8oEALxA9r9nvGfujFZSNYjOnkIcv0mP2NI2neYqAFhBE8m5PtGuk6YsLLGJFPetJU63GqI6eSYbu1_H7lgA"/>
+                    <div class="absolute inset-0 bg-gradient-to-t from-stone-900/70 via-stone-900/20 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-3 sm:p-4 md:p-5 text-white">
+                        <span class="bg-secondary-container/90 text-on-secondary-container px-2 py-0.5 rounded-full text-[8px] md:text-[9px] font-bold tracking-widest uppercase mb-2 inline-block">Radiance</span>
+                        <h3 class="font-h3 text-base sm:text-lg md:text-xl mb-0.5">The Morning Glow</h3>
+                        <p class="opacity-80 font-body-md text-[10px] sm:text-xs max-w-xs mb-2 md:mb-3">Awaken and protect with antioxidant-rich layers.</p>
+                        <span class="flex items-center gap-1 font-button text-[9px] md:text-[10px] uppercase tracking-widest group-hover:gap-2 transition-all cursor-pointer" onclick="document.getElementById('morning-deep-dive').scrollIntoView({behavior: 'smooth'})">View Protocol <span class="material-symbols-outlined text-xs">arrow_forward</span></span>
+                    </div>
+                </div>
+            </div>
+            <!-- Evening Restore Card - Right Small -->
+            <div class="md:w-[34%] group relative overflow-hidden rounded-lg bg-white border border-outline-variant/30 transition-all hover:shadow-md hover:shadow-primary-container/10">
+                <div class="aspect-square relative">
+                    <img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Evening restore skincare" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvU6h03QVH1SToVsJOb79U0OZFLcUumxUUwZCRU5BSj0cqBm51iP7_kzkbbjDV4XkOfxEvc3QclWcUCaAdCBuCUG5nDnrLybB9FCTv-dWwJnO662wXxx37GIkcw9LAn1lAgsxb_vyg9UOVmhUDXT1JfBohuFWXwm226pcgA7zkGaAk3RorSKy_Eh0HpRnn9yYoj8XYLDG0s165CQ8x3CzV1aWQKNlgQn7pR9ZgL8c8c95qqTI52CD8xqDyRfZXWT1f4Ua7jKkgTQ"/>
+                    <div class="absolute inset-0 bg-gradient-to-t from-stone-900/70 via-stone-900/20 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-3 sm:p-4 md:p-5 text-white">
+                        <span class="bg-tertiary-container/90 text-on-tertiary-container px-2 py-0.5 rounded-full text-[8px] md:text-[9px] font-bold tracking-widest uppercase mb-2 inline-block">Anti-Aging</span>
+                        <h3 class="font-h3 text-base sm:text-lg md:text-xl mb-0.5">The Evening Restore</h3>
+                        <p class="opacity-80 font-body-md text-[10px] sm:text-xs max-w-xs mb-2 md:mb-3">Repairing treatments for circadian rhythm.</p>
+                        <span class="flex items-center gap-1 font-button text-[9px] md:text-[10px] uppercase tracking-widest group-hover:gap-2 transition-all cursor-pointer" onclick="document.getElementById('evening-deep-dive').scrollIntoView({behavior: 'smooth'})">View Protocol <span class="material-symbols-outlined text-xs">arrow_forward</span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ROW 2: Deep Hydration (small left) + Clarifying Protocol (wide right) -->
+        <div class="flex flex-col md:flex-row gap-4">
+            <!-- Deep Hydration Card - Left Small -->
+            <div class="md:w-[34%] group relative overflow-hidden rounded-lg bg-white border border-outline-variant/30 transition-all hover:shadow-md hover:shadow-primary-container/10">
+                <div class="aspect-square relative">
+                    <img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Deep hydration skincare" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGLuL8IpKL86xv0jaO1_TjSwjVXS9g9fUItHHyb73DtPvfh99YdMMOTrLB67SVinV4IqRuoKh-SmF_OZOAmYz8Pe37AOisO5-rdFJW8rTGPO2Yxpq85CLz7N3-CkFX-BiDPVGXI8HWAjIMvmeY9AwMjB9iekEhdpEvYfwYNbhD305lS7uNInUjODrcENpAu88t6vD9Zm-WT6uQnGTHZ241beoHPF_YeTA0Yx22RTY-d0i_Xa7XMuauk-hCPKTlkpivhp2fuLgx9g"/>
+                    <div class="absolute inset-0 bg-gradient-to-t from-stone-900/70 via-stone-900/20 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-3 sm:p-4 md:p-5 text-white">
+                        <span class="bg-primary-container/90 text-on-primary-container px-2 py-0.5 rounded-full text-[8px] md:text-[9px] font-bold tracking-widest uppercase mb-2 inline-block">Dry Skin</span>
+                        <h3 class="font-h3 text-base sm:text-lg md:text-xl mb-0.5">The Deep Hydration</h3>
+                        <p class="opacity-80 font-body-md text-[10px] sm:text-xs max-w-xs mb-2 md:mb-3">Multi-level moisture infusion for plump skin.</p>
+                        <span class="flex items-center gap-1 font-button text-[9px] md:text-[10px] uppercase tracking-widest opacity-70">Coming Soon <span class="material-symbols-outlined text-xs">schedule</span></span>
+                    </div>
+                </div>
+            </div>
+            <!-- Clarifying Protocol Card - Right Large -->
+            <div class="md:w-[66%] group relative overflow-hidden rounded-lg bg-white border border-outline-variant/30 transition-all hover:shadow-md hover:shadow-primary-container/10">
+                <div class="aspect-[16/9] relative">
+                    <img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Clarifying skincare protocol" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjtAO1XhmWNSJdFaGOf6R--n4x_klaWPjFJwj1d6MxaOGA8HQzegD3Yha-CgRr3BJ0DWs6uUSYRf49kl0gDElbkXyggGklRshRT-Q2DMT_2PkyqnUb1m9SunatMq1wAw15pmc4FARx-3jcRGhSewUMZHrY0iGg0Yn5Zv_Oy0KT-q49tZnKdfTN-sMoQOcKMK4v0PdrIvnSFTUvKBUr_ywgTD3A-ND5MdxkDpVnL0s2sevETc5vB94A1e-4cS_E2bgKNc3LNbeOFA"/>
+                    <div class="absolute inset-0 bg-gradient-to-t from-stone-900/70 via-stone-900/20 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-3 sm:p-4 md:p-5 text-white">
+                        <span class="bg-on-tertiary-container/90 text-tertiary-fixed px-2 py-0.5 rounded-full text-[8px] md:text-[9px] font-bold tracking-widest uppercase mb-2 inline-block">Blemish-Prone</span>
+                        <h3 class="font-h3 text-base sm:text-lg md:text-xl mb-0.5">The Clarifying Protocol</h3>
+                        <p class="opacity-80 font-body-md text-[10px] sm:text-xs max-w-xs mb-2 md:mb-3">Balancing botanicals to refine and clear pores.</p>
+                        <span class="flex items-center gap-1 font-button text-[9px] md:text-[10px] uppercase tracking-widest opacity-70">Coming Soon <span class="material-symbols-outlined text-xs">schedule</span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- FEATURED DEEP DIVE: THE MORNING GLOW PROTOCOL -->
+    <!-- Morning Benefits panel on the RIGHT side (steps on left) -->
+    <!-- ============================================================ -->
+    <section id="morning-deep-dive" class="py-16 md:py-24 bg-gradient-to-br from-amber-50/40 via-white to-surface">
+        <div class="max-w-7xl mx-auto px-5 sm:px-6 md:px-8">
+            <div class="text-center mb-12 md:mb-16">
+                <span class="font-label-caps text-secondary tracking-[0.3em] uppercase block mb-3 text-xs">Featured Deep Dive</span>
+                <h2 class="font-h1 text-3xl sm:text-4xl md:text-5xl lg:text-h1 text-primary mb-4">The Morning Glow Protocol</h2>
+                <p class="text-on-surface-variant max-w-2xl mx-auto text-sm md:text-base">An energizing AM sequence designed to protect, hydrate, and illuminate — creating the perfect canvas for the day ahead.</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-16 lg:gap-24 items-start">
+                <!-- Steps on LEFT -->
+                <div class="space-y-12 md:space-y-16 lg:space-y-20">
+                    <div class="relative step-line pl-12 sm:pl-14 md:pl-16">
+                        <div class="absolute left-0 top-0 w-8 h-8 md:w-10 md:h-10 rounded-full bg-amber-100 flex items-center justify-center font-bold text-secondary text-sm md:text-lg border border-white shadow-sm z-10">1</div>
+                        <div>
+                            <span class="font-label-caps text-outline uppercase tracking-widest mb-2 block text-[10px] md:text-xs">Phase: Cleanse</span>
+                            <h3 class="font-h3 text-xl md:text-2xl lg:text-h3 text-primary mb-3 md:mb-4">Gentle Enzyme Awakening</h3>
+                            <p class="text-on-surface-variant text-sm md:text-base mb-6 md:mb-8">Start with our <span class="text-secondary italic">Papaya Enzyme Gel Wash</span> to gently dissolve overnight impurities. The natural fruit enzymes provide a mild exfoliation, revealing fresh, bright skin without stripping essential moisture.</p>
+                        </div>
+                    </div>
+                    <div class="relative step-line pl-12 sm:pl-14 md:pl-16">
+                        <div class="absolute left-0 top-0 w-8 h-8 md:w-10 md:h-10 rounded-full bg-amber-100 flex items-center justify-center font-bold text-secondary text-sm md:text-lg border border-white shadow-sm z-10">2</div>
+                        <div>
+                            <span class="font-label-caps text-outline uppercase tracking-widest mb-2 block text-[10px] md:text-xs">Phase: Treat</span>
+                            <h3 class="font-h3 text-xl md:text-2xl lg:text-h3 text-primary mb-3 md:mb-4">Vitamin C Radiance Infusion</h3>
+                            <p class="text-on-surface-variant text-sm md:text-base mb-6 md:mb-8">Apply 4-5 drops of <span class="text-secondary italic">15% Vitamin C + Ferulic Serum</span> onto damp skin. This powerful antioxidant complex neutralizes free radicals while stimulating collagen production for a natural, lit-from-within glow.</p>
+                        </div>
+                    </div>
+                    <div class="relative step-line pl-12 sm:pl-14 md:pl-16">
+                        <div class="absolute left-0 top-0 w-8 h-8 md:w-10 md:h-10 rounded-full bg-amber-100 flex items-center justify-center font-bold text-secondary text-sm md:text-lg border border-white shadow-sm z-10">3</div>
+                        <div>
+                            <span class="font-label-caps text-outline uppercase tracking-widest mb-2 block text-[10px] md:text-xs">Phase: Lock &amp; Protect</span>
+                            <h3 class="font-h3 text-xl md:text-2xl lg:text-h3 text-primary mb-3 md:mb-4">Moisture Barrier + SPF</h3>
+                            <p class="text-on-surface-variant text-sm md:text-base mb-6 md:mb-8">Seal with <span class="text-secondary italic">Lightweight Peptide Moisturizer</span>, then finish with <span class="text-secondary italic">Mineral SPF 50</span>. This final step locks in hydration while providing broad-spectrum protection against UVA/UVB damage.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Morning Benefits panel on RIGHT -->
+                <div class="lg:sticky lg:top-28">
+                    <div class="p-6 md:p-8 rounded-xl bg-amber-50/40 border border-amber-200/40">
+                        <h4 class="font-h3 text-xl md:text-2xl text-secondary mb-4">Morning Benefits</h4>
+                        <ul class="space-y-3 md:space-y-4">
+                            <li class="flex items-start gap-3"><span class="material-symbols-outlined text-amber-600 text-xl">wb_sunny</span><span class="text-on-surface-variant text-sm md:text-base">68% improvement in skin radiance within 4 weeks.</span></li>
+                            <li class="flex items-start gap-3"><span class="material-symbols-outlined text-amber-600 text-xl">shield</span><span class="text-on-surface-variant text-sm md:text-base">Enhanced environmental protection with antioxidant shield.</span></li>
+                            <li class="flex items-start gap-3"><span class="material-symbols-outlined text-amber-600 text-xl">water_drop</span><span class="text-on-surface-variant text-sm md:text-base">24-hour hydration lock with hyaluronic acid complex.</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- FEATURED DEEP DIVE: THE EVENING RESTORE PROTOCOL -->
+    <!-- Evening Benefits panel on the LEFT side (steps on right) -->
+    <!-- ============================================================ -->
+    <section id="evening-deep-dive" class="py-16 md:py-24 bg-gradient-to-br from-purple-50/30 via-surface to-indigo-50/20">
+        <div class="max-w-7xl mx-auto px-5 sm:px-6 md:px-8">
+            <div class="text-center mb-12 md:mb-16">
+                <span class="font-label-caps text-secondary tracking-[0.3em] uppercase block mb-3 text-xs">Featured Deep Dive</span>
+                <h2 class="font-h1 text-3xl sm:text-4xl md:text-5xl lg:text-h1 text-primary mb-4">The Evening Restore Protocol</h2>
+                <p class="text-on-surface-variant max-w-2xl mx-auto text-sm md:text-base">A restorative PM sequence designed to maximize cellular renewal while reinforcing the moisture barrier during sleep.</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-16 lg:gap-24 items-start">
+                <!-- Evening Benefits panel on LEFT -->
+                <div class="lg:sticky lg:top-28">
+                    <div class="p-6 md:p-8 rounded-xl bg-purple-50/40 border border-purple-200/40">
+                        <h4 class="font-h3 text-xl md:text-2xl text-secondary mb-4">Evening Benefits</h4>
+                        <ul class="space-y-3 md:space-y-4">
+                            <li class="flex items-start gap-3"><span class="material-symbols-outlined text-purple-600 text-xl">nights_stay</span><span class="text-on-surface-variant text-sm md:text-base">42% increase in collagen synthesis over 12 weeks.</span></li>
+                            <li class="flex items-start gap-3"><span class="material-symbols-outlined text-purple-600 text-xl">spa</span><span class="text-on-surface-variant text-sm md:text-base">Visible reduction in fine lines and hyperpigmentation.</span></li>
+                            <li class="flex items-start gap-3"><span class="material-symbols-outlined text-purple-600 text-xl">psychology</span><span class="text-on-surface-variant text-sm md:text-base">Improved dermal density and structural elasticity.</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- Steps on RIGHT -->
+                <div class="space-y-12 md:space-y-16 lg:space-y-20">
+                    <div class="relative step-line pl-12 sm:pl-14 md:pl-16">
+                        <div class="absolute left-0 top-0 w-8 h-8 md:w-10 md:h-10 rounded-full bg-purple-100 flex items-center justify-center font-bold text-secondary text-sm md:text-lg border border-white shadow-sm z-10">1</div>
+                        <div>
+                            <span class="font-label-caps text-outline uppercase tracking-widest mb-2 block text-[10px] md:text-xs">Phase: Prep</span>
+                            <h3 class="font-h3 text-xl md:text-2xl lg:text-h3 text-primary mb-3 md:mb-4">The Double Cleanse</h3>
+                            <p class="text-on-surface-variant text-sm md:text-base mb-6 md:mb-8">Begin with <span class="text-secondary italic">Botanical Oil Melt</span> to dissolve pollutants, makeup, and SPF. Follow with the <span class="text-secondary italic">pH-Balanced Silk Milk</span> to purify without stripping natural lipids, preparing skin for optimal ingredient absorption.</p>
+                        </div>
+                    </div>
+                    <div class="relative step-line pl-12 sm:pl-14 md:pl-16">
+                        <div class="absolute left-0 top-0 w-8 h-8 md:w-10 md:h-10 rounded-full bg-purple-100 flex items-center justify-center font-bold text-secondary text-sm md:text-lg border border-white shadow-sm z-10">2</div>
+                        <div>
+                            <span class="font-label-caps text-outline uppercase tracking-widest mb-2 block text-[10px] md:text-xs">Phase: Treatment</span>
+                            <h3 class="font-h3 text-xl md:text-2xl lg:text-h3 text-primary mb-3 md:mb-4">Targeted Renewal</h3>
+                            <p class="text-on-surface-variant text-sm md:text-base mb-6 md:mb-8">Apply 3 drops of <span class="text-secondary italic">Retinol Complex 0.5%</span> onto completely dry skin. Wait 5 minutes for absorption to allow bioactive molecules to penetrate the dermal layer. For sensitive skin, start with twice-weekly application.</p>
+                        </div>
+                    </div>
+                    <div class="relative step-line pl-12 sm:pl-14 md:pl-16">
+                        <div class="absolute left-0 top-0 w-8 h-8 md:w-10 md:h-10 rounded-full bg-purple-100 flex items-center justify-center font-bold text-secondary text-sm md:text-lg border border-white shadow-sm z-10">3</div>
+                        <div>
+                            <span class="font-label-caps text-outline uppercase tracking-widest mb-2 block text-[10px] md:text-xs">Phase: Lock-In</span>
+                            <h3 class="font-h3 text-xl md:text-2xl lg:text-h3 text-primary mb-3 md:mb-4">Lipid Barrier Seal</h3>
+                            <p class="text-on-surface-variant text-sm md:text-base mb-6 md:mb-8">Finish with <span class="text-secondary italic">Ceramide Envelopment Cream</span>. Press the cream firmly into the skin using warm palms to seal in active ingredients and prevent transepidermal water loss while you sleep.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Expert Callout Section -->
+    <section class="py-12 md:py-lg bg-surface-container-low border-y border-outline-variant/20">
+        <div class="max-w-4xl mx-auto px-5 sm:px-8 text-center">
+            <div class="inline-block mb-8 md:mb-10">
+                <span class="material-symbols-outlined text-secondary text-4xl md:text-5xl" style="font-variation-settings: 'FILL' 1;">format_quote</span>
+            </div>
+            <h3 class="font-h2 text-2xl sm:text-3xl md:text-4xl text-secondary mb-6 md:mb-8 italic px-2">"Consistency in ritual is more powerful than intensity in isolation. Your skin remembers the rhythm."</h3>
+            <div class="flex items-center justify-center gap-4">
+                <div class="w-10 h-10 md:w-12 md:h-12 rounded-full overflow-hidden border border-primary-fixed-dim">
+                    <img class="w-full h-full object-cover" alt="Dr. Elena Valli" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5AZD4d0xUbjimYi__3hFeryDksMjvqYy3P92izgd_7owzuOsltIw3mIOSdvk2NExVzwVDAvvP2OJxB5GG3jiKr-STaWIhR5qqC1ZSdEW4-eVGOi7dM3iK3WhDHvKlbncIm62WXusbGs7YTur330WrAy5GHR7EXYk9RJy1Xqc8kaXVr3gUQQhDR5Xgcq5sJ5hzWTbwilpDqbPdWMa4p08mgff1-RHU8SOLOcFepfp-7iv_78-S0PCE6iVaOU0mH-FYDdUOsSqOAg"/>
+                </div>
+                <div class="text-left">
+                    <p class="font-bold text-primary text-sm md:text-base">Dr. Elena Valli</p>
+                    <p class="text-[10px] md:text-xs text-on-surface-variant font-label-caps uppercase tracking-wider">Chief Medical Advisor, Mayaa</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="py-12 md:py-xl bg-surface">
+        <div class="max-w-7xl mx-auto px-5 sm:px-6 md:px-8">
+            <div class="bg-primary-container/20 rounded-2xl md:rounded-3xl p-8 md:p-12 lg:p-24 flex flex-col items-center text-center">
+                <h2 class="font-h2 text-2xl sm:text-3xl md:text-4xl text-primary mb-6 md:mb-8 max-w-2xl">Ready to discover your skin's perfect rhythm?</h2>
+                <p class="text-on-surface-variant mb-8 md:mb-12 max-w-lg text-sm md:text-base px-2">Take our Clinical Ritual Assessment to receive a personalized guide based on your unique skin profile and climate.</p>
+                <button class="rose-gold-gradient px-8 md:px-12 py-3 md:py-5 font-button text-secondary rounded-full shadow-lg hover:scale-105 transition-transform flex items-center gap-2 md:gap-3 text-sm md:text-base" onclick="window.location.href='contact.html'">Start Your Assessment <span class="material-symbols-outlined text-lg md:text-xl">auto_awesome</span></button>
+            </div>
+        </div>
+    </section>
+</main>
+
+ <!-- ════════════════════════════════════════
+         NEWSLETTER
+    ════════════════════════════════════════ -->
+    <section class="py-20 bg-bark fade-up">
+      <div class="max-w-[700px] mx-auto px-6 text-center">
+        <div class="flex items-center justify-center gap-3 mb-5">
+          <div class="w-8 h-px bg-rose/50"></div>
+          <span class="text-[9px] tracking-[0.28em] uppercase text-rose font-medium">Join Our World</span>
+          <div class="w-8 h-px bg-rose/50"></div>
+        </div>
+        <h2 class="font-serif text-4xl sm:text-5xl font-light text-cream mb-4">Exclusive Access &<br /><em class="italic text-rose">Clinical Insights</em></h2>
+        <p class="text-cream/40 text-sm leading-relaxed mb-10 max-w-sm mx-auto">Subscribe for early access to new collections, dermatologist tips, and member-only benefits.</p>
+        <div class="flex gap-0 max-w-sm mx-auto">
+          <input type="email" placeholder="Your email address" class="email-input flex-1 border-b border-rose/30 py-3 px-0 text-cream bg-transparent placeholder-cream/30 focus:border-rose outline-none text-sm tracking-wide" style="color:#faf7f2;" />
+          <button class="ml-4 text-[10px] tracking-[0.2em] uppercase font-medium text-rose border-b border-rose/40 pb-1 whitespace-nowrap hover:border-rose transition-colors flex-shrink-0">Subscribe</button>
+        </div>
+      </div>
+    </section>
+
+  <!-- ════════════════════════════════════════
+       FOOTER — ALL TEXT CHANGED TO WHITE
+  ════════════════════════════════════════ -->
+  <footer class="bg-[#332220] text-cream/60">
+    <div class="max-w-[1340px] mx-auto px-6 xl:px-10 py-16 grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-8 lg:gap-12">
+
+      <!-- Brand: centered on mobile, left-aligned on md+ -->
+      <div class="flex flex-col items-center text-center md:items-start md:text-left">
+        <a href="../index.html">
+          <img src="../image/logo-removebg-preview.png" alt="Mayaa Beauty" class="h-16 w-auto object-contain mb-5 brightness-200 opacity-90" />
+        </a>
+        <p class="text-sm leading-relaxed text-cream/45 max-w-xs mb-6">Elevating daily rituals through medical-grade formulations and the wisdom of nature.</p>
+        <div class="flex gap-3 justify-center md:justify-start">
+          <a href="#" class="w-8 h-8 rounded-full border border-cream/15 flex items-center justify-center hover:border-rose hover:text-rose transition-colors text-cream/40">
+            <span class="material-symbols-outlined text-[15px]">photo_camera</span>
+          </a>
+          <a href="#" class="w-8 h-8 rounded-full border border-cream/15 flex items-center justify-center hover:border-rose hover:text-rose transition-colors text-cream/40">
+            <span class="material-symbols-outlined text-[15px]">share</span>
+          </a>
+          <a href="#" class="w-8 h-8 rounded-full border border-cream/15 flex items-center justify-center hover:border-rose hover:text-rose transition-colors text-cream/40">
+            <span class="material-symbols-outlined text-[15px]">play_circle</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Explore: centered on mobile, left-aligned on md+ -->
+      <div class="flex flex-col items-center text-center md:items-start md:text-left">
+        <h4 class="text-[10px] tracking-[0.22em] uppercase font-medium text-cream/80 mb-5">Explore</h4>
+        <ul class="space-y-3 text-sm">
+          <li><a href="shop.html" class="hover:text-rose transition-colors">Shop All</a></li>
+          <li><a href="about.html#our-story" class="hover:text-rose transition-colors">Our Story</a></li>
+          <li><a href="#" class="hover:text-rose transition-colors">Clinics</a></li>
+          <li><a href="account.html#tab-rewards" class="hover:text-rose transition-colors">Rewards</a></li>
+          <li><a href="guide.html" class="hover:text-rose transition-colors">Beauty Guide</a></li>
+        </ul>
+      </div>
+
+      <!-- Support: centered on mobile, left-aligned on md+ -->
+      <div class="flex flex-col items-center text-center md:items-start md:text-left">
+        <h4 class="text-[10px] tracking-[0.22em] uppercase font-medium text-cream/80 mb-5">Support</h4>
+        <ul class="space-y-3 text-sm">
+          <li><a href="#" class="hover:text-rose transition-colors">Shipping Info</a></li>
+          <li><a href="#" class="hover:text-rose transition-colors">Returns</a></li>
+          <li><a href="#" class="hover:text-rose transition-colors">FAQ</a></li>
+          <li><a href="#" class="hover:text-rose transition-colors">Privacy Policy</a></li>
+          <li><a href="contact.html" class="hover:text-rose transition-colors">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact: centered on mobile, left-aligned on md+ -->
+      <div class="flex flex-col items-center text-center md:items-start md:text-left">
+        <h4 class="text-[10px] tracking-[0.22em] uppercase font-medium text-cream/80 mb-5">Get In Touch</h4>
+        <div class="space-y-3 text-sm">
+          <div class="flex items-start gap-2 justify-center md:justify-start">
+            <span class="material-symbols-outlined text-rose text-[15px] mt-0.5">location_on</span>
+            <span>Mayaa Beauty Studio<br />Kathmandu, Nepal</span>
+          </div>
+          <div class="flex items-center gap-2 justify-center md:justify-start">
+            <span class="material-symbols-outlined text-rose text-[15px]">mail</span>
+            <a href="mailto:hello@mayaabeauty.com" class="hover:text-rose transition-colors">hello@mayaabeauty.com</a>
+          </div>
+        </div>
+        <div class="mt-8">
+          <a href="contact.html" class="btn-primary text-[10px] py-3 px-6">
+            Book Consultation
+            <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer bottom -->
+    <div class="border-t border-cream/8 max-w-[1340px] mx-auto px-6 xl:px-10 py-6 flex flex-col items-center gap-3 md:flex-row md:justify-between text-[10px] tracking-[0.15em] uppercase text-cream/25 text-center md:text-left">
+      <p>© <span id="year"></span> Mayaa Beauty. High-end Medical Grade Skincare.</p>
+      <div class="flex gap-5">
+        <a href="#" class="hover:text-rose/60 transition-colors">Terms</a>
+        <a href="#" class="hover:text-rose/60 transition-colors">Privacy</a>
+        <a href="#" class="hover:text-rose/60 transition-colors">Returns</a>
+      </div>
+    </div>
+  </footer>
+
+<script>
+    // Hamburger menu toggle functionality
+    (function() {
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        if (hamburger && mobileMenu) {
+            const toggleMenu = function(event) {
+                if (event) event.stopPropagation();
+                const isOpen = hamburger.classList.contains('is-open');
+                if (!isOpen) {
+                    hamburger.classList.add('is-open');
+                    mobileMenu.classList.add('open');
+                    hamburger.setAttribute('aria-expanded', 'true');
+                } else {
+                    hamburger.classList.remove('is-open');
+                    mobileMenu.classList.remove('open');
+                    hamburger.setAttribute('aria-expanded', 'false');
+                }
+            };
+            
+            hamburger.addEventListener('click', toggleMenu);
+            
+            const menuLinks = mobileMenu.querySelectorAll('a');
+            menuLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    hamburger.classList.remove('is-open');
+                    mobileMenu.classList.remove('open');
+                    hamburger.setAttribute('aria-expanded', 'false');
+                });
+            });
+        }
+    })();
+
+    // Handle hash navigation from Gyan cards and URL anchors
+    if (window.location.hash) {
+        const targetElement = document.querySelector(window.location.hash);
+        if (targetElement) {
+            setTimeout(() => {
+                targetElement.scrollIntoView({ behavior: 'smooth' });
+            }, 100);
+        }
+    }
+</script>
+</body>
+</html>

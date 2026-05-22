@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mayaa Beauty | The Collection — Smart Filters</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@300;400;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<style>
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+    .glass-card { background: rgba(255,255,255,0.4); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 0.5px solid rgba(255,255,255,0.5); }
+    .rose-gold-gradient { background: linear-gradient(135deg, #e5bad4 0%, #debfc2 100%); }
+    .glass-panel { background: rgba(255,255,255,0.4); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 0.5px solid rgba(255,255,255,0.5); }
+
+    #mobile-menu { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, opacity 0.3s ease; opacity: 0; }
+    #mobile-menu.open { max-height: 400px; opacity: 1; }
+    .ham-bar { display: block; width: 22px; height: 1.5px; background: #1c1917; transition: all 0.3s ease; transform-origin: center; }
+    #hamburger.is-open .bar1 { transform: translateY(6px) rotate(45deg); }
+    #hamburger.is-open .bar2 { opacity: 0; transform: scaleX(0); }
+    #hamburger.is-open .bar3 { transform: translateY(-6px) rotate(-45deg); }
+
+    @media (max-width: 767px) {
+        .filter-sidebar { display: flex; flex-direction: row; overflow-x: auto; gap: 1.5rem; padding-bottom: 0.75rem; scrollbar-width: none; }
+        .filter-sidebar::-webkit-scrollbar { display: none; }
+        .filter-sidebar > div { min-width: 180px; }
+        .filter-sidebar .border-t { border-top: none; padding-top: 0; border-left: 1px solid #d2c3c4; padding-left: 1.5rem; }
+    }
+    .conditional-panel { transition: opacity 0.2s ease, visibility 0.2s ease; }
+    .conditional-panel.hidden-panel { opacity: 0; visibility: hidden; display: none; }
+    .product-card { transition: opacity 0.2s ease, transform 0.2s ease; }
+
+    /* Search bar */
+    .search-wrapper {
+        position: relative;
+        width: 100%;
+        max-width: 640px;
+    }
+    .search-wrapper .search-icon {
+        position: absolute;
+        left: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #80747580;
+        pointer-events: none;
+        font-size: 20px;
+    }
+    .search-wrapper .clear-icon {
+        position: absolute;
+        right: 52px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #807475;
+        cursor: pointer;
+        font-size: 18px;
+        display: none;
+        background: none;
+        border: none;
+        padding: 4px;
+        border-radius: 50%;
+        transition: background 0.2s;
+    }
+    .search-wrapper .clear-icon:hover { background: #f0ebe4; }
+    .search-wrapper .search-btn {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        rose-gold-gradient: none;
+        background: linear-gradient(135deg, #e5bad4 0%, #debfc2 100%);
+        border: none;
+        border-radius: 50%;
+        width: 34px;
+        height: 34px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: opacity 0.2s;
+    }
+    .search-wrapper .search-btn:hover { opacity: 0.85; }
+    #search-input {
+        width: 100%;
+        padding: 14px 54px 14px 48px;
+        border-radius: 9999px;
+        border: 1.5px solid #d2c3c4;
+        background: rgba(255,255,255,0.85);
+        font-family: 'Manrope', sans-serif;
+        font-size: 0.9rem;
+        color: #1b1c1b;
+        outline: none;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    #search-input:focus {
+        border-color: #8c4b55;
+        box-shadow: 0 2px 20px rgba(140,75,85,0.13);
+    }
+    #search-input::placeholder { color: #b0a4a5; }
+
+    /* Highlight match */
+    mark.search-highlight {
+        background: #fadadd;
+        color: #70585b;
+        border-radius: 3px;
+        padding: 0 2px;
+    }
+
+    /* Pagination */
+    .pagination-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 38px;
+        height: 38px;
+        border-radius: 9999px;
+        border: 1.5px solid #d2c3c4;
+        background: white;
+        font-family: 'Manrope', sans-serif;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: #4f4445;
+        cursor: pointer;
+        transition: all 0.18s;
+        padding: 0 10px;
+        user-select: none;
+    }
+    .pagination-btn:hover:not(:disabled):not(.active) {
+        border-color: #8c4b55;
+        color: #8c4b55;
+        background: #fadadd22;
+    }
+    .pagination-btn.active {
+        background: linear-gradient(135deg, #e5bad4 0%, #debfc2 100%);
+        border-color: transparent;
+        color: #4f4445;
+        font-weight: 800;
+        box-shadow: 0 2px 8px rgba(140,75,85,0.18);
+    }
+    .pagination-btn:disabled {
+        opacity: 0.38;
+        cursor: not-allowed;
+    }
+    .pagination-ellipsis {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 38px;
+        height: 38px;
+        font-size: 0.85rem;
+        color: #807475;
+        font-family: 'Manrope', sans-serif;
+    }
+
+    /* Cart toast */
+    #cart-toast {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        z-index: 200;
+        background: white;
+        border: 1px solid #f0ebe4;
+        border-radius: 1rem;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        padding: 1rem 1.25rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        transform: translateY(120%);
+        opacity: 0;
+        transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        min-width: 260px;
+        max-width: 320px;
+    }
+    #cart-toast.show { transform: translateY(0); opacity: 1; }
+    /* ===== FOOTER TEXT COLOR FIXES — ALL TEXT TO WHITE ===== */
+    footer,
+    footer *,
+    footer .text-cream,
+    footer .text-cream\/40,
+    footer .text-cream\/45,
+    footer .text-cream\/25,
+    footer .text-cream\/80,
+    footer .text-cream\/30 {
+      color: #FFFFFF !important;
+    }
+
+    /* Keep hover effects with rose tint */
+    footer a:hover,
+    footer .hover\:text-rose:hover,
+    footer .hover\:text-rose\/60:hover {
+      color: #e8a598 !important;
+    }
+
+    /* Border colors to subtle white */
+    footer .border-cream\/15,
+    footer .border-cream\/8,
+    footer .border-cream\/40,
+    footer .border-rose\/30,
+    footer .border-rose\/40 {
+      border-color: rgba(255, 255, 255, 0.25) !important;
+    }
+
+    /* Icons */
+    footer .material-symbols-outlined {
+      color: #FFFFFF !important;
+    }
+
+    /* Icon circle borders */
+    footer .w-8.h-8.rounded-full {
+      border-color: rgba(255, 255, 255, 0.25) !important;
+    }
+
+    footer .w-8.h-8.rounded-full:hover {
+      border-color: #e8a598 !important;
+    }
+
+    footer .w-8.h-8.rounded-full:hover .material-symbols-outlined {
+      color: #e8a598 !important;
+    }
+
+    /* Button primary (Book Consultation) */
+    footer .btn-primary {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #FFFFFF !important;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s;
+    }
+
+    footer .btn-primary:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: #e8a598;
+      color: #e8a598 !important;
+    }
+
+    /* Footer bottom border */
+    footer .border-t {
+      border-top-color: rgba(255, 255, 255, 0.12) !important;
+    }
+
+    /* Logo image — make it visible on dark bg */
+    footer img {
+      filter: brightness(0) invert(1);
+      opacity: 0.9;
+    }
+</style>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "error": "#ba1a1a", "primary": "#70585b", "tertiary": "#76546a",
+          "primary-container": "#fadadd", "surface-dim": "#dbdad8",
+          "secondary-container": "#feaab6", "inverse-primary": "#debfc2",
+          "surface-container-low": "#f5f3f1", "on-surface": "#1b1c1b",
+          "outline": "#807475", "outline-variant": "#d2c3c4",
+          "on-tertiary": "#ffffff", "surface": "#fbf9f7", "on-secondary": "#ffffff",
+          "on-surface-variant": "#4f4445", "surface-container-high": "#e9e8e6",
+          "on-secondary-container": "#7a3c46", "tertiary-container": "#ffd6ed",
+          "on-background": "#1b1c1b", "secondary": "#8c4b55",
+          "surface-container": "#efedec", "on-tertiary-container": "#7c596f",
+          "primary-fixed": "#fbdbde", "background": "#fbf9f7",
+          "on-primary": "#ffffff", "surface-container-highest": "#e4e2e0",
+          "on-primary-container": "#765e61", "surface-variant": "#e4e2e0",
+          "surface-container-lowest": "#ffffff"
+        },
+        borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+        spacing: { "xl": "8rem", "sm": "1rem", "xs": "0.5rem", "base": "8px", "lg": "4rem", "gutter": "24px", "md": "2rem" },
+        fontFamily: {
+          "body-md": ["Manrope","sans-serif"], "label-caps": ["Manrope","sans-serif"],
+          "body-lg": ["Manrope","sans-serif"], "h3": ["Noto Serif","serif"],
+          "h1": ["Noto Serif","serif"], "h2": ["Noto Serif","serif"], "button": ["Manrope","sans-serif"]
+        },
+        fontSize: {
+          "body-md": ["1rem",{"lineHeight":"1.5","fontWeight":"400"}],
+          "label-caps": ["0.75rem",{"lineHeight":"1.2","letterSpacing":"0.1em","fontWeight":"600"}],
+          "body-lg": ["1.125rem",{"lineHeight":"1.6","fontWeight":"400"}],
+          "h3": ["1.75rem",{"lineHeight":"1.3","fontWeight":"400"}],
+          "h1": ["3.5rem",{"lineHeight":"1.1","letterSpacing":"-0.02em","fontWeight":"400"}],
+          "h2": ["2.5rem",{"lineHeight":"1.2","letterSpacing":"-0.01em","fontWeight":"400"}],
+          "button": ["0.875rem",{"lineHeight":"1.0","letterSpacing":"0.05em","fontWeight":"600"}]
+        }
+      }
+    }
+  }
+</script>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-x-hidden">
+
+ <!-- ── Top App Bar ── -->
+  <header class="fixed top-0 w-full z-50 glass-panel border-b border-stone-200/50 shadow-sm shadow-stone-200/20">
+    <nav class="w-full max-w-[1280px] mx-auto px-4 sm:px-6 xl:px-8">
+      <div class="flex justify-between items-center py-3.5 lg:py-4">
+
+        <!-- Desktop Layout (hidden on mobile) -->
+        <!-- Left Side: Shop & Explore -->
+        <div
+          class="hidden lg:flex items-center space-x-6 xl:space-x-8 font-label-caps uppercase tracking-widest text-[11px] xl:text-[12px]">
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="shop.html">Shop</a>
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="services.html">Service</a>
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="guide.html">Guide</a>
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="explore.html">Explore</a>
+    
+        </div>
+
+        <!-- Centered Logo (Desktop only) -->
+        <div class="hidden lg:block absolute left-1/2 transform -translate-x-1/2">
+          <a href="../index.html">
+            <img src="../image/logo-removebg-preview.png" alt="Mayaa Beauty Logo" class="h-24 w-auto object-contain">
+          </a>
+        </div>
+
+        <!-- Right Side: Desktop Menu -->
+        <div
+          class="hidden lg:flex items-center space-x-6 xl:space-x-8 font-label-caps uppercase tracking-widest text-[11px] xl:text-[12px]">
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="about.html">About</a>
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="account.html">Account</a>
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="cart.html">Cart</a>
+          <a class="text-stone-800 hover:text-secondary transition-colors" href="contact.html">Contact</a>
+        </div>
+
+        <!-- Mobile Layout (visible only on mobile/tablet) -->
+        <div class="flex items-center justify-between w-full lg:hidden">
+          <!-- Logo on left -->
+          <a href="../index.html">
+            <img src="../image/logo-removebg-preview.png" alt="Mayaa Beauty Logo" class="h-20 w-auto object-contain">
+          </a>
+
+          <!-- Icons + Hamburger on right -->
+          <div class="flex items-center gap-2 sm:gap-3 text-stone-900">
+            <a href="cart.html" class="w-8 h-8 flex items-center justify-center text-bark/70">
+            <span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+          </a>
+            <!-- Hamburger -->
+            <button id="hamburger"
+              class="flex flex-col justify-center items-center gap-[5px] w-8 h-8 ml-1 focus:outline-none"
+              aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
+              <span class="ham-bar bar1"></span>
+              <span class="ham-bar bar2"></span>
+              <span class="ham-bar bar3"></span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Mobile + Tablet Dropdown Menu (hidden on lg+) -->
+      <div id="mobile-menu" role="navigation" aria-label="Mobile navigation" class="lg:hidden">
+        <ul class="flex flex-col pb-4 pt-1 space-y-0.5 font-label-caps text-[12px] uppercase tracking-widest border-t border-stone-200/60">
+
+           <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+             href="about.html">About</a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="account.html">Account</a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="cart.html">Cart</a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="contact.html">Contact</a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="explore.html">Explore</a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="guide.html">Guide</a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="services.html">Services</a>
+          </li>
+
+          <li>
+            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
+              href="shop.html">Shop</a>
+          </li>
+
+        </ul>
+      </div>
+  </header>
+<main class="pt-32 pb-xl max-w-[1280px] mx-auto px-4 md:px-6 xl:px-8">
+  <div class="mb-6 text-center md:text-left">
+    <h1 class="font-h1 text-h1 text-on-surface mb-4">The Collection</h1>
+    <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Discover medical-grade formulations designed to restore your natural luminosity. Clinical precision meets botanical elegance.</p>
+  </div>
+
+  <!-- ── Search Bar ── -->
+  <div class="mb-8 flex justify-center md:justify-start">
+    <div class="search-wrapper">
+      <span class="material-symbols-outlined search-icon">search</span>
+      <input type="text" id="search-input" placeholder="Search products, ingredients, concerns…" autocomplete="off" spellcheck="false" />
+      <button class="clear-icon" id="search-clear-btn" aria-label="Clear search" title="Clear">
+        <span class="material-symbols-outlined" style="font-size:18px;">close</span>
+      </button>
+      <button class="search-btn" aria-label="Search">
+        <span class="material-symbols-outlined" style="font-size:16px; color:#4f4445;">search</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="flex flex-col md:flex-row gap-gutter">
+    <!-- FILTER SIDEBAR -->
+    <aside class="w-full md:w-64 flex-shrink-0 filter-sidebar">
+      <div class="space-y-6">
+        <div>
+          <h4 class="font-label-caps text-label-caps text-secondary mb-4">Categories</h4>
+          <div class="space-y-2" id="filter-category">
+            <label class="flex items-center space-x-3 cursor-pointer group"><input type="checkbox" value="Skincare" class="filter-checkbox-cat form-checkbox text-secondary rounded-sm border-outline-variant focus:ring-secondary-container"/> <span class="font-body-md text-stone-700 group-hover:text-secondary">Skincare</span></label>
+            <label class="flex items-center space-x-3 cursor-pointer group"><input type="checkbox" value="Cosmetics" class="filter-checkbox-cat form-checkbox text-secondary rounded-sm border-outline-variant focus:ring-secondary-container"/> <span class="font-body-md text-stone-700 group-hover:text-secondary">Cosmetics</span></label>
+            <label class="flex items-center space-x-3 cursor-pointer group"><input type="checkbox" value="Wellness" class="filter-checkbox-cat form-checkbox text-secondary rounded-sm border-outline-variant focus:ring-secondary-container"/> <span class="font-body-md text-stone-700 group-hover:text-secondary">Wellness</span></label>
+          </div>
+        </div>
+        <div id="conditional-filters" class="conditional-panel hidden-panel space-y-6">
+          <div class="pt-2 border-t border-outline-variant">
+            <h4 class="font-label-caps text-label-caps text-secondary mb-4">Skin Concern</h4>
+            <div class="space-y-2" id="filter-concern">
+              <label class="flex items-center space-x-3 cursor-pointer group"><input type="checkbox" value="Radiance" class="filter-checkbox-concern form-checkbox text-secondary rounded-sm border-outline-variant focus:ring-secondary-container"/> <span class="font-body-md text-stone-700 group-hover:text-secondary">Radiance</span></label>
+              <label class="flex items-center space-x-3 cursor-pointer group"><input type="checkbox" value="Anti-aging" class="filter-checkbox-concern form-checkbox text-secondary rounded-sm border-outline-variant focus:ring-secondary-container"/> <span class="font-body-md text-stone-700 group-hover:text-secondary">Anti-aging</span></label>
+              <label class="flex items-center space-x-3 cursor-pointer group"><input type="checkbox" value="Hydration" class="filter-checkbox-concern form-checkbox text-secondary rounded-sm border-outline-variant focus:ring-secondary-container"/> <span class="font-body-md text-stone-700 group-hover:text-secondary">Hydration</span></label>
+            </div>
+          </div>
+          <div class="pt-2 border-t border-outline-variant">
+            <h4 class="font-label-caps text-label-caps text-secondary mb-4">Ingredients</h4>
+            <div class="flex flex-wrap gap-2" id="filter-ingredients">
+              <span data-ing="Retinol" class="ingredient-tag px-3 py-1 bg-surface-container rounded-full text-xs font-label-caps text-on-surface-variant hover:bg-secondary-container hover:text-on-secondary-container transition-colors cursor-pointer">Retinol</span>
+              <span data-ing="Vitamin C" class="ingredient-tag px-3 py-1 bg-surface-container rounded-full text-xs font-label-caps text-on-surface-variant hover:bg-secondary-container hover:text-on-secondary-container transition-colors cursor-pointer">Vitamin C</span>
+              <span data-ing="Peptides" class="ingredient-tag px-3 py-1 bg-surface-container rounded-full text-xs font-label-caps text-on-surface-variant hover:bg-secondary-container hover:text-on-secondary-container transition-colors cursor-pointer">Peptides</span>
+              <span data-ing="Hyaluronic Acid" class="ingredient-tag px-3 py-1 bg-surface-container rounded-full text-xs font-label-caps text-on-surface-variant hover:bg-secondary-container hover:text-on-secondary-container transition-colors cursor-pointer">Hyaluronic Acid</span>
+            </div>
+          </div>
+        </div>
+        <button id="clear-filters-btn" class="mt-4 text-xs font-label-caps underline text-secondary hover:text-tertiary transition">Clear all filters</button>
+      </div>
+    </aside>
+
+    <!-- PRODUCT GRID -->
+    <section class="flex-1">
+      <div id="product-grid-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 product-grid"></div>
+      <div id="no-results-message" class="text-center py-12 hidden"><p class="text-on-surface-variant font-body-lg">No products match the selected filters. Try adjusting your selection.</p></div>
+
+      <!-- Count + Pagination -->
+      <div class="mt-10 flex flex-col items-center space-y-5">
+        <p id="result-count" class="text-on-surface-variant font-label-caps text-xs tracking-widest"></p>
+        <!-- Pagination controls -->
+        <div id="pagination-controls" class="flex items-center gap-1.5 flex-wrap justify-center"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- ── Cart Toast ── -->
+<div id="cart-toast">
+  <div class="w-10 h-10 rounded-xl overflow-hidden flex-shrink-0 bg-stone-100">
+    <img id="toast-img" class="w-full h-full object-cover" src="" alt="" />
+  </div>
+  <div class="flex-1 min-w-0">
+    <p class="font-label-caps text-[10px] uppercase tracking-widest text-secondary mb-0.5">Added to Cart</p>
+    <p id="toast-name" class="text-stone-800 text-sm font-semibold truncate"></p>
+    <p id="toast-detail" class="text-stone-400 text-xs"></p>
+  </div>
+  <a href="cart.html" class="flex-shrink-0 rose-gold-gradient text-stone-700 font-label-caps text-[10px] uppercase tracking-widest px-3 py-2 rounded-full whitespace-nowrap">
+    View Cart
+  </a>
+</div>
+
+ <!-- ════════════════════════════════════════
+         NEWSLETTER
+    ════════════════════════════════════════ -->
+    <section class="py-20 bg-bark fade-up">
+      <div class="max-w-[700px] mx-auto px-6 text-center">
+        <div class="flex items-center justify-center gap-3 mb-5">
+          <div class="w-8 h-px bg-rose/50"></div>
+          <span class="text-[9px] tracking-[0.28em] uppercase text-rose font-medium">Join Our World</span>
+          <div class="w-8 h-px bg-rose/50"></div>
+        </div>
+        <h2 class="font-serif text-4xl sm:text-5xl font-light text-cream mb-4">Exclusive Access &<br /><em class="italic text-rose">Clinical Insights</em></h2>
+        <p class="text-cream/40 text-sm leading-relaxed mb-10 max-w-sm mx-auto">Subscribe for early access to new collections, dermatologist tips, and member-only benefits.</p>
+        <div class="flex gap-0 max-w-sm mx-auto">
+          <input type="email" placeholder="Your email address" class="email-input flex-1 border-b border-rose/30 py-3 px-0 text-cream bg-transparent placeholder-cream/30 focus:border-rose outline-none text-sm tracking-wide" style="color:#faf7f2;" />
+          <button class="ml-4 text-[10px] tracking-[0.2em] uppercase font-medium text-rose border-b border-rose/40 pb-1 whitespace-nowrap hover:border-rose transition-colors flex-shrink-0">Subscribe</button>
+        </div>
+      </div>
+    </section>
+
+  <!-- ════════════════════════════════════════
+       FOOTER — ALL TEXT CHANGED TO WHITE
+  ════════════════════════════════════════ -->
+  <footer class="bg-[#332220] text-cream/60">
+    <div class="max-w-[1340px] mx-auto px-6 xl:px-10 py-16 grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-8 lg:gap-12">
+
+      <!-- Brand: centered on mobile, left-aligned on md+ -->
+      <div class="flex flex-col items-center text-center md:items-start md:text-left">
+        <a href="../index.html">
+          <img src="../image/logo-removebg-preview.png" alt="Mayaa Beauty" class="h-16 w-auto object-contain mb-5 brightness-200 opacity-90" />
+        </a>
+        <p class="text-sm leading-relaxed text-cream/45 max-w-xs mb-6">Elevating daily rituals through medical-grade formulations and the wisdom of nature.</p>
+        <div class="flex gap-3 justify-center md:justify-start">
+          <a href="#" class="w-8 h-8 rounded-full border border-cream/15 flex items-center justify-center hover:border-rose hover:text-rose transition-colors text-cream/40">
+            <span class="material-symbols-outlined text-[15px]">photo_camera</span>
+          </a>
+          <a href="#" class="w-8 h-8 rounded-full border border-cream/15 flex items-center justify-center hover:border-rose hover:text-rose transition-colors text-cream/40">
+            <span class="material-symbols-outlined text-[15px]">share</span>
+          </a>
+          <a href="#" class="w-8 h-8 rounded-full border border-cream/15 flex items-center justify-center hover:border-rose hover:text-rose transition-colors text-cream/40">
+            <span class="material-symbols-outlined text-[15px]">play_circle</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Explore: centered on mobile, left-aligned on md+ -->
+      <div class="flex flex-col items-center text-center md:items-start md:text-left">
+        <h4 class="text-[10px] tracking-[0.22em] uppercase font-medium text-cream/80 mb-5">Explore</h4>
+        <ul class="space-y-3 text-sm">
+          <li><a href="shop.html" class="hover:text-rose transition-colors">Shop All</a></li>
+          <li><a href="about.html#our-story" class="hover:text-rose transition-colors">Our Story</a></li>
+          <li><a href="#" class="hover:text-rose transition-colors">Clinics</a></li>
+          <li><a href="account.html#tab-rewards" class="hover:text-rose transition-colors">Rewards</a></li>
+          <li><a href="guide.html" class="hover:text-rose transition-colors">Beauty Guide</a></li>
+        </ul>
+      </div>
+
+      <!-- Support: centered on mobile, left-aligned on md+ -->
+      <div class="flex flex-col items-center text-center md:items-start md:text-left">
+        <h4 class="text-[10px] tracking-[0.22em] uppercase font-medium text-cream/80 mb-5">Support</h4>
+        <ul class="space-y-3 text-sm">
+          <li><a href="#" class="hover:text-rose transition-colors">Shipping Info</a></li>
+          <li><a href="#" class="hover:text-rose transition-colors">Returns</a></li>
+          <li><a href="#" class="hover:text-rose transition-colors">FAQ</a></li>
+          <li><a href="#" class="hover:text-rose transition-colors">Privacy Policy</a></li>
+          <li><a href="contact.html" class="hover:text-rose transition-colors">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact: centered on mobile, left-aligned on md+ -->
+      <div class="flex flex-col items-center text-center md:items-start md:text-left">
+        <h4 class="text-[10px] tracking-[0.22em] uppercase font-medium text-cream/80 mb-5">Get In Touch</h4>
+        <div class="space-y-3 text-sm">
+          <div class="flex items-start gap-2 justify-center md:justify-start">
+            <span class="material-symbols-outlined text-rose text-[15px] mt-0.5">location_on</span>
+            <span>Mayaa Beauty Studio<br />Kathmandu, Nepal</span>
+          </div>
+          <div class="flex items-center gap-2 justify-center md:justify-start">
+            <span class="material-symbols-outlined text-rose text-[15px]">mail</span>
+            <a href="mailto:hello@mayaabeauty.com" class="hover:text-rose transition-colors">hello@mayaabeauty.com</a>
+          </div>
+        </div>
+        <div class="mt-8">
+          <a href="contact.html" class="btn-primary text-[10px] py-3 px-6">
+            Book Consultation
+            <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer bottom -->
+    <div class="border-t border-cream/8 max-w-[1340px] mx-auto px-6 xl:px-10 py-6 flex flex-col items-center gap-3 md:flex-row md:justify-between text-[10px] tracking-[0.15em] uppercase text-cream/25 text-center md:text-left">
+      <p>© <span id="year"></span> Mayaa Beauty. High-end Medical Grade Skincare.</p>
+      <div class="flex gap-5">
+        <a href="#" class="hover:text-rose/60 transition-colors">Terms</a>
+        <a href="#" class="hover:text-rose/60 transition-colors">Privacy</a>
+        <a href="#" class="hover:text-rose/60 transition-colors">Returns</a>
+      </div>
+    </div>
+  </footer>
+
+<script>
+// ─── PRODUCT DATA ─────────────────────────────────────────────────────────────
+const products = [
+    { id: 1,  slug: "luminous-elixir-serum",    name: "Luminous Elixir Serum",    price: 124.00, category: "Skincare",   concerns: ["Radiance","Anti-aging"],   ingredients: ["Vitamin C","Peptides"],        badge: "Medical Grade", image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCNxdo4BrPgygRLW-rfGm--1ggavZvknC_kyV3koZ8vxxBd_AhmXUOTTVzxA2TlSIyhEfP7n_RpiwTg0rkeoepxFPWHcD7z6o7a1ZLONII7S4iZOCFnMz7Ax8xBWilho53UR9RKxmPAmr9qFTgZMo79Evi9bzJbpF-mkX5D9Pn_MMCwC5HXjVQJP7cr3RQvimb3hVGhSMhbdeTAlRkkBqO34YJi8EP_DSjDWxcf5Kwdkfy2kkOkcGbdbLRWRwHWSbfWRTGMvxL9JA", desc: "Advanced 15% Vitamin C complex for immediate radiance." },
+    { id: 2,  slug: "restorative-silk-cream",   name: "Restorative Silk Cream",   price: 98.00,  category: "Skincare",   concerns: ["Anti-aging","Hydration"],  ingredients: ["Peptides","Hyaluronic Acid"],  badge: "New Arrival",   image: "https://lh3.googleusercontent.com/aida-public/AB6AXuD6HIkmaeVf2gTkVUr1P36hiLtnlYKkjUaqfgowz92HcYLWRPV6QH9zYHkAY0QAdyz1jOl32qU7IdE4ZKGiUc6B0VwS2vt6go0XHAXe2CQ02zfOU6YU0r4s7_RaO_JJ8OmEd9LD09GWjHMKZ-v4WqsnVCcdvZF-wZqCO9ZpcMKhXtKm2Tgvi92_TKr972333WCxk4m_xxM4FB9mvPDpIbe57GELJkqr2dxh2gXwlJCyaF0qDKzJfXFXHpDHbuf3DAY_lSql2HFEjQ", desc: "Deep hydration barrier repair with multi-peptides." },
+    { id: 3,  slug: "cloud-foam-cleanser",      name: "Cloud Foam Cleanser",      price: 45.00,  category: "Skincare",   concerns: ["Hydration"],               ingredients: ["Hyaluronic Acid"],             badge: "Vegan",         image: "https://lh3.googleusercontent.com/aida-public/AB6AXuAUlkR6EIp1MMYnMq4fkpsAopzCo5X0A12sRbm5P_UfXx4cJV-KRa8t7qQiyPkf-P7kYdHcoLLr9QLgU2ZfNCCu-pfIF7YNO0atNDCHOhblVEX9zYlPKLKUAzbsl5Zb8x5c6hGZKy2vpUmx2gP7n9naXgiaL0TBZ-hA1EsRS2_HP1VIy3zpLUR3WpAS1aIQNV8ObWTHzdUfJVyKPQWWylPDDvm0XmaJ6_A_u3ET7C3ovrOqLlkjoJXqc23OVNMO8AUCMgRw7zBxbA", desc: "Ultra-gentle pH balanced formula for sensitive skin." },
+    { id: 4,  slug: "overnight-glow-mask",      name: "Overnight Glow Mask",      price: 82.00,  category: "Skincare",   concerns: ["Radiance","Anti-aging"],   ingredients: ["Retinol","Peptides"],          badge: "Medical Grade", image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBiCNyKffRL_Lapvca9IY1b7roKN0LWLGnYGeaaCqnxf5WvTIf872nTMxeK2jjmgrJcYtptsxOYdNqFp_AHI_mRHGcJygOMd_WaF_uBQP1t_4QWHzgUhQ5wi0bJ7-37Lk21dbLlCng8ZIfYrJIhj89bxiu_10eE_5U4VO8vjZzXskwHvPqxFiTcZ2CybS6U3xiIYCXn-HjD1Ge8LMHBeF63LVydPCXWDRn3Cv512mLER4omOnse620QXHP5IUX3U8po-qhJRV7yEA", desc: "Bakuchiol-powered treatment for refined texture." },
+    { id: 5,  slug: "hydra-plump-essence",      name: "Hydra-Plump Essence",      price: 68.00,  category: "Skincare",   concerns: ["Hydration","Radiance"],    ingredients: ["Hyaluronic Acid","Vitamin C"], badge: null,            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuAoBd6RATgMReWY7NEZAY-VnPM83RSkOswzFvTidmTKfyBlahgrVWMg7s3cjGTWvqlBoH2HMn_oYNgFRNvXThifsNG7K5EfdhNgXobQBLNT7MU4__cKDpKWnN6mFFVrnlHm2_t4YB01leYZR7A7kaShkbuLB0GxFjRTJrkR_dVCMrORKItteBrY5yvPC1BYjC5bJ07jISvVOWQfg5s5KDFz8Zln_QHx-WRs4oBNLwgEe7lhTXc4LRUfcJig9ocqNjmFGMIMr1um3Q", desc: "Triple molecular weight hyaluronic acid surge." },
+    { id: 6,  slug: "botanical-eye-eift",       name: "Botanical Eye Lift",       price: 112.00, category: "Skincare",   concerns: ["Anti-aging","Hydration"],  ingredients: ["Peptides","Retinol"],          badge: null,            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCkBylkc7tPoFkkMn6pUuT9MLHzGWlrnUdGz7UfWYv_am5nnjPZE7OBoLjT6sJ46h1FbQChn3UaRatHmhJDRjkSy22Q7tMVcg7CKPc430yGbXtqIB4ty8Mkguf47F8c8bsLeV57x-HgBNasaF6eaOJv34Fw8ysHaj-eJKaIcYbaYoTdLDu35DaHNm_NKIlYxnV12TBs5rDvAbfWJwU7sQOGr-bts_T2nbtkr1vMEPQBjmBI0hgRLswdw9-16BoFe89XNIoepRoBxg", desc: "Targeted treatment for puffiness and fine lines." },
+    { id: 7,  slug: "rose-gold-lip-serum",      name: "Rose Gold Lip Serum",      price: 58.00,  category: "Cosmetics",  concerns: ["Hydration"],               ingredients: ["Hyaluronic Acid","Vitamin C"], badge: "New",           image: "https://lh3.googleusercontent.com/aida-public/AB6AXuD6HIkmaeVf2gTkVUr1P36hiLtnlYKkjUaqfgowz92HcYLWRPV6QH9zYHkAY0QAdyz1jOl32qU7IdE4ZKGiUc6B0VwS2vt6go0XHAXe2CQ02zfOU6YU0r4s7_RaO_JJ8OmEd9LD09GWjHMKZ-v4WqsnVCcdvZF-wZqCO9ZpcMKhXtKm2Tgvi92_TKr972333WCxk4m_xxM4FB9mvPDpIbe57GELJkqr2dxh2gXwlJCyaF0qDKzJfXFXHpDHbuf3DAY_lSql2HFEjQ", desc: "Plumping, nourishing lip treatment with subtle tint." },
+    { id: 8,  slug: "mineral-radiance-powder",  name: "Mineral Radiance Powder",  price: 72.00,  category: "Cosmetics",  concerns: ["Radiance"],                ingredients: ["Vitamin C"],                  badge: "Clean",         image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCNxdo4BrPgygRLW-rfGm--1ggavZvknC_kyV3koZ8vxxBd_AhmXUOTTVzxA2TlSIyhEfP7n_RpiwTg0rkeoepxFPWHcD7z6o7a1ZLONII7S4iZOCFnMz7Ax8xBWilho53UR9RKxmPAmr9qFTgZMo79Evi9bzJbpF-mkX5D9Pn_MMCwC5HXjVQJP7cr3RQvimb3hVGhSMhbdeTAlRkkBqO34YJi8EP_DSjDWxcf5Kwdkfy2kkOkcGbdbLRWRwHWSbfWRTGMvxL9JA", desc: "Weightless finishing powder for soft glow." },
+    { id: 9,  slug: "calm-wellness-oil",        name: "Calm Wellness Oil",        price: 86.00,  category: "Wellness",   concerns: ["Hydration"],               ingredients: ["Peptides"],                   badge: "Clean",         image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCkBylkc7tPoFkkMn6pUuT9MLHzGWlrnUdGz7UfWYv_am5nnjPZE7OBoLjT6sJ46h1FbQChn3UaRatHmhJDRjkSy22Q7tMVcg7CKPc430yGbXtqIB4ty8Mkguf47F8c8bsLeV57x-HgBNasaF6eaOJv34Fw8ysHaj-eJKaIcYbaYoTdLDu35DaHNm_NKIlYxnV12TBs5rDvAbfWJwU7sQOGr-bts_T2nbtkr1vMEPQBjmBI0hgRLswdw9-16BoFe89XNIoepRoBxg", desc: "Aromatherapeutic facial oil for daily rituals." },
+    { id: 10, slug: "radiance-elixir",          name: "Radiance Elixir",          price: 85.00,  category: "Skincare",   concerns: ["Radiance","Hydration"],    ingredients: ["Vitamin C","Hyaluronic Acid"], badge: "Bestseller",    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCvR5sKrh2HKjJYCrMbniVYpEoy8iKt_sK9oX2T9gDNzdr57hSB-LvAIgj3mHNzPqaO820koMjrTgh2KZfb4StHYm0cOo7-mucI50XQYDeUMHi5MKAQrG7LaTPngzy4CP_YaY_rq8amYDHuWTVdPi4Cd0FtQUEWXcvuFz6aHaYSONOgopo5bQx6PHloMLvF7YqrRXAJ5ONpWttMSuDImKGazWb6sv5Dw3p3yfdpwbp8Cbfo4I537pGswPseL1BUQgjGf2YvCFAUVg", desc: "Vitamin C & Hyaluronic Acid brightening serum." },
+    { id: 11, slug: "velvet-cloud-cream",       name: "Velvet Cloud Cream",       price: 120.00, category: "Skincare",   concerns: ["Hydration","Anti-aging"],  ingredients: ["Peptides","Hyaluronic Acid"],  badge: "Clinical",      image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDown9ZfQRVOaYyMIMTLg1Z3GWVpV1kpK5Z3CbRFjGtDZBR3zLanpigp2ZGQCeS5O5I0offQ9JnjhQ8cbeGKREXh1agcCpIdFIXaUAsIrlUD7QOjwl_jIJkWFPLkm0ZQevWNQqzfVJu74noEol9T8RQcLlpxCwLpkFTbPaw13aqOraTQCcZU7OhenXGRD3foaZsCrEJggUJs5y1xsQX57x_9fV14m2kHRjQRbQ_IdcoJFw7E51YNhvgFNEBufflSrBSW5ANi4nWyA", desc: "Ceramide & Shea Butter rich moisturiser." },
+    { id: 12, slug: "glow-renewal-serum",       name: "Glow Renewal Serum",       price: 98.00,  category: "Skincare",   concerns: ["Anti-aging","Radiance"],   ingredients: ["Retinol","Peptides"],          badge: "New",           image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCvR5sKrh2HKjJYCrMbniVYpEoy8iKt_sK9oX2T9gDNzdr57hSB-LvAIgj3mHNzPqaO820koMjrTgh2KZfb4StHYm0cOo7-mucI50XQYDeUMHi5MKAQrG7LaTPngzy4CP_YaY_rq8amYDHuWTVdPi4Cd0FtQUEWXcvuFz6aHaYSONOgopo5bQx6PHloMLvF7YqrRXAJ5ONpWttMSuDImKGazWb6sv5Dw3p3yfdpwbp8Cbfo4I537pGswPseL1BUQgjGf2YvCFAUVg", desc: "Retinol & Peptide complex for skin renewal." },
+    { id: 13, slug: "midnight-recovery",        name: "Midnight Recovery",        price: 75.00,  category: "Skincare",   concerns: ["Anti-aging","Hydration"],  ingredients: ["Peptides"],                   badge: "Limited",       image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDown9ZfQRVOaYyMIMTLg1Z3GWVpV1kpK5Z3CbRFjGtDZBR3zLanpigp2ZGQCeS5O5I0offQ9JnjhQ8cbeGKREXh1agcCpIdFIXaUAsIrlUD7QOjwl_jIJkWFPLkm0ZQevWNQqzfVJu74noEol9T8RQcLlpxCwLpkFTbPaw13aqOraTQCcZU7OhenXGRD3foaZsCrEJggUJs5y1xsQX57x_9fV14m2kHRjQRbQ_IdcoJFw7E51YNhvgFNEBufflSrBSW5ANi4nWyA", desc: "Squalane & Rosehip overnight recovery oil." },
+    { id: 14, slug: "purifying-clay-mask",      name: "Purifying Clay Mask",      price: 65.00,  category: "Skincare",   concerns: ["Radiance"],                ingredients: ["Vitamin C"],                  badge: "Bestseller",    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCvR5sKrh2HKjJYCrMbniVYpEoy8iKt_sK9oX2T9gDNzdr57hSB-LvAIgj3mHNzPqaO820koMjrTgh2KZfb4StHYm0cOo7-mucI50XQYDeUMHi5MKAQrG7LaTPngzy4CP_YaY_rq8amYDHuWTVdPi4Cd0FtQUEWXcvuFz6aHaYSONOgopo5bQx6PHloMLvF7YqrRXAJ5ONpWttMSuDImKGazWb6sv5Dw3p3yfdpwbp8Cbfo4I537pGswPseL1BUQgjGf2YvCFAUVg", desc: "Kaolin & Green Tea deep-cleansing detox mask." },
+    { id: 15, slug: "hydrating-mist",           name: "Hydrating Mist",           price: 45.00,  category: "Skincare",   concerns: ["Hydration"],               ingredients: ["Hyaluronic Acid"],             badge: "Eco",           image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDown9ZfQRVOaYyMIMTLg1Z3GWVpV1kpK5Z3CbRFjGtDZBR3zLanpigp2ZGQCeS5O5I0offQ9JnjhQ8cbeGKREXh1agcCpIdFIXaUAsIrlUD7QOjwl_jIJkWFPLkm0ZQevWNQqzfVJu74noEol9T8RQcLlpxCwLpkFTbPaw13aqOraTQCcZU7OhenXGRD3foaZsCrEJggUJs5y1xsQX57x_9fV14m2kHRjQRbQ_IdcoJFw7E51YNhvgFNEBufflSrBSW5ANi4nWyA", desc: "Rose Water & Glycerin refreshing toning mist." },
+    { id: 16, slug: "firming-eye-cream",        name: "Firming Eye Cream",        price: 55.00,  category: "Skincare",   concerns: ["Anti-aging"],              ingredients: ["Peptides"],                   badge: "Clinical",      image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCvR5sKrh2HKjJYCrMbniVYpEoy8iKt_sK9oX2T9gDNzdr57hSB-LvAIgj3mHNzPqaO820koMjrTgh2KZfb4StHYm0cOo7-mucI50XQYDeUMHi5MKAQrG7LaTPngzy4CP_YaY_rq8amYDHuWTVdPi4Cd0FtQUEWXcvuFz6aHaYSONOgopo5bQx6PHloMLvF7YqrRXAJ5ONpWttMSuDImKGazWb6sv5Dw3p3yfdpwbp8Cbfo4I537pGswPseL1BUQgjGf2YvCFAUVg", desc: "Caffeine & Peptide targeted eye treatment." },
+    { id: 17, slug: "exfoliating-scrub",        name: "Exfoliating Scrub",        price: 55.00,  category: "Skincare",   concerns: ["Radiance"],                ingredients: ["Retinol","Vitamin C"],         badge: "New",           image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDown9ZfQRVOaYyMIMTLg1Z3GWVpV1kpK5Z3CbRFjGtDZBR3zLanpigp2ZGQCeS5O5I0offQ9JnjhQ8cbeGKREXh1agcCpIdFIXaUAsIrlUD7QOjwl_jIJkWFPLkm0ZQevWNQqzfVJu74noEol9T8RQcLlpxCwLpkFTbPaw13aqOraTQCcZU7OhenXGRD3foaZsCrEJggUJs5y1xsQX57x_9fV14m2kHRjQRbQ_IdcoJFw7E51YNhvgFNEBufflSrBSW5ANi4nWyA", desc: "Jojoba Beads & AHA dual-action resurfacing scrub." },
+];
+
+// ─── CONSTANTS ─────────────────────────────────────────────────────────────────
+const PAGE_SIZE = 12;
+
+// ─── STATE ─────────────────────────────────────────────────────────────────────
+let activeCategories = new Set();
+let activeConcerns   = new Set();
+let activeIngredients = new Set();
+let searchQuery = '';
+let currentPage = 1;
+
+// ─── DOM refs ──────────────────────────────────────────────────────────────────
+const container        = document.getElementById('product-grid-container');
+const resultSpan       = document.getElementById('result-count');
+const noResultsDiv     = document.getElementById('no-results-message');
+const clearBtn         = document.getElementById('clear-filters-btn');
+const conditionalPanel = document.getElementById('conditional-filters');
+const paginationEl     = document.getElementById('pagination-controls');
+const searchInput      = document.getElementById('search-input');
+const searchClearBtn   = document.getElementById('search-clear-btn');
+
+// ─── CART HELPERS ──────────────────────────────────────────────────────────────
+function getCart() { try { return JSON.parse(localStorage.getItem('mayaa_cart') || '[]'); } catch { return []; } }
+function saveCart(cart) { localStorage.setItem('mayaa_cart', JSON.stringify(cart)); }
+function addToCart(product) {
+    const cart = getCart();
+    const key = 'shop|' + product.id;
+    const existing = cart.find(c => c.key === key);
+    if (existing) { existing.qty += 1; }
+    else { cart.push({ key, id: 'shop-' + product.id, name: product.name, subtitle: product.category, badge: product.badge || product.category, size: 'Standard', priceNum: product.price, priceStr: '$' + product.price.toFixed(2), image: product.image, qty: 1 }); }
+    saveCart(cart);
+    updateNavCount();
+}
+function updateNavCount() {
+    const count = getCart().reduce((s, i) => s + i.qty, 0);
+    const badge = document.getElementById('nav-cart-count');
+    if (!badge) return;
+    if (count > 0) { badge.textContent = count; badge.classList.remove('hidden'); }
+    else { badge.classList.add('hidden'); }
+}
+
+// ─── TOAST ─────────────────────────────────────────────────────────────────────
+let toastTimer;
+function showToast(product) {
+    const toast = document.getElementById('cart-toast');
+    document.getElementById('toast-img').src = product.image;
+    document.getElementById('toast-name').textContent = product.name;
+    document.getElementById('toast-detail').textContent = product.category + ' · $' + product.price.toFixed(2);
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 3500);
+}
+
+// ─── SEARCH HELPERS ────────────────────────────────────────────────────────────
+function escapeRegex(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+function highlightText(text, query) {
+    if (!query) return text;
+    const re = new RegExp('(' + escapeRegex(query) + ')', 'gi');
+    return text.replace(re, '<mark class="search-highlight">$1</mark>');
+}
+function matchesSearch(p, q) {
+    if (!q) return true;
+    const lower = q.toLowerCase();
+    return p.name.toLowerCase().includes(lower)
+        || p.desc.toLowerCase().includes(lower)
+        || p.category.toLowerCase().includes(lower)
+        || (p.badge && p.badge.toLowerCase().includes(lower))
+        || p.concerns.some(c => c.toLowerCase().includes(lower))
+        || p.ingredients.some(i => i.toLowerCase().includes(lower));
+}
+
+// ─── FILTER ────────────────────────────────────────────────────────────────────
+function getFiltered() {
+    return products.filter(p => {
+        if (activeCategories.size > 0  && !activeCategories.has(p.category)) return false;
+        if (activeConcerns.size > 0    && !p.concerns?.some(c => activeConcerns.has(c))) return false;
+        if (activeIngredients.size > 0 && !p.ingredients?.some(i => activeIngredients.has(i))) return false;
+        if (!matchesSearch(p, searchQuery)) return false;
+        return true;
+    });
+}
+
+// ─── PAGINATION ────────────────────────────────────────────────────────────────
+function renderPagination(total) {
+    const totalPages = Math.ceil(total / PAGE_SIZE);
+    paginationEl.innerHTML = '';
+    if (totalPages <= 1) return;
+
+    // Prev button (−)
+    const prevBtn = document.createElement('button');
+    prevBtn.className = 'pagination-btn';
+    prevBtn.innerHTML = '<span class="material-symbols-outlined" style="font-size:16px;line-height:1;">remove</span>';
+    prevBtn.disabled = currentPage === 1;
+    prevBtn.addEventListener('click', () => { if (currentPage > 1) { currentPage--; filterAndRender(); scrollToGrid(); } });
+    paginationEl.appendChild(prevBtn);
+
+    // Page numbers with ellipsis
+    const pages = getPageRange(currentPage, totalPages);
+    pages.forEach(p => {
+        if (p === '…') {
+            const ell = document.createElement('span');
+            ell.className = 'pagination-ellipsis';
+            ell.textContent = '…';
+            paginationEl.appendChild(ell);
+        } else {
+            const btn = document.createElement('button');
+            btn.className = 'pagination-btn' + (p === currentPage ? ' active' : '');
+            btn.textContent = p;
+            btn.addEventListener('click', () => { currentPage = p; filterAndRender(); scrollToGrid(); });
+            paginationEl.appendChild(btn);
+        }
+    });
+
+    // Next button (+)
+    const nextBtn = document.createElement('button');
+    nextBtn.className = 'pagination-btn';
+    nextBtn.innerHTML = '<span class="material-symbols-outlined" style="font-size:16px;line-height:1;">add</span>';
+    nextBtn.disabled = currentPage === totalPages;
+    nextBtn.addEventListener('click', () => { if (currentPage < totalPages) { currentPage++; filterAndRender(); scrollToGrid(); } });
+    paginationEl.appendChild(nextBtn);
+}
+
+function getPageRange(cur, total) {
+    if (total <= 7) return Array.from({length: total}, (_, i) => i + 1);
+    const pages = [];
+    if (cur <= 4) {
+        for (let i = 1; i <= 5; i++) pages.push(i);
+        pages.push('…'); pages.push(total);
+    } else if (cur >= total - 3) {
+        pages.push(1); pages.push('…');
+        for (let i = total - 4; i <= total; i++) pages.push(i);
+    } else {
+        pages.push(1); pages.push('…');
+        pages.push(cur - 1); pages.push(cur); pages.push(cur + 1);
+        pages.push('…'); pages.push(total);
+    }
+    return pages;
+}
+
+function scrollToGrid() {
+    container.closest('section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ─── RENDER ────────────────────────────────────────────────────────────────────
+function filterAndRender() {
+    const filtered = getFiltered();
+    const total = filtered.length;
+    const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+    if (currentPage > totalPages) currentPage = totalPages;
+
+    const start = (currentPage - 1) * PAGE_SIZE;
+    const paginated = filtered.slice(start, start + PAGE_SIZE);
+
+    if (total === 0) {
+        container.classList.add('hidden');
+        noResultsDiv.classList.remove('hidden');
+        resultSpan.innerText = `Showing 0 of ${products.length} products`;
+        paginationEl.innerHTML = '';
+    } else {
+        container.classList.remove('hidden');
+        noResultsDiv.classList.add('hidden');
+        renderProductCards(paginated);
+        resultSpan.innerText = `Showing ${start + 1}–${Math.min(start + PAGE_SIZE, total)} of ${total} product${total !== 1 ? 's' : ''}`;
+        renderPagination(total);
+    }
+}
+
+function renderProductCards(prods) {
+    const q = searchQuery;
+    container.innerHTML = prods.map(p => {
+        const detailHref = p.slug ? `product-detail.html?id=${p.slug}` : null;
+        const imgWrap = detailHref
+            ? `<a href="${detailHref}"><img class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" src="${p.image}" alt="${p.name}" loading="lazy"/></a>`
+            : `<img class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" src="${p.image}" alt="${p.name}" loading="lazy"/>`;
+        const displayName = highlightText(p.name, q);
+        const displayDesc = highlightText(p.desc, q);
+        const nameEl = detailHref
+            ? `<a href="${detailHref}" class="hover:text-secondary transition-colors"><h3 class="font-h3 text-xl mb-1 text-on-surface">${displayName}</h3></a>`
+            : `<h3 class="font-h3 text-xl mb-1 text-on-surface">${displayName}</h3>`;
+        return `
+        <div class="product-card group flex flex-col bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300" data-id="${p.id}">
+            <div class="relative aspect-square overflow-hidden bg-surface-container">
+                ${imgWrap}
+                ${p.badge ? `<span class="absolute top-4 left-4 px-3 py-1 bg-tertiary text-white text-[10px] font-label-caps rounded-full">${highlightText(p.badge, q)}</span>` : ''}
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+                ${nameEl}
+                <p class="text-on-surface-variant text-sm mb-4">${displayDesc}</p>
+                <div class="mt-auto flex items-center justify-between gap-3">
+                    <span class="font-bold text-lg text-secondary flex-shrink-0">$${p.price.toFixed(2)}</span>
+                    <button class="add-to-cart-btn rose-gold-gradient text-on-primary-fixed px-5 py-3 rounded-full font-button text-button hover:opacity-90 active:scale-95 transition-all whitespace-nowrap" data-id="${p.id}">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>`;
+    }).join('');
+
+    document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const pid = parseInt(btn.dataset.id);
+            const product = products.find(p => p.id === pid);
+            if (!product) return;
+            addToCart(product);
+            showToast(product);
+            btn.textContent = '✓ Added';
+            setTimeout(() => { btn.textContent = 'Add to Cart'; }, 1800);
+        });
+    });
+}
+
+// ─── CONDITIONAL PANEL ─────────────────────────────────────────────────────────
+function updateConditionalPanelVisibility() {
+    if (activeCategories.size > 0) {
+        conditionalPanel.classList.remove('hidden-panel');
+    } else {
+        conditionalPanel.classList.add('hidden-panel');
+        if (activeConcerns.size > 0 || activeIngredients.size > 0) {
+            activeConcerns.clear(); activeIngredients.clear();
+            syncCheckboxesAndTags(); filterAndRender();
+        } else { syncCheckboxesAndTags(); }
+    }
+}
+
+function syncCheckboxesAndTags() {
+    document.querySelectorAll('#filter-concern .filter-checkbox-concern').forEach(cb => { cb.checked = activeConcerns.has(cb.value); });
+    document.querySelectorAll('.ingredient-tag').forEach(tag => {
+        const v = tag.getAttribute('data-ing');
+        if (activeIngredients.has(v)) { tag.classList.add('bg-secondary-container','text-on-secondary-container','border','border-secondary'); tag.classList.remove('bg-surface-container'); }
+        else { tag.classList.remove('bg-secondary-container','text-on-secondary-container','border','border-secondary'); tag.classList.add('bg-surface-container'); }
+    });
+}
+
+// ─── BIND EVENTS ───────────────────────────────────────────────────────────────
+function bindEvents() {
+    // Search
+    searchInput.addEventListener('input', () => {
+        searchQuery = searchInput.value.trim();
+        searchClearBtn.style.display = searchQuery ? 'flex' : 'none';
+        currentPage = 1;
+        filterAndRender();
+    });
+    searchClearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        searchQuery = '';
+        searchClearBtn.style.display = 'none';
+        currentPage = 1;
+        searchInput.focus();
+        filterAndRender();
+    });
+    searchInput.addEventListener('keydown', e => { if (e.key === 'Escape') { searchInput.blur(); } });
+
+    // Filters
+    document.querySelectorAll('#filter-category .filter-checkbox-cat').forEach(cb => {
+        cb.addEventListener('change', e => {
+            e.target.checked ? activeCategories.add(e.target.value) : activeCategories.delete(e.target.value);
+            currentPage = 1;
+            updateConditionalPanelVisibility(); filterAndRender();
+        });
+    });
+    document.querySelectorAll('#filter-concern .filter-checkbox-concern').forEach(cb => {
+        cb.addEventListener('change', e => {
+            e.target.checked ? activeConcerns.add(e.target.value) : activeConcerns.delete(e.target.value);
+            currentPage = 1;
+            filterAndRender();
+        });
+    });
+    document.querySelectorAll('.ingredient-tag').forEach(tag => {
+        tag.addEventListener('click', () => {
+            const ing = tag.getAttribute('data-ing');
+            activeIngredients.has(ing) ? activeIngredients.delete(ing) : activeIngredients.add(ing);
+            currentPage = 1;
+            syncCheckboxesAndTags(); filterAndRender();
+        });
+    });
+    clearBtn.addEventListener('click', () => {
+        activeCategories.clear(); activeConcerns.clear(); activeIngredients.clear();
+        searchQuery = ''; searchInput.value = ''; searchClearBtn.style.display = 'none';
+        currentPage = 1;
+        document.querySelectorAll('#filter-category .filter-checkbox-cat').forEach(cb => cb.checked = false);
+        syncCheckboxesAndTags(); updateConditionalPanelVisibility(); filterAndRender();
+    });
+}
+
+// ─── HAMBURGER ─────────────────────────────────────────────────────────────────
+(function() {
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (hamburger && mobileMenu) {
+        hamburger.addEventListener('click', e => {
+            e.stopPropagation();
+            hamburger.classList.toggle('is-open');
+            mobileMenu.classList.toggle('open');
+            hamburger.setAttribute('aria-expanded', hamburger.classList.contains('is-open'));
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+            hamburger.classList.remove('is-open'); mobileMenu.classList.remove('open');
+        }));
+    }
+})();
+
+// ─── INIT ──────────────────────────────────────────────────────────────────────
+bindEvents();
+updateConditionalPanelVisibility();
+filterAndRender();
+syncCheckboxesAndTags();
+updateNavCount();
+</script>
+</body>
+</html>
