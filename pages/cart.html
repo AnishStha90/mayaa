@@ -69,117 +69,130 @@
     .cart-item { animation: fadeUp 0.35s ease both; }
 
     @media (min-width: 1024px) { .order-summary-sticky { position: sticky; top: 96px; } }
+
+    /* ── Checkout Modal ── */
+    #checkout-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(28, 20, 18, 0.55);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    #checkout-modal.open { display: flex; }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(24px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-box { animation: modalIn 0.35s cubic-bezier(0.34,1.56,0.64,1) both; }
+
+    .checkout-input {
+      width: 100%;
+      border: 1px solid #e7e0e0;
+      border-radius: 999px;
+      padding: 12px 20px;
+      font-size: 0.875rem;
+      font-family: 'Manrope', sans-serif;
+      background: #faf8f7;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .checkout-input:focus {
+      border-color: #8c4b55;
+      box-shadow: 0 0 0 3px rgba(140,75,85,0.1);
+    }
+
+    .sending-overlay {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.85);
+      border-radius: 1.25rem;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 10;
+    }
+    .sending-overlay.active { display: flex; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spinner {
+      width: 36px; height: 36px;
+      border: 3px solid #fadadd;
+      border-top-color: #8c4b55;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes successPop {
+      0%   { transform: scale(0.5); opacity: 0; }
+      70%  { transform: scale(1.15); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .success-icon { animation: successPop 0.5s cubic-bezier(0.34,1.56,0.64,1) both; }
   </style>
 </head>
 <body class="bg-surface text-on-background font-body-md">
 
-   <!-- ── Top App Bar ── -->
+  <!-- ── Top App Bar ── -->
   <header class="fixed top-0 w-full z-50 glass-panel border-b border-stone-200/50 shadow-sm shadow-stone-200/20">
     <nav class="w-full max-w-[1280px] mx-auto px-4 sm:px-6 xl:px-8">
       <div class="flex justify-between items-center py-3.5 lg:py-4">
-
-        <!-- Desktop Layout (hidden on mobile) -->
-        <!-- Left Side: Shop & Explore -->
-        <div
-          class="hidden lg:flex items-center space-x-6 xl:space-x-8 font-label-caps uppercase tracking-widest text-[11px] xl:text-[12px]">
+        <div class="hidden lg:flex items-center space-x-6 xl:space-x-8 font-label-caps uppercase tracking-widest text-[11px] xl:text-[12px]">
           <a class="text-stone-800 hover:text-secondary transition-colors" href="shop.html">Shop</a>
           <a class="text-stone-800 hover:text-secondary transition-colors" href="services.html">Service</a>
           <a class="text-stone-800 hover:text-secondary transition-colors" href="guide.html">Guide</a>
           <a class="text-stone-800 hover:text-secondary transition-colors" href="explore.html">Explore</a>
-    
         </div>
-
-        <!-- Centered Logo (Desktop only) -->
         <div class="hidden lg:block absolute left-1/2 transform -translate-x-1/2">
           <a href="../index.html">
             <img src="../image/logo-removebg-preview.png" alt="Mayaa Beauty Logo" class="h-24 w-auto object-contain">
           </a>
         </div>
-
-        <!-- Right Side: Desktop Menu -->
-        <div
-          class="hidden lg:flex items-center space-x-6 xl:space-x-8 font-label-caps uppercase tracking-widest text-[11px] xl:text-[12px]">
+        <div class="hidden lg:flex items-center space-x-6 xl:space-x-8 font-label-caps uppercase tracking-widest text-[11px] xl:text-[12px]">
           <a class="text-stone-800 hover:text-secondary transition-colors" href="about.html">About</a>
           <a class="text-stone-800 hover:text-secondary transition-colors" href="account.html">Account</a>
           <a class="text-stone-800 hover:text-secondary transition-colors" href="cart.html">Cart</a>
           <a class="text-stone-800 hover:text-secondary transition-colors" href="contact.html">Contact</a>
         </div>
-
-        <!-- Mobile Layout (visible only on mobile/tablet) -->
         <div class="flex items-center justify-between w-full lg:hidden">
-          <!-- Logo on left -->
           <a href="../index.html">
             <img src="../image/logo-removebg-preview.png" alt="Mayaa Beauty Logo" class="h-20 w-auto object-contain">
           </a>
-
-          <!-- Icons + Hamburger on right -->
           <div class="flex items-center gap-2 sm:gap-3 text-stone-900">
             <a href="cart.html" class="w-8 h-8 flex items-center justify-center text-bark/70">
-            <span class="material-symbols-outlined text-[20px]">shopping_bag</span>
-          </a>
-            <!-- Hamburger -->
-            <button id="hamburger"
-              class="flex flex-col justify-center items-center gap-[5px] w-8 h-8 ml-1 focus:outline-none"
-              aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
+              <span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+            </a>
+            <button id="hamburger" class="flex flex-col justify-center items-center gap-[5px] w-8 h-8 ml-1 focus:outline-none" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
               <span class="ham-bar bar1"></span>
               <span class="ham-bar bar2"></span>
               <span class="ham-bar bar3"></span>
             </button>
           </div>
         </div>
-
       </div>
-
-      <!-- Mobile + Tablet Dropdown Menu (hidden on lg+) -->
       <div id="mobile-menu" role="navigation" aria-label="Mobile navigation" class="lg:hidden">
         <ul class="flex flex-col pb-4 pt-1 space-y-0.5 font-label-caps text-[12px] uppercase tracking-widest border-t border-stone-200/60">
-
-           <li>
-            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
-             href="about.html">About</a>
-          </li>
-
-          <li>
-            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
-              href="account.html">Account</a>
-          </li>
-
-          <li>
-            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
-              href="cart.html">Cart</a>
-          </li>
-
-          <li>
-            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
-              href="contact.html">Contact</a>
-          </li>
-
-          <li>
-            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
-              href="explore.html">Explore</a>
-          </li>
-
-          <li>
-            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
-              href="guide.html">Guide</a>
-          </li>
-
-          <li>
-            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
-              href="services.html">Services</a>
-          </li>
-
-          <li>
-            <a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded"
-              href="shop.html">Shop</a>
-          </li>
-
+          <li><a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded" href="about.html">About</a></li>
+          <li><a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded" href="account.html">Account</a></li>
+          <li><a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded" href="cart.html">Cart</a></li>
+          <li><a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded" href="contact.html">Contact</a></li>
+          <li><a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded" href="explore.html">Explore</a></li>
+          <li><a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded" href="guide.html">Guide</a></li>
+          <li><a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded" href="services.html">Services</a></li>
+          <li><a class="block py-3 px-3 text-stone-800 hover:text-secondary transition-colors hover:bg-stone-50/80 rounded" href="shop.html">Shop</a></li>
         </ul>
       </div>
+    </nav>
   </header>
 
   <main class="pt-[68px] lg:pt-[72px]">
-
     <!-- ── Page Header ── -->
     <div class="bg-surface-container-low border-b border-stone-200/60">
       <div class="max-w-[1280px] mx-auto px-5 sm:px-8 py-8 sm:py-12">
@@ -235,7 +248,6 @@
             <div id="promo-msg" class="mt-2 text-xs font-label-caps text-secondary hidden"></div>
           </div>
 
-          <!-- Continue Shopping -->
           <a href="../pages/shop.html" class="inline-flex items-center gap-2 text-stone-500 hover:text-secondary transition-colors font-label-caps text-xs uppercase tracking-widest">
             <span class="material-symbols-outlined" style="font-size:16px;">arrow_back</span>
             Continue Shopping
@@ -249,9 +261,7 @@
               <h2 class="font-h3 text-lg text-stone-900">Order Summary</h2>
             </div>
             <div class="px-6 py-5 space-y-4">
-              <!-- Dynamic line items -->
               <div id="summary-lines" class="space-y-3"></div>
-
               <div class="border-t border-stone-100 pt-4 space-y-3">
                 <div class="flex justify-between text-sm">
                   <span class="text-stone-500">Subtotal</span>
@@ -266,7 +276,6 @@
                   <span id="discount-amount"></span>
                 </div>
               </div>
-
               <div class="border-t border-stone-100 pt-4">
                 <div class="flex justify-between">
                   <span class="font-h3 text-base text-stone-900">Total</span>
@@ -290,7 +299,8 @@
                 </div>
               </div>
 
-              <button class="w-full rose-gold-gradient text-white font-button py-4 rounded-full shadow-lg hover:translate-y-[-2px] transition-all duration-300 text-sm tracking-widest uppercase">
+              <!-- Checkout Button — now opens modal -->
+              <button onclick="openCheckoutModal()" class="w-full rose-gold-gradient text-white font-button py-4 rounded-full shadow-lg hover:translate-y-[-2px] transition-all duration-300 text-sm tracking-widest uppercase">
                 Proceed to Checkout
               </button>
 
@@ -318,12 +328,86 @@
     </div>
   </footer>
 
+
+  <!-- ══════════════════════════════════════════════════════════════════
+       CHECKOUT MODAL
+  ══════════════════════════════════════════════════════════════════ -->
+  <div id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box bg-white rounded-2xl shadow-2xl w-full max-w-[480px] relative overflow-hidden">
+
+      <!-- Sending overlay -->
+      <div class="sending-overlay" id="sending-overlay">
+        <div class="spinner"></div>
+        <p class="font-label-caps text-xs uppercase tracking-widest text-stone-500">Sending your order…</p>
+      </div>
+
+      <!-- Success overlay -->
+      <div class="sending-overlay" id="success-overlay">
+        <span class="material-symbols-outlined success-icon text-green-500" style="font-size:52px;font-variation-settings:'FILL' 1,'wght' 300,'GRAD' 0,'opsz' 48;">check_circle</span>
+        <p class="font-h3 text-base text-stone-800">Order Sent!</p>
+        <p class="font-label-caps text-[11px] text-stone-400 uppercase tracking-widest text-center px-4">We've received your order via WhatsApp & email. We'll be in touch shortly.</p>
+        <button onclick="closeCheckoutModal(true)" class="mt-2 rose-gold-gradient text-white font-button text-xs px-6 py-2.5 rounded-full">Done</button>
+      </div>
+
+      <!-- Decorative rose-gold strip -->
+      <div class="h-1.5 w-full rose-gold-gradient"></div>
+
+      <!-- Header -->
+      <div class="flex items-center justify-between px-6 pt-5 pb-4 border-b border-stone-100">
+        <div>
+          <h2 id="modal-title" class="font-h3 text-lg text-stone-900">Almost there</h2>
+          <p class="text-stone-400 text-xs mt-0.5 font-body-md">Tell us where to send your order</p>
+        </div>
+        <button onclick="closeCheckoutModal()" class="w-8 h-8 flex items-center justify-center text-stone-300 hover:text-stone-600 transition-colors rounded-full hover:bg-stone-50">
+          <span class="material-symbols-outlined" style="font-size:20px;">close</span>
+        </button>
+      </div>
+
+      <!-- Order mini-summary -->
+      <div id="modal-order-lines" class="px-6 pt-4 pb-3 space-y-2 border-b border-stone-100 max-h-[180px] overflow-y-auto"></div>
+
+      <!-- Total row -->
+      <div class="px-6 py-3 flex justify-between items-center border-b border-stone-100 bg-stone-50/60">
+        <span class="font-label-caps text-[11px] uppercase tracking-widest text-stone-500">Order Total</span>
+        <span class="font-h3 text-base text-stone-900" id="modal-total">$0.00</span>
+      </div>
+
+      <!-- Form -->
+      <div class="px-6 py-5 space-y-3">
+        <div>
+          <label class="font-label-caps text-[10px] uppercase tracking-widest text-stone-400 block mb-1.5 pl-2">Full Name *</label>
+          <input id="co-name" type="text" placeholder="e.g. Priya Sharma" class="checkout-input" required />
+          <p class="error-msg hidden text-[11px] text-red-500 pl-2 mt-1" id="err-name">Please enter your name</p>
+        </div>
+        <div>
+          <label class="font-label-caps text-[10px] uppercase tracking-widest text-stone-400 block mb-1.5 pl-2">Phone / WhatsApp *</label>
+          <input id="co-phone" type="tel" placeholder="+977 98XXXXXXXX" class="checkout-input" required />
+          <p class="error-msg hidden text-[11px] text-red-500 pl-2 mt-1" id="err-phone">Please enter your phone number</p>
+        </div>
+        <div>
+          <label class="font-label-caps text-[10px] uppercase tracking-widest text-stone-400 block mb-1.5 pl-2">Delivery Address *</label>
+          <input id="co-address" type="text" placeholder="Street, City, District" class="checkout-input" required />
+          <p class="error-msg hidden text-[11px] text-red-500 pl-2 mt-1" id="err-address">Please enter your address</p>
+        </div>
+
+        <button onclick="submitCheckout()" class="w-full rose-gold-gradient text-white font-button py-4 rounded-full shadow-lg hover:translate-y-[-2px] transition-all duration-300 text-sm tracking-widest uppercase mt-2">
+          Place Order
+        </button>
+
+        <p class="text-center font-label-caps text-[10px] text-stone-300 uppercase tracking-widest pt-1">
+          Your order will be sent via WhatsApp &amp; Email
+        </p>
+      </div>
+    </div>
+  </div>
+
+
   <script>
     document.getElementById('current-year').textContent = new Date().getFullYear();
 
-    // ─── CART HELPERS ─────────────────────────────────────────────────
+    // ─── CART HELPERS ──────────────────────────────────────────────
     const FREE_SHIPPING_THRESHOLD = 250;
-    let promoDiscount = 0; // percentage e.g. 15 = 15%
+    let promoDiscount = 0;
     let promoCode = '';
 
     function getCart() {
@@ -334,7 +418,7 @@
       localStorage.setItem('mayaa_cart', JSON.stringify(cart));
     }
 
-    // ─── RENDER CART ──────────────────────────────────────────────────
+    // ─── RENDER CART ───────────────────────────────────────────────
     function renderCart() {
       const cart = getCart();
       const container = document.getElementById('cart-items');
@@ -402,7 +486,6 @@
       const cart = getCart();
       const subtotal = cart.reduce((s, i) => s + i.priceNum * i.qty, 0);
 
-      // Summary line items
       const linesEl = document.getElementById('summary-lines');
       linesEl.innerHTML = cart.map(item => `
         <div class="flex justify-between text-sm">
@@ -441,15 +524,13 @@
       }
     }
 
-    // ─── ACTIONS ──────────────────────────────────────────────────────
+    // ─── ACTIONS ───────────────────────────────────────────────────
     function changeQty(key, delta) {
       const cart = getCart();
       const item = cart.find(c => c.key === key);
       if (!item) return;
       item.qty = Math.max(1, item.qty + delta);
       saveCart(cart);
-
-      // Update qty display & line price in DOM without full re-render
       const el = document.querySelector(`[data-key="${key}"]`);
       if (el) {
         el.querySelector('.qty-value').textContent = item.qty;
@@ -477,7 +558,6 @@
       const msg = document.getElementById('promo-msg');
       msg.classList.remove('hidden');
       msg.style.color = '';
-
       const promoCodes = { 'GLOW15': 15, 'MAYA10': 10, 'BEAUTY20': 20 };
       if (promoCodes[code]) {
         promoDiscount = promoCodes[code];
@@ -490,7 +570,150 @@
       }
     }
 
-    // ─── HAMBURGER ────────────────────────────────────────────────────
+    // ─── CHECKOUT MODAL ────────────────────────────────────────────
+    function openCheckoutModal() {
+      const cart = getCart();
+      if (cart.length === 0) return;
+
+      // Populate mini order summary inside modal
+      const linesEl = document.getElementById('modal-order-lines');
+      linesEl.innerHTML = cart.map(item => `
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg overflow-hidden bg-stone-50 flex-shrink-0">
+            <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover" />
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm text-stone-800 font-medium truncate">${item.name}</p>
+            <p class="text-[11px] text-stone-400">${item.subtitle} · ${item.size} · Qty ${item.qty}</p>
+          </div>
+          <span class="text-sm text-stone-700 font-semibold flex-shrink-0">$${(item.priceNum * item.qty).toFixed(2)}</span>
+        </div>
+      `).join('');
+
+      // Set total
+      const subtotal = cart.reduce((s, i) => s + i.priceNum * i.qty, 0);
+      const discountAmt = promoDiscount > 0 ? subtotal * promoDiscount / 100 : 0;
+      document.getElementById('modal-total').textContent = '$' + (subtotal - discountAmt).toFixed(2);
+
+      // Reset overlays & inputs
+      document.getElementById('sending-overlay').classList.remove('active');
+      document.getElementById('success-overlay').classList.remove('active');
+      ['co-name','co-phone','co-address'].forEach(id => document.getElementById(id).value = '');
+      ['err-name','err-phone','err-address'].forEach(id => document.getElementById(id).classList.add('hidden'));
+
+      document.getElementById('checkout-modal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => document.getElementById('co-name').focus(), 100);
+    }
+
+    function closeCheckoutModal(clearCart = false) {
+      document.getElementById('checkout-modal').classList.remove('open');
+      document.body.style.overflow = '';
+      if (clearCart) {
+        saveCart([]);
+        renderCart();
+      }
+    }
+
+    // Close on backdrop click
+    document.getElementById('checkout-modal').addEventListener('click', function(e) {
+      if (e.target === this) closeCheckoutModal();
+    });
+    // Close on Escape
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeCheckoutModal();
+    });
+
+    // ─── SUBMIT CHECKOUT ───────────────────────────────────────────
+    async function submitCheckout() {
+      const name    = document.getElementById('co-name').value.trim();
+      const phone   = document.getElementById('co-phone').value.trim();
+      const address = document.getElementById('co-address').value.trim();
+
+      // Validate
+      let valid = true;
+      if (!name)    { document.getElementById('err-name').classList.remove('hidden');    valid = false; } else { document.getElementById('err-name').classList.add('hidden'); }
+      if (!phone)   { document.getElementById('err-phone').classList.remove('hidden');   valid = false; } else { document.getElementById('err-phone').classList.add('hidden'); }
+      if (!address) { document.getElementById('err-address').classList.remove('hidden'); valid = false; } else { document.getElementById('err-address').classList.add('hidden'); }
+      if (!valid) return;
+
+      const cart = getCart();
+      const subtotal = cart.reduce((s, i) => s + i.priceNum * i.qty, 0);
+      const discountAmt = promoDiscount > 0 ? subtotal * promoDiscount / 100 : 0;
+      const total = (subtotal - discountAmt).toFixed(2);
+      const orderDate = new Date().toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' });
+
+      // Show sending overlay
+      document.getElementById('sending-overlay').classList.add('active');
+
+      // ── Build WhatsApp message ──────────────────────────────────
+      let waLines = [];
+      waLines.push('🌸 *New Order — Mayaa Beauty*');
+      waLines.push('━━━━━━━━━━━━━━━━━━');
+      waLines.push(`👤 *Name:* ${name}`);
+      waLines.push(`📞 *Phone:* ${phone}`);
+      waLines.push(`📍 *Address:* ${address}`);
+      waLines.push('');
+      waLines.push('🛍️ *Order Details:*');
+      cart.forEach(item => {
+        const lineTotal = (item.priceNum * item.qty).toFixed(2);
+        waLines.push(`• ${item.name}`);
+        waLines.push(`  ${item.subtitle} · ${item.size}`);
+        waLines.push(`  Qty: ${item.qty}  ×  $${item.priceNum.toFixed(2)} = *$${lineTotal}*`);
+      });
+      waLines.push('');
+      waLines.push(`💰 *Subtotal:* $${subtotal.toFixed(2)}`);
+      if (promoDiscount > 0) waLines.push(`🏷️ *Discount (${promoCode}):* -$${discountAmt.toFixed(2)}`);
+      waLines.push(`✅ *Total: $${total}*`);
+      waLines.push('');
+      waLines.push(`🕐 ${orderDate}`);
+
+      const waMessage = waLines.join('\n');
+      const waNumber  = '9779749844080'; // +977 9749844080, no + or spaces
+      const waUrl     = `https://wa.me/${waNumber}?text=${encodeURIComponent(waMessage)}`;
+
+      // ── Build Formspree payload ─────────────────────────────────
+      const orderSummaryText = cart.map(item =>
+        `${item.name} (${item.subtitle} · ${item.size}) × ${item.qty} @ $${item.priceNum.toFixed(2)} = $${(item.priceNum * item.qty).toFixed(2)}`
+      ).join('\n');
+
+      const formspreePayload = {
+        name:           name,
+        phone:          phone,
+        address:        address,
+        order_summary:  orderSummaryText,
+        subtotal:       '$' + subtotal.toFixed(2),
+        discount:       promoDiscount > 0 ? `-$${discountAmt.toFixed(2)} (${promoCode})` : 'None',
+        total:          '$' + total,
+        order_date:     orderDate,
+        _subject:       `New Order from ${name} — Mayaa Beauty`
+      };
+
+      // ── Fire both simultaneously ────────────────────────────────
+      try {
+        // Formspree fetch (fire-and-forget style, we don't block on WhatsApp)
+        const formspreePromise = fetch('https://formspree.io/f/xlgvngae', {
+          method:  'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body:    JSON.stringify(formspreePayload)
+        });
+
+        // Open WhatsApp immediately
+        window.open(waUrl, '_blank');
+
+        // Await Formspree response
+        await formspreePromise;
+      } catch (err) {
+        console.warn('Formspree error (non-blocking):', err);
+        // Still show success — WhatsApp already opened
+      }
+
+      // Show success
+      document.getElementById('sending-overlay').classList.remove('active');
+      document.getElementById('success-overlay').classList.add('active');
+    }
+
+    // ─── HAMBURGER ─────────────────────────────────────────────────
     const hamburger = document.getElementById('hamburger');
     const mobileMenu = document.getElementById('mobile-menu');
     hamburger.addEventListener('click', () => {
@@ -506,7 +729,7 @@
       }
     });
 
-    // ─── INIT ─────────────────────────────────────────────────────────
+    // ─── INIT ──────────────────────────────────────────────────────
     renderCart();
   </script>
 </body>
